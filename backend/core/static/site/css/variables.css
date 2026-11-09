@@ -1,5 +1,6 @@
+
 /* ==========================================
-   Phoenix Design System v1.0
+   Phoenix Design System v2.0
    Author: Rohullah Sadat
    ========================================== */
 
@@ -7,33 +8,38 @@
 
     /* ===== Brand Colors ===== */
 
-    --color-primary: #1d4ed8;
-    --color-primary-hover: #1d4ed8;
+    --color-primary: #2563EB;
+    --color-primary-hover: #1D4ED8;
 
-    --color-secondary: #7c3aed;
+    --color-secondary: #7C3AED;
+    --color-accent: #06B6D4;
 
-    --color-success: #22c55e;
-    --color-warning: #f59e0b;
-    --color-danger: #ef4444;
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-danger: #DC2626;
 
-    /* ===== Neutral Colors ===== */
+    /* ===== Light Theme ===== */
 
-    --color-white: #ffffff;
-    --color-background: #f8fafc;
-    --color-surface: #ffffff;
+    --color-white: #FFFFFF;
 
-    --color-text: #1e293b;
-    --color-text-light: #64748b;
+    --color-background: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F1F5F9;
 
-    --color-border: #e2e8f0;
+    --color-text: #0F172A;
+    --color-text-light: #475569;
 
-    /* ===== Dark Mode ===== */
+    --color-border: #E2E8F0;
 
-    --dark-background: #0f172a;
-    --dark-surface: #1e293b;
+    /* ===== Dark Theme Defaults ===== */
 
-    --dark-text: #f8fafc;
-    --dark-text-light: #cbd5e1;
+    --dark-background: #0B1120;
+    --dark-surface: #151F32;
+    --dark-surface-alt: #1E293B;
+
+    --dark-text: #F8FAFC;
+    --dark-text-light: #CBD5E1;
+    --dark-border: #334155;
 
     /* ===== Typography ===== */
 
@@ -52,8 +58,8 @@
 
     /* ===== Spacing ===== */
 
-    --space-xs: .25rem;
-    --space-sm: .5rem;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
     --space-md: 1rem;
     --space-lg: 2rem;
     --space-xl: 4rem;
@@ -67,52 +73,72 @@
 
     /* ===== Shadows ===== */
 
-    --shadow-sm: 0 2px 8px rgba(0,0,0,.08);
-    --shadow-md: 0 8px 24px rgba(0,0,0,.12);
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+    /* ===== Gradients ===== */
+
+    --gradient-primary: linear-gradient(
+        135deg,
+        #2563EB 0%,
+        #7C3AED 100%
+    );
+
+    --gradient-accent: linear-gradient(
+        135deg,
+        #06B6D4 0%,
+        #2563EB 100%
+    );
 
     /* ===== Animation ===== */
 
-    --transition: .3s ease;
+    --transition: 0.3s ease;
+
     /* ===== Container ===== */
 
---container-width: 1200px;
+    --container-width: 1200px;
 
-/* ===== Header ===== */
+    /* ===== Header ===== */
 
---header-height: 80px;
+    --header-height: 80px;
 
-/* ===== Z-index ===== */
+    /* ===== Z-index ===== */
 
---z-navbar: 1000;
---z-modal: 2000;
---z-tooltip: 3000;
+    --z-navbar: 1000;
+    --z-modal: 2000;
+    --z-tooltip: 3000;
 
-/* ===== Blur ===== */
+    /* ===== Blur ===== */
 
---blur-md: blur(10px);
-/* Borders */
+    --blur-md: blur(10px);
 
---border-thin:1px;
+    /* ===== Borders ===== */
 
---border-normal:2px;
---gradient-primary:
-linear-gradient(
-135deg,
-#2563eb,
-#7c3aed
-);
---section-padding:6rem 0;
+    --border-thin: 1px;
+    --border-normal: 2px;
+
+    /* ===== Sections ===== */
+
+    --section-padding: 6rem 0;
 }
-body.dark-mode{
 
-    --color-background:#0f172a;
+/* ==========================================
+   DARK MODE
+========================================== */
 
-    --color-surface:#1e293b;
+body.dark-mode {
 
-    --color-text:#f8fafc;
+    --color-background: #0B1120;
+    --color-surface: #151F32;
+    --color-surface-alt: #1E293B;
 
-    --color-text-light:#cbd5e1;
+    --color-text: #F8FAFC;
+    --color-text-light: #CBD5E1;
 
-    --color-border:#334155;
+    --color-border: #334155;
 
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.20);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.30);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.40);
 }
