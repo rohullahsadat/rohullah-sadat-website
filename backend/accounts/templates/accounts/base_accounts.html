@@ -1,0 +1,36 @@
+
+{% extends "site/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% block account_title %}{% trans "My Account" %}{% endblock %} | Rohullah Sadat{% endblock %}
+
+{% block meta_description %}
+{% trans "Manage your account, profile, and personal preferences." %}
+{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'accounts/css/accounts-base.css' %}">
+    {% block account_extra_css %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+
+<section class="account-section" id="account-section">
+
+    <div class="account-container">
+
+        {% block account_content %}
+        {% endblock %}
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% static 'accounts/js/accounts.js' %}"></script>
+    {% block account_extra_js %}{% endblock %}
+{% endblock %}

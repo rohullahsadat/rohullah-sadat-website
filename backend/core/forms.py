@@ -1,24 +1,47 @@
+
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 
 class ContactForm(forms.Form):
 
     name = forms.CharField(
-        max_length=100
+        max_length=100,
+        label=_("Name"),
+        widget=forms.TextInput(
+            attrs={
+                "autocomplete": "name",
+            }
+        ),
     )
 
-    email = forms.EmailField()
+    email = forms.EmailField(
+        label=_("Email"),
+        widget=forms.EmailInput(
+            attrs={
+                "autocomplete": "email",
+            }
+        ),
+    )
 
     subject = forms.CharField(
-        max_length=200
+        max_length=200,
+        label=_("Subject"),
     )
 
     message = forms.CharField(
-        widget=forms.Textarea
+        label=_("Message"),
+        widget=forms.Textarea(
+            attrs={
+                "rows": 6,
+            }
+        ),
     )
 
     attachment = forms.FileField(
-        required=False
+        required=False,
+        label=_("Attachment"),
+        help_text=_("Optional. PDF, JPG, JPEG, or PNG. Maximum size: 5 MB."),
     )
 
     def clean_attachment(self):
@@ -28,12 +51,12 @@ class ContactForm(forms.Form):
         if not file:
             return file
 
-        # Maximum 5 MB
+        # Maximum file size: 5 MB
         max_size = 5 * 1024 * 1024
 
         if file.size > max_size:
             raise forms.ValidationError(
-                "File size must not exceed 5 MB."
+                _("File size must not exceed 5 MB.")
             )
 
         allowed_extensions = {
@@ -50,7 +73,8 @@ class ContactForm(forms.Form):
             for extension in allowed_extensions
         ):
             raise forms.ValidationError(
-                "Only PDF, JPG, JPEG, and PNG files are allowed."
+                _("Only PDF, JPG, JPEG, and PNG files are allowed.")
             )
 
         return file
+

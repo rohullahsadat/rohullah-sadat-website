@@ -1,10 +1,36 @@
+
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
+from django.utils.translation import override
 
 from .models import Project, Book, Article
 
 
-class StaticViewSitemap(Sitemap):
+SUPPORTED_LANGUAGES = ("fa", "en")
+
+
+class BilingualSitemapMixin:
+    """
+    Generate URLs for both supported languages.
+    """
+
+    languages = SUPPORTED_LANGUAGES
+
+    def get_language_url(self, language, view_name, kwargs=None):
+
+        with override(language):
+            return reverse(
+                view_name,
+                kwargs=kwargs or {},
+            )
+
+
+# =========================================================
+# STATIC PAGES
+# =========================================================
+
+class StaticViewSitemap(BilingualSitemapMixin, Sitemap):
+
     priority = 0.8
     changefreq = "monthly"
 
@@ -21,46 +47,198 @@ class StaticViewSitemap(Sitemap):
         ]
 
     def location(self, item):
-        return reverse(item)
+        return self.get_language_url(
+            self.current_language,
+            item,
+        )
+
+    def get_urls(
+        self,
+        page=1,
+        site=None,
+        protocol=None,
+        domain=None,
+        **kwargs,
+    ):
+        urls = []
+
+        for language in self.languages:
+
+            self.current_language = language
+
+            urls.extend(
+                super().get_urls(
+                    page=page,
+                    site=site,
+                    protocol=protocol,
+                    domain=domain,
+                    **kwargs,
+                )
+            )
+
+        return urls
 
 
-class ProjectSitemap(Sitemap):
+# =========================================================
+# PROJECTS
+# =========================================================
+
+class ProjectSitemap(BilingualSitemapMixin, Sitemap):
+
     priority = 0.8
     changefreq = "monthly"
 
     def items(self):
-        return Project.objects.all().order_by("id")
+        return Project.objects.filter(
+            is_published=True
+        ).order_by("id")
 
     def location(self, obj):
-        return reverse(
+        return self.get_language_url(
+            self.current_language,
             "project_details",
-            kwargs={"project_id": obj.id},
+            {
+                "project_id": obj.id,
+            },
         )
 
+    def get_urls(
+        self,
+        page=1,
+        site=None,
+        protocol=None,
+        domain=None,
+        **kwargs,
+    ):
+        urls = []
 
-class BookSitemap(Sitemap):
+        for language in self.languages:
+
+            self.current_language = language
+
+            urls.extend(
+                super().get_urls(
+                    page=page,
+                    site=site,
+                    protocol=protocol,
+                    domain=domain,
+                    **kwargs,
+                )
+            )
+
+        return urls
+
+
+# =========================================================
+# BOOKS
+# =========================================================
+
+class BookSitemap(BilingualSitemapMixin, Sitemap):
+
     priority = 0.7
     changefreq = "monthly"
 
     def items(self):
-        return Book.objects.all().order_by("id")
+        return Book.objects.filter(
+            is_published=True
+        ).order_by("id")
 
     def location(self, obj):
-        return reverse(
+        return self.get_language_url(
+            self.current_language,
             "book_reader",
-            kwargs={"book_id": obj.id},
+            {
+                "book_id": obj.id,
+            },
         )
 
+    def get_urls(
+        self,
+        page=1,
+        site=None,
+        protocol=None,
+        domain=None,
+        **kwargs,
+    ):
+        urls = []
 
-class ArticleSitemap(Sitemap):
+        for language in self.languages:
+
+            self.current_language = language
+
+            urls.extend(
+                super().get_urls(
+                    page=page,
+                    site=site,
+                    protocol=protocol,
+                    domain=domain,
+                    **kwargs,
+                )
+            )
+
+        return urls
+
+
+# =========================================================
+# ARTICLES
+# =========================================================
+
+class ArticleSitemap(BilingualSitemapMixin, Sitemap):
+
     priority = 0.8
     changefreq = "weekly"
 
     def items(self):
-        return Article.objects.all().order_by("id")
+        return Article.objects.filter(
+            is_published=True
+        ).order_by("id")
 
     def location(self, obj):
-        return reverse(
+
+        if self.current_language == "fa":
+
+            slug = obj.slug_fa
+
+            if not slug:
+                return None
+
+        else:
+
+            slug = obj.slug
+
+            if not slug:
+                return None
+
+        return self.get_language_url(
+            self.current_language,
             "article_details",
-            kwargs={"slug": obj.slug},
+            {
+                "slug": slug,
+            },
         )
+
+    def get_urls(
+        self,
+        page=1,
+        site=None,
+        protocol=None,
+        domain=None,
+        **kwargs,
+    ):
+        urls = []
+
+        for language in self.languages:
+
+            self.current_language = language
+
+            urls.extend(
+                super().get_urls(
+                    page=page,
+                    site=site,
+                    protocol=protocol,
+                    domain=domain,
+                    **kwargs,
+                )
+            )
+
+        return urls

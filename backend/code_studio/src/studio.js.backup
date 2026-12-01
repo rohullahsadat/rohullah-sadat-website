@@ -1,0 +1,1071 @@
+﻿
+import {
+    EditorView,
+    keymap,
+    lineNumbers,
+    highlightActiveLine
+} from "@codemirror/view";
+
+import { EditorState } from "@codemirror/state";
+import {
+    defaultKeymap,
+    history,
+    historyKeymap
+} from "@codemirror/commands";
+
+import {
+    syntaxHighlighting,
+    defaultHighlightStyle,
+    indentOnInput
+} from "@codemirror/language";
+
+import { html } from "@codemirror/lang-html";
+import { css } from "@codemirror/lang-css";
+import { javascript } from "@codemirror/lang-javascript";
+import { python } from "@codemirror/lang-python";
+import { oneDark } from "@codemirror/theme-one-dark";
+
+
+/* =========================================================
+   PROJECT STRUCTURE
+========================================================= */
+
+const STORAGE_KEY = "code-studio-project-v2";
+const LEGACY_STORAGE_KEY = "code-studio-files";
+
+const initialFiles = {
+    "Frontend/index.html": `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Code Studio</title>
+</head>
+<body>
+<h1>Hello, Code Studio!</h1>
+<p>Start building something amazing.</p>
+</body>
+</html>`,
+
+    "Frontend/css/style.css": `body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 40px;
+}
+
+h1 {
+    color: #8b7cff;
+}`,
+
+    "Frontend/js/script.js": `console.log("Welcome to Code Studio!");`,
+
+    "Python/main.py": `name = "Developer"
+print(f"Hello, {name}!")`
+};
+
+const initialFolders = [
+    "Frontend",
+    "Frontend/css",
+    "Frontend/js",
+    "Frontend/images",
+    "Python",
+    "Python/modules"
+];
+
+let files = { ...initialFiles };
+let folders = [...initialFolders];
+
+let activeFile = "Frontend/index.html";
+let selectedFolder = "";
+
+let editorView = null;
+let pyodideInstance = null;
+let pyodideLoading = null;
+
+
+/* =========================================================
+   DOM ELEMENTS
+========================================================= */
+
+const editorElement = document.getElementById("code-editor");
+const fileList = document.getElementById("file-list");
+const tabsElement = document.getElementById("editor-tabs");
+const languageElement = document.getElementById("current-language");
+
+
+/* =========================================================
+   PATH HELPERS
+========================================================= */
+
+function getParentPath(path) {
+    const index = path.lastIndexOf("/");
+    return index === -1 ? "" : path.substring(0, index);
+}
+
+function getBaseName(path) {
+    return path.split("/").pop();
+}
+
+function getExtension(path) {
+    const name = getBaseName(path);
+    const index = name.lastIndexOf(".");
+
+    return index === -1 ? "" : name.substring(index).toLowerCase();
+}
+
+function getLanguageName(path) {
+    const extension = getExtension(path);
+
+    const languages = {
+        ".html": "HTML",
+        ".htm": "HTML",
+        ".css": "CSS",
+        ".js": "JavaScript",
+        ".mjs": "JavaScript",
+        ".cjs": "JavaScript",
+        ".py": "Python",
+        ".json": "JSON",
+        ".md": "Markdown",
+        ".xml": "XML",
+        ".txt": "Plain Text"
+    };
+
+    return languages[extension] || "Plain Text";
+}
+
+function getLanguageExtension(path) {
+    const extension = getExtension(path);
+
+    if (extension === ".html" || extension === ".htm") return html;
+    if (extension === ".css") return css;
+
+    if (
+        extension === ".js" ||
+        extension === ".mjs" ||
+        extension === ".cjs"
+    ) {
+        return javascript;
+    }
+
+    if (extension === ".py") return python;
+
+    return null;
+}
+
+function isPythonFile(path) {
+    return getExtension(path) === ".py";
+}
+
+function isFrontendFile(path) {
+    return path.startsWith("Frontend/");
+}
+
+
+/* =========================================================
+   STORAGE AND MIGRATION
+========================================================= */
+
+function loadFiles() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+            const project = JSON.parse(saved);
+
+            if (
+                project &&
+                typeof project.files === "object" &&
+                !Array.isArray(project.files)
+            ) {
+                files = project.files;
+                folders = Array.isArray(project.folders)
+                    ? project.folders
+                    : [];
+
+                activeFile = project.activeFile &&
+                    files[project.activeFile]
+                    ? project.activeFile
+                    : Object.keys(files)[0] || "";
+
+                return;
+            }
+        }
+
+        // Migrate the previous flat-file storage.
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+
+        if (legacy) {
+            const oldFiles = JSON.parse(legacy);
+
+            if (oldFiles && typeof oldFiles === "object") {
+                files = {};
+
+                Object.entries(oldFiles).forEach(([name, content]) => {
+                    if (name === "index.html") {
+                        files["Frontend/index.html"] = content;
+                    } else if (name === "style.css") {
+                        files["Frontend/css/style.css"] = content;
+                    } else if (name === "script.js") {
+                        files["Frontend/js/script.js"] = content;
+                    } else if (name === "main.py") {
+                        files["Python/main.py"] = content;
+                    } else {
+                        files[name] = content;
+                    }
+                });
+
+                activeFile = files["Frontend/index.html"]
+                    ? "Frontend/index.html"
+                    : Object.keys(files)[0] || "";
+            }
+        }
+
+        ensureProjectFolders();
+
+        if (!activeFile || !files[activeFile]) {
+            activeFile = Object.keys(files)[0] || "";
+        }
+
+        saveFiles();
+
+    } catch (error) {
+        console.error("Could not load project:", error);
+    }
+}
+
+function ensureProjectFolders() {
+    const required = [
+        "Frontend",
+        "Frontend/css",
+        "Frontend/js",
+        "Frontend/images",
+        "Python",
+        "Python/modules"
+    ];
+
+    required.forEach(path => {
+        if (!folders.includes(path)) {
+            folders.push(path);
+        }
+    });
+
+    Object.keys(files).forEach(path => {
+        let parent = getParentPath(path);
+
+        while (parent) {
+            if (!folders.includes(parent)) {
+                folders.push(parent);
+            }
+
+            parent = getParentPath(parent);
+        }
+    });
+}
+
+function saveFiles() {
+    if (editorView && activeFile && files[activeFile] !== undefined) {
+        files[activeFile] = editorView.state.doc.toString();
+    }
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            files,
+            folders,
+            activeFile
+        }));
+    } catch (error) {
+        console.error("Could not save project:", error);
+    }
+}
+
+
+/* =========================================================
+   FILE ICONS
+========================================================= */
+
+function createFileIcon(path) {
+    const icon = document.createElement("span");
+    icon.className = "file-icon";
+
+    const extension = getExtension(path);
+
+    const icons = {
+        ".html": "H",
+        ".htm": "H",
+        ".css": "C",
+        ".js": "JS",
+        ".mjs": "JS",
+        ".cjs": "JS",
+        ".py": "Py",
+        ".json": "{}",
+        ".md": "M",
+        ".txt": "T"
+    };
+
+    icon.textContent = icons[extension] || "F";
+
+    return icon;
+}
+
+
+/* =========================================================
+   EXPLORER TREE
+========================================================= */
+
+function createActionButton(label, title, callback) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "studio-tree-action";
+    button.textContent = label;
+    button.title = title;
+
+    button.addEventListener("click", event => {
+        event.stopPropagation();
+        callback();
+    });
+
+    return button;
+}
+
+function renderFiles() {
+    if (!fileList) return;
+
+    fileList.innerHTML = "";
+
+    const root = document.createElement("div");
+    root.className = "studio-tree-root";
+
+    const rootHeading = document.createElement("div");
+    rootHeading.className = "studio-tree-root-heading";
+
+    const rootName = document.createElement("strong");
+    rootName.textContent = "MY PROJECT";
+
+    const rootActions = document.createElement("div");
+    rootActions.className = "studio-tree-actions";
+
+    rootActions.append(
+        createActionButton("+F", "New file", () => createNewFile("")),
+        createActionButton("+D", "New folder", () => createNewFolder(""))
+    );
+
+    rootHeading.append(rootName, rootActions);
+    root.appendChild(rootHeading);
+
+    renderFolderContents(root, "");
+
+    fileList.appendChild(root);
+}
+
+function renderFolderContents(container, parentPath) {
+    const childFolders = folders
+        .filter(path => getParentPath(path) === parentPath)
+        .sort((a, b) => a.localeCompare(b));
+
+    const childFiles = Object.keys(files)
+        .filter(path => getParentPath(path) === parentPath)
+        .sort((a, b) => a.localeCompare(b));
+
+    childFolders.forEach(folderPath => {
+        const folderName = getBaseName(folderPath);
+
+        const folder = document.createElement("div");
+        folder.className = "studio-tree-folder";
+
+        const heading = document.createElement("div");
+        heading.className = "studio-tree-folder-heading";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "studio-tree-folder-toggle";
+        toggle.textContent = "▾";
+        toggle.setAttribute("aria-label", "Toggle folder");
+
+        const name = document.createElement("span");
+        name.className = "studio-tree-folder-name";
+        name.textContent = folderName;
+
+        const icon = document.createElement("span");
+        icon.className = "studio-tree-folder-icon";
+        icon.textContent = "📁";
+
+        heading.append(toggle, icon, name);
+
+        heading.addEventListener("click", () => {
+            selectedFolder = folderPath;
+            children.hidden = !children.hidden;
+            toggle.textContent = children.hidden ? "▸" : "▾";
+            heading.classList.toggle("selected", !children.hidden);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "studio-tree-actions";
+
+        actions.append(
+            createActionButton("+F", "New file in this folder", () => {
+                createNewFile(folderPath);
+            }),
+            createActionButton("+D", "New subfolder", () => {
+                createNewFolder(folderPath);
+            }),
+            createActionButton("✎", "Rename folder", () => {
+                renameFolder(folderPath);
+            }),
+            createActionButton("×", "Delete folder", () => {
+                deleteFolder(folderPath);
+            })
+        );
+
+        heading.appendChild(actions);
+
+        const children = document.createElement("div");
+        children.className = "studio-tree-children";
+
+        renderFolderContents(children, folderPath);
+
+        folder.append(heading, children);
+        container.appendChild(folder);
+    });
+
+    childFiles.forEach(filePath => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "studio-file";
+
+        if (filePath === activeFile) {
+            button.classList.add("active");
+        }
+
+        const name = document.createElement("span");
+        name.className = "studio-tree-file-name";
+        name.textContent = getBaseName(filePath);
+
+        button.append(createFileIcon(filePath), name);
+
+        button.addEventListener("click", () => openFile(filePath));
+
+        button.addEventListener("contextmenu", event => {
+            event.preventDefault();
+
+            const action = prompt(
+                "Type: rename or delete",
+                "rename"
+            );
+
+            if (action === "rename") renameFile(filePath);
+            if (action === "delete") deleteFile(filePath);
+        });
+
+        container.appendChild(button);
+    });
+}
+
+
+/* =========================================================
+   FILE MANAGEMENT
+========================================================= */
+
+function isValidName(name) {
+    return Boolean(
+        name &&
+        name.trim() &&
+        !name.includes("/") &&
+        !name.includes("\\") &&
+        name !== "." &&
+        name !== ".."
+    );
+}
+
+function pathExists(path) {
+    return (
+        Object.prototype.hasOwnProperty.call(files, path) ||
+        folders.includes(path)
+    );
+}
+
+function createNewFile(parentPath) {
+    const name = prompt("Enter file name:");
+
+    if (!isValidName(name)) return;
+
+    const path = parentPath ? `${parentPath}/${name.trim()}` : name.trim();
+
+    if (pathExists(path)) {
+        alert("A file or folder with this name already exists.");
+        return;
+    }
+
+    files[path] = "";
+
+    if (parentPath) selectedFolder = parentPath;
+
+    saveFiles();
+    openFile(path);
+}
+
+function createNewFolder(parentPath) {
+    const name = prompt("Enter folder name:");
+
+    if (!isValidName(name)) return;
+
+    const path = parentPath ? `${parentPath}/${name.trim()}` : name.trim();
+
+    if (pathExists(path)) {
+        alert("A file or folder with this name already exists.");
+        return;
+    }
+
+    folders.push(path);
+    selectedFolder = path;
+
+    saveFiles();
+    renderFiles();
+}
+
+function renameFile(oldPath) {
+    const oldName = getBaseName(oldPath);
+    const newName = prompt("Enter new file name:", oldName);
+
+    if (!isValidName(newName)) return;
+
+    const newPath = getParentPath(oldPath)
+        ? `${getParentPath(oldPath)}/${newName.trim()}`
+        : newName.trim();
+
+    if (newPath === oldPath) return;
+
+    if (pathExists(newPath)) {
+        alert("A file or folder with this name already exists.");
+        return;
+    }
+
+    saveFiles();
+
+    files[newPath] = files[oldPath];
+    delete files[oldPath];
+
+    if (activeFile === oldPath) {
+        activeFile = newPath;
+    }
+
+    saveFiles();
+    openFile(activeFile);
+}
+
+function renameFolder(oldPath) {
+    const oldName = getBaseName(oldPath);
+    const newName = prompt("Enter new folder name:", oldName);
+
+    if (!isValidName(newName)) return;
+
+    const parent = getParentPath(oldPath);
+    const newPath = parent
+        ? `${parent}/${newName.trim()}`
+        : newName.trim();
+
+    if (newPath === oldPath) return;
+
+    if (
+        pathExists(newPath) ||
+        folders.some(path => path.startsWith(newPath + "/"))
+    ) {
+        alert("This folder name is already in use.");
+        return;
+    }
+
+    saveFiles();
+
+    const updatedFiles = {};
+
+    Object.entries(files).forEach(([path, content]) => {
+        updatedFiles[
+            path === oldPath || path.startsWith(oldPath + "/")
+                ? newPath + path.substring(oldPath.length)
+                : path
+        ] = content;
+    });
+
+    files = updatedFiles;
+
+    folders = folders.map(path =>
+        path === oldPath || path.startsWith(oldPath + "/")
+            ? newPath + path.substring(oldPath.length)
+            : path
+    );
+
+    if (
+        activeFile === oldPath ||
+        activeFile.startsWith(oldPath + "/")
+    ) {
+        activeFile = newPath + activeFile.substring(oldPath.length);
+    }
+
+    saveFiles();
+    renderFiles();
+
+    if (activeFile && files[activeFile] !== undefined) {
+        openFile(activeFile);
+    }
+}
+
+function deleteFile(path) {
+    if (!confirm(`Delete ${getBaseName(path)}?`)) return;
+
+    if (editorView && activeFile === path) {
+        editorView.destroy();
+        editorView = null;
+    }
+
+    delete files[path];
+
+    if (activeFile === path) {
+        activeFile = Object.keys(files)[0] || "";
+    }
+
+    saveFiles();
+    renderFiles();
+
+    if (activeFile) {
+        openFile(activeFile);
+    } else {
+        tabsElement.innerHTML = "";
+        editorElement.innerHTML = "";
+        languageElement.textContent = "No file";
+    }
+}
+
+function deleteFolder(path) {
+    if (!confirm(`Delete folder ${getBaseName(path)} and all its contents?`)) {
+        return;
+    }
+
+    const affectedFiles = Object.keys(files).filter(
+        file => file.startsWith(path + "/")
+    );
+
+    if (affectedFiles.includes(activeFile)) {
+        if (editorView) {
+            editorView.destroy();
+            editorView = null;
+        }
+    }
+
+    affectedFiles.forEach(file => delete files[file]);
+
+    folders = folders.filter(folder =>
+        folder !== path && !folder.startsWith(path + "/")
+    );
+
+    if (
+        activeFile === path ||
+        activeFile.startsWith(path + "/")
+    ) {
+        activeFile = Object.keys(files)[0] || "";
+    }
+
+    saveFiles();
+    renderFiles();
+
+    if (activeFile) {
+        openFile(activeFile);
+    } else {
+        tabsElement.innerHTML = "";
+        editorElement.innerHTML = "";
+        languageElement.textContent = "No file";
+    }
+}
+
+
+/* =========================================================
+   EDITOR AND TABS
+========================================================= */
+
+function renderTab() {
+    if (!tabsElement) return;
+
+    tabsElement.innerHTML = "";
+
+    if (!activeFile || files[activeFile] === undefined) {
+        languageElement.textContent = "No file";
+        return;
+    }
+
+    const tab = document.createElement("div");
+    tab.className = "studio-tab active";
+
+    const name = document.createElement("span");
+    name.textContent = activeFile;
+
+    tab.append(createFileIcon(activeFile), name);
+    tabsElement.appendChild(tab);
+
+    languageElement.textContent = getLanguageName(activeFile);
+}
+
+function createEditor(filename) {
+    if (!filename || files[filename] === undefined) return;
+
+    const extensions = [
+        lineNumbers(),
+        highlightActiveLine(),
+        history(),
+        indentOnInput(),
+        syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+        keymap.of([...defaultKeymap, ...historyKeymap]),
+        oneDark,
+        EditorView.lineWrapping,
+
+        EditorView.updateListener.of(update => {
+            if (update.docChanged) {
+                files[activeFile] = update.state.doc.toString();
+                saveFiles();
+            }
+        }),
+
+        EditorView.theme({
+            "&": {
+                height: "100%",
+                fontSize: "14px"
+            },
+            ".cm-scroller": {
+                fontFamily: "Consolas, monospace",
+                overflow: "auto"
+            },
+            ".cm-content": {
+                padding: "10px 0"
+            },
+            ".cm-gutters": {
+                backgroundColor: "#101116",
+                border: "none"
+            }
+        })
+    ];
+
+    const language = getLanguageExtension(filename);
+
+    if (language) {
+        extensions.push(language());
+    }
+
+    const state = EditorState.create({
+        doc: files[filename],
+        extensions
+    });
+
+    if (editorView) {
+        editorView.destroy();
+    }
+
+    editorElement.innerHTML = "";
+
+    editorView = new EditorView({
+        state,
+        parent: editorElement
+    });
+}
+
+function openFile(filename) {
+    if (files[filename] === undefined) return;
+
+    saveFiles();
+
+    activeFile = filename;
+
+    renderFiles();
+    renderTab();
+    createEditor(filename);
+}
+
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+function initializePanels() {
+    const buttons = document.querySelectorAll(".panel-tab");
+    const preview = document.getElementById("preview-panel");
+    const consolePanel = document.getElementById("console-panel");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            buttons.forEach(item => item.classList.remove("active"));
+            button.classList.add("active");
+
+            const showPreview = button.dataset.panel === "preview";
+
+            preview.hidden = !showPreview;
+            consolePanel.hidden = showPreview;
+        });
+    });
+}
+
+function showConsoleMessage(type, message) {
+    const consolePanel = document.getElementById("console-panel");
+
+    if (!consolePanel) return;
+
+    let output = consolePanel.querySelector(".console-output");
+
+    if (!output) {
+        consolePanel.innerHTML = "";
+
+        output = document.createElement("div");
+        output.className = "console-output";
+
+        consolePanel.appendChild(output);
+    }
+
+    const line = document.createElement("div");
+
+    line.className = `console-line console-${type}`;
+    line.textContent = `[${type.toUpperCase()}] ${message}`;
+
+    output.appendChild(line);
+}
+
+
+/* =========================================================
+   FRONTEND PREVIEW
+========================================================= */
+
+function runPreview() {
+    saveFiles();
+
+    const preview = document.getElementById("preview-panel");
+
+    const htmlCode = files["Frontend/index.html"] || "";
+    const cssCode = files["Frontend/css/style.css"] || "";
+    const jsCode = files["Frontend/js/script.js"] || "";
+
+    const bridge = `
+<script>
+(function () {
+    const original = {
+        log: console.log,
+        warn: console.warn,
+        error: console.error
+    };
+
+    ["log", "warn", "error"].forEach(function (type) {
+        console[type] = function (...args) {
+            parent.postMessage({
+                source: "code-studio-console",
+                type: type,
+                message: args.map(value => {
+                    try {
+                        return typeof value === "object"
+                            ? JSON.stringify(value)
+                            : String(value);
+                    } catch {
+                        return String(value);
+                    }
+                }).join(" ")
+            }, "*");
+
+            original[type].apply(console, args);
+        };
+    });
+
+    window.addEventListener("error", function (event) {
+        parent.postMessage({
+            source: "code-studio-console",
+            type: "error",
+            message: event.message
+        }, "*");
+    });
+})();
+<\/script>`;
+
+    let documentCode = htmlCode;
+
+    if (documentCode.includes("</head>")) {
+        documentCode = documentCode.replace("</head>", bridge + "</head>");
+    } else {
+        documentCode = bridge + documentCode;
+    }
+
+    const styleTag = `<style>${cssCode}</style>`;
+
+    if (documentCode.includes("</head>")) {
+        documentCode = documentCode.replace("</head>", styleTag + "</head>");
+    } else {
+        documentCode = styleTag + documentCode;
+    }
+
+    const scriptTag = `<script>${jsCode}<\/script>`;
+
+    if (documentCode.includes("</body>")) {
+        documentCode = documentCode.replace("</body>", scriptTag + "</body>");
+    } else {
+        documentCode += scriptTag;
+    }
+
+    preview.innerHTML = "";
+
+    const frame = document.createElement("iframe");
+
+    frame.setAttribute("sandbox", "allow-scripts");
+    frame.setAttribute("title", "Code Preview");
+
+    frame.style.width = "100%";
+    frame.style.height = "100%";
+    frame.style.border = "0";
+
+    frame.srcdoc = documentCode;
+
+    preview.appendChild(frame);
+
+    const consolePanel = document.getElementById("console-panel");
+    consolePanel.innerHTML = '<div class="console-output"></div>';
+
+    document.querySelector('[data-panel="preview"]').click();
+}
+
+window.addEventListener("message", event => {
+    const frame = document.querySelector("#preview-panel iframe");
+
+    if (event.source !== frame?.contentWindow) return;
+    if (event.data?.source !== "code-studio-console") return;
+
+    showConsoleMessage(event.data.type, event.data.message);
+});
+
+
+/* =========================================================
+   PYTHON / PYODIDE
+========================================================= */
+
+function getPyodide() {
+    if (pyodideInstance) {
+        return Promise.resolve(pyodideInstance);
+    }
+
+    if (!pyodideLoading) {
+        pyodideLoading = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+
+            script.src =
+                "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js";
+
+            script.onload = async () => {
+                try {
+                    if (typeof window.loadPyodide !== "function") {
+                        throw new Error("Pyodide failed to initialize.");
+                    }
+
+                    const instance = await window.loadPyodide({
+                        indexURL:
+                            "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/"
+                    });
+
+                    pyodideInstance = instance;
+                    resolve(instance);
+
+                } catch (error) {
+                    reject(error);
+                }
+            };
+
+            script.onerror = () => {
+                reject(new Error("Could not download Pyodide."));
+            };
+
+            document.head.appendChild(script);
+
+        }).catch(error => {
+            pyodideLoading = null;
+            throw error;
+        });
+    }
+
+    return pyodideLoading;
+}
+
+async function runPython() {
+    saveFiles();
+
+    const code = files[activeFile];
+
+    if (code === undefined || !isPythonFile(activeFile)) return;
+
+    const consolePanel = document.getElementById("console-panel");
+
+    consolePanel.innerHTML = '<div class="console-output"></div>';
+
+    document.querySelector('[data-panel="console"]').click();
+
+    showConsoleMessage("info", `Running ${activeFile}...`);
+
+    try {
+        const pyodide = await getPyodide();
+
+        pyodide.setStdout({
+            batched: output => {
+                showConsoleMessage("log", output);
+            }
+        });
+
+        pyodide.setStderr({
+            batched: output => {
+                showConsoleMessage("error", output);
+            }
+        });
+
+        await pyodide.runPythonAsync(code);
+
+        showConsoleMessage("success", "Python execution completed.");
+
+    } catch (error) {
+        console.error("Python execution error:", error);
+        showConsoleMessage("error", error.message);
+    }
+}
+
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+function initialize() {
+    loadFiles();
+
+    renderFiles();
+    renderTab();
+
+    if (activeFile) {
+        createEditor(activeFile);
+    }
+
+    initializePanels();
+
+    document.getElementById("run-code")?.addEventListener("click", () => {
+        if (isPythonFile(activeFile)) {
+            runPython();
+        } else {
+            runPreview();
+        }
+    });
+
+    document.getElementById("save-project")?.addEventListener("click", () => {
+        saveFiles();
+
+        const button = document.getElementById("save-project");
+        const oldText = button.textContent;
+
+        button.textContent = "Saved";
+
+        setTimeout(() => {
+            button.textContent = oldText;
+        }, 1500);
+    });
+
+    document.getElementById("toggle-sidebar")?.addEventListener("click", () => {
+        document.getElementById("studio-sidebar")?.classList.toggle("collapsed");
+    });
+}
+
+if (editorElement && fileList && tabsElement) {
+    initialize();
+}

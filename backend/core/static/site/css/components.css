@@ -2,7 +2,7 @@
    Header
 ========================================== */
 
-
+/*
 .header{
     position:sticky;
     top:0;
@@ -3269,9 +3269,10 @@ body.dark-mode .header{
     right:40px;
 
 }
-/*====================================
+/* ====================================
             LOADER
-====================================*/
+==================================== */
+
 #loader {
     position: fixed;
     inset: 0;
@@ -3282,10 +3283,11 @@ body.dark-mode .header{
     align-items: center;
     justify-content: center;
 
-    background: var(--bg-color, #ffffff);
+    background: var(--color-background, #ffffff);
 
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
 
     transition:
         opacity 0.4s ease,
@@ -3303,7 +3305,7 @@ body.dark-mode .header{
     height: 50px;
 
     border: 4px solid #ddd;
-    border-top-color: #333;
+    border-top-color: var(--color-primary, #2563EB);
 
     border-radius: 50%;
 
@@ -3311,13 +3313,10 @@ body.dark-mode .header{
 }
 
 @keyframes spin {
-
     to {
         transform: rotate(360deg);
     }
-
 }
-
 
 #scroll-progress{
 
@@ -5097,3 +5096,5 @@ html[dir="ltr"] .timeline-item::before {
     left: -2.6rem;
     right: auto;
 }
+
+/*

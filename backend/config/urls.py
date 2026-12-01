@@ -1,5 +1,6 @@
+
 from django.contrib import admin
-from django.urls import path, include, re_path
+from django.urls import path, re_path, include
 from django.conf import settings
 from django.views.static import serve
 from django.conf.urls.i18n import i18n_patterns
@@ -25,6 +26,8 @@ from core.views import (
     project_details,
     book_reader,
     article_details,
+    download_book,
+    download_resume,
 )
 
 
@@ -33,17 +36,14 @@ from core.views import (
 # =========================================================
 
 urlpatterns = [
-    # -----------------------------------------------------
+
     # Admin
-    # -----------------------------------------------------
     path(
         "admin/",
         admin.site.urls,
     ),
 
-    # -----------------------------------------------------
     # Sitemap
-    # -----------------------------------------------------
     path(
         "sitemap.xml",
         sitemap,
@@ -58,9 +58,7 @@ urlpatterns = [
         name="sitemap",
     ),
 
-    # -----------------------------------------------------
     # Robots
-    # -----------------------------------------------------
     path(
         "robots.txt",
         TemplateView.as_view(
@@ -70,14 +68,8 @@ urlpatterns = [
         name="robots",
     ),
 
-    # -----------------------------------------------------
     # Media Files
-    # -----------------------------------------------------
-    #
-    # این route عمداً خارج از DEBUG قرار گرفته تا در
-    # Production با DEBUG=False نیز فایل‌های Media
-    # مانند تصاویر پروژه‌ها، گالری و کتاب‌ها نمایش داده شوند.
-    #
+    # Kept available in production as in the original configuration.
     re_path(
         r"^media/(?P<path>.*)$",
         serve,
@@ -93,10 +85,10 @@ urlpatterns = [
 # =========================================================
 
 urlpatterns += i18n_patterns(
+     path("accounts/", include("accounts.urls")),
+     path("accounts/code-studio/", include("code_studio.urls")),
 
-    # -----------------------------------------------------
     # Main Pages
-    # -----------------------------------------------------
     path(
         "",
         home,
@@ -138,37 +130,45 @@ urlpatterns += i18n_patterns(
         resume,
         name="resume",
     ),
-
+    path(
+        "resume-download/",
+        download_resume,
+        name="download_resume",
+    ),
     path(
         "contact/",
         contact,
         name="contact",
     ),
 
-    # -----------------------------------------------------
     # Books
-    # -----------------------------------------------------
     path(
         "book-reader/<int:book_id>/",
         book_reader,
         name="book_reader",
     ),
 
-    # -----------------------------------------------------
+    path(
+    "book-download/<int:book_id>/",
+    download_book,
+    name="download_book",
+),
+
     # Articles
-    # -----------------------------------------------------
+    # Django's slug converter accepts Unicode characters.
     path(
         "articles/<slug:slug>/",
         article_details,
         name="article_details",
     ),
 
-    # -----------------------------------------------------
     # Projects
-    # -----------------------------------------------------
     path(
         "project-details/<int:project_id>/",
         project_details,
         name="project_details",
     ),
+
+   
+    prefix_default_language=True,
 )

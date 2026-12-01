@@ -1,0 +1,171 @@
+
+{% extends "accounts/base_accounts.html" %}
+{% load static i18n %}
+
+{% block account_title %}
+    {% trans "My Profile" %}
+{% endblock %}
+
+{% block account_extra_css %}
+    <link rel="stylesheet" href="{% static 'accounts/css/profile.css' %}">
+{% endblock %}
+
+{% block account_content %}
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="{{ request.user.get_full_name }}">
+                {% else %}
+                    <span>
+                        {{ request.user.first_name|default:request.user.username|first|upper }}
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="profile-heading">
+                <span class="profile-eyebrow">
+                    {% trans "PERSONAL ACCOUNT" %}
+                </span>
+
+                <h1>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </h1>
+
+                <p>{{ request.user.email }}</p>
+
+                {% if profile.email_verified %}
+                    <span class="profile-verification verified">
+                        <i class="fas fa-check-circle"></i>
+                        {% trans "Verified Account" %}
+                    </span>
+                {% else %}
+                    <span class="profile-verification unverified">
+                        <i class="fas fa-exclamation-circle"></i>
+                        {% trans "Email Not Verified" %}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ACCOUNT NAVIGATION -->
+        <div class="profile-navigation">
+
+            <a href="{% url 'accounts:dashboard' %}" class="profile-nav-link">
+                <i class="fas fa-th-large"></i>
+                <span>{% trans "Dashboard" %}</span>
+            </a>
+
+            <a href="{% url 'accounts:profile_edit' %}" class="profile-nav-link">
+                <i class="fas fa-user-edit"></i>
+                <span>{% trans "Edit Profile" %}</span>
+            </a>
+
+            <a href="{% url 'accounts:activity' %}" class="profile-nav-link">
+                <i class="fas fa-history"></i>
+                <span>{% trans "Account Activity" %}</span>
+            </a>
+
+           <a
+    href="{% url 'accounts:password_change' %}"
+    class="profile-nav-link password-nav-link"
+>
+    <i class="fas fa-lock"></i>
+    <span>Change Password</span>
+</a>
+
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-information">
+            <h2>{% trans "Account Information" %}</h2>
+
+            <div class="profile-info-grid">
+
+                <div class="profile-info-item">
+                    <span>{% trans "Username" %}</span>
+                    <strong>{{ request.user.username }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>{% trans "First Name" %}</span>
+                    <strong>{{ request.user.first_name|default:"—" }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>{% trans "Last Name" %}</span>
+                    <strong>{{ request.user.last_name|default:"—" }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>{% trans "Email Address" %}</span>
+                    <strong>{{ request.user.email }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>{% trans "Location" %}</span>
+                    <strong>{{ profile.location|default:"—" }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>{% trans "Member Since" %}</span>
+                    <strong>{{ request.user.date_joined|date:"F j, Y" }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>{% trans "Last Login" %}</span>
+                    <strong>
+                        {% if request.user.last_login %}
+                            {{ request.user.last_login|date:"F j, Y" }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+        </div>
+
+        {% if profile.bio %}
+            <div class="profile-bio">
+                <h2>{% trans "About Me" %}</h2>
+                <p>{{ profile.bio|linebreaksbr }}</p>
+            </div>
+        {% endif %}
+
+        {% if profile.website %}
+            <div class="profile-website">
+                <i class="fas fa-globe"></i>
+                <a href="{{ profile.website }}" target="_blank" rel="noopener noreferrer">
+                    {% trans "Visit Website" %}
+                </a>
+            </div>
+        {% endif %}
+
+        <div class="profile-actions">
+
+            <a href="{% url 'home' %}" class="profile-home-link">
+                <i class="fas fa-home"></i>
+                {% trans "Back to Website" %}
+            </a>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="profile-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    {% trans "Sign Out" %}
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

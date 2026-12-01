@@ -1,28 +1,53 @@
 {% extends "site/base.html" %}
 {% load static %}
 {% load i18n %}
+
 {% block meta_description %}
-Learn more about Rohullah Sadat, a Full Stack Developer, author, and future AI entrepreneur, including his journey, skills, mission, vision, and career goals.
+{% if about_profile %}
+{{ about_profile.display_introduction|default:"Learn more about Rohullah Sadat, a Full Stack Developer, author, and aspiring AI entrepreneur." }}
+{% else %}
+Learn more about Rohullah Sadat, a Full Stack Developer, author, and aspiring AI entrepreneur.
+{% endif %}
 {% endblock %}
 
 {% block og_title %}
-About Rohullah Sadat | Full Stack Developer & Future AI Entrepreneur
+{% if about_profile %}
+{{ about_profile.display_name }} | {{ about_profile.display_professional_title }}
+{% else %}
+About Rohullah Sadat | Full Stack Developer
+{% endif %}
 {% endblock %}
 
 {% block og_description %}
-Discover Rohullah Sadat's journey in software development, his Full Stack focus, future AI goals, mission, vision, and values.
+{% if about_profile %}
+{{ about_profile.display_introduction }}
+{% else %}
+Discover Rohullah Sadat's journey in software development and artificial intelligence.
+{% endif %}
 {% endblock %}
 
 {% block twitter_title %}
+{% if about_profile %}
+{{ about_profile.display_name }} | {{ about_profile.display_professional_title }}
+{% else %}
 About Rohullah Sadat | Full Stack Developer
+{% endif %}
 {% endblock %}
 
 {% block twitter_description %}
-Explore Rohullah Sadat's software development journey, Full Stack skills, career goals, and vision for AI and technology.
+{% if about_profile %}
+{{ about_profile.display_introduction }}
+{% else %}
+Explore Rohullah Sadat's software development journey and vision.
+{% endif %}
 {% endblock %}
 
 {% block title %}
+{% if about_profile %}
+{{ about_profile.display_name }} | {{ about_profile.display_professional_title }}
+{% else %}
 About Rohullah Sadat | Full Stack Developer
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -31,599 +56,483 @@ About Rohullah Sadat | Full Stack Developer
 
 <div id="scroll-progress"></div>
 
-<!-- Header -->
 
-<header class="header">
-
-<div class="container">
-
-    <a href="{% url 'home' %}" class="logo">
-        Rohullah Sadat
-    </a>
-
-    <nav class="navbar">
-
-        <ul class="nav-list">
-
-           <li>
-    <a href="{% url 'home' %}">
-        {% trans "Home" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'about' %}">
-        {% trans "About" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'projects' %}">
-        {% trans "Projects" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'books' %}">
-        {% trans "Books" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'articles' %}">
-        {% trans "Articles" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'gallery' %}">
-        {% trans "Gallery" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'resume' %}">
-        {% trans "Resume" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'contact' %}">
-        {% trans "Contact" %}
-    </a>
-</li>
-
-        </ul>
-
-    </nav>
-{% include "site/partials/language_switcher.html" %}
-    <button class="menu-toggle" aria-label="Open Menu">
-        <i class="fas fa-bars"></i>
-    </button>
-
-    <button class="theme-toggle" aria-label="Toggle Dark Mode">
-        🌙
-    </button>
-
-</div>
-
-
-</header>
 
 <main>
 
-<!-- About Section -->
+<!-- Cosmic Background -->
+<div class="about-cosmic-bg" aria-hidden="true">
+    <div class="cosmic-nebula nebula-one"></div>
+    <div class="cosmic-nebula nebula-two"></div>
+    <div class="cosmic-nebula nebula-three"></div>
 
-<section class="about ">
+    <div class="cosmic-stars stars-one"></div>
+    <div class="cosmic-stars stars-two"></div>
+    <div class="cosmic-stars stars-three"></div>
+    <canvas class="about-particle-canvas" aria-hidden="true"></canvas>
+    <div class="about-cursor-glow" aria-hidden="true"></div>
+    <div class="about-scroll-progress" aria-hidden="true">
+    <span></span>
+</div>
+</div>
+<!-- =========================================
+     ABOUT PAGE — HERO
+========================================= -->
+
+<section class="about-hero">
+
+    <div class="about-hero-glow about-glow-one"></div>
+    <div class="about-hero-glow about-glow-two"></div>
+
+    <div class="container">
+
+        <div class="about-hero-grid">
+
+            <!-- Profile Image -->
+            <div class="about-visual">
+
+                <div class="about-image-frame">
+
+                    {% if about_profile and about_profile.image %}
+                    <img
+                        src="{{ about_profile.image.url }}"
+                       alt="{{ about_profile.display_name }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    {% endif %}
+
+                    <div class="about-image-overlay"></div>
+
+                    <div class="about-image-label">
+                        <span class="status-dot"></span>
+                        {% trans "Always Building Something New" %}
+                    </div>
+
+                </div>
+
+                <div class="about-floating-card">
+                    <span class="floating-icon">✦</span>
+                    <div>
+                        <strong>{% trans "Driven by Innovation" %}</strong>
+                        <small>{% trans "Creating with Purpose" %}</small>
+                    </div>
+                </div>
+
+                <div class="about-visual-decoration"></div>
+
+            </div>
 
 
-<div class="container">
+            <!-- Hero Content -->
+            <div class="about-hero-content">
 
-    <div class="section-header">
+                <span class="about-eyebrow">
+                    <span></span>
+                    {% trans "THE PERSON BEHIND THE CODE" %}
+                </span>
 
-        <h1>
-    {% trans "About Me" %}
-</h1>
+                <h1>
+                    {% trans "More Than a Developer." %}
+                    <span>{% trans "A Creator of Possibilities." %}</span>
+                </h1>
 
-<p>
-    {% trans "Learn more about my journey, skills and future goals." %}
-</p>
-     
+                <h2>
+                    {% trans "Hello, I'm" %}
+                   {{ about_profile.display_name }}.
+                </h2>
+
+                <p class="about-hero-description">
+                 {{ about_profile.display_introduction }}
+                </p>
+                <div class="about-hero-tags">
+                    <span>Full Stack Development</span>
+                    <span>Artificial Intelligence</span>
+                    <span>Creative Technology</span>
+                </div>
+
+                <div class="about-hero-actions">
+
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        {% trans "Let's Connect" %}
+                        <span>↗</span>
+                    </a>
+
+                    <a
+                        href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
+                        class="about-text-link"
+                        target="_blank"
+                    >
+                        {% trans "Explore My Resume" %}
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="about-scroll-indicator">
+            <span></span>
+            {% trans "SCROLL TO EXPLORE" %}
+        </div>
+
     </div>
 
+</section>
 
-    <div class="about-wrapper">
+
+<!-- =========================================
+     QUICK FACTS
+========================================= -->
+
+<!-- =========================================
+     QUICK FACTS
+========================================= -->
+
+<section class="about-facts">
+    <div class="container">
+        <div class="about-facts-grid">
+
+            {% for fact in about_facts %}
+            <article class="about-fact-card">
+                <span class="fact-icon">{{ fact.icon|default:"✦" }}</span>
+                <div>
+                    <small>{{ fact.display_label }}</small>
+                    <h3>{{ fact.display_value }}</h3>
+                </div>
+            </article>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
 
 
-        <!-- About Image -->
-        <div class="about-image">
 
-    {% if about_profile and about_profile.image %}
-        <img
-            src="{{ about_profile.image.url }}"
-            alt="{{ about_profile.name }}"
-            loading="lazy"
-            decoding="async"
-        >
-    {% endif %}
 
-</div>
+<!-- About Marquee -->
+<section class="about-marquee" aria-label="Technology and creativity">
+    <div class="about-marquee-track">
 
-        <!-- About Content -->
-        <div class="about-content">
+        <div class="about-marquee-group">
+            <span>CREATIVE MIND</span>
+            <i>✦</i>
+            <span>FULL STACK DEVELOPER</span>
+            <i>✦</i>
+            <span>ARTIFICIAL INTELLIGENCE</span>
+            <i>✦</i>
+            <span>BUILDING THE FUTURE</span>
+            <i>✦</i>
+            <span>INNOVATION & TECHNOLOGY</span>
+            <i>✦</i>
+        </div>
+
+        <div class="about-marquee-group" aria-hidden="true">
+            <span>CREATIVE MIND</span>
+            <i>✦</i>
+            <span>FULL STACK DEVELOPER</span>
+            <i>✦</i>
+            <span>ARTIFICIAL INTELLIGENCE</span>
+            <i>✦</i>
+            <span>BUILDING THE FUTURE</span>
+            <i>✦</i>
+            <span>INNOVATION & TECHNOLOGY</span>
+            <i>✦</i>
+        </div>
+
+    </div>
+</section>
+<!-- =========================================
+     MY STORY / JOURNEY
+========================================= -->
+
+<!-- =========================================
+     MY STORY / JOURNEY
+========================================= -->
+
+<section class="about-journey">
+
+    <div class="container">
+
+        <div class="about-section-heading">
+
+            <span class="about-eyebrow">
+                {% trans "THE ROAD SO FAR" %}
+            </span>
 
             <h2>
-    Hello, I'm {{ about_profile.name }}.
-</h2>
+                {% trans "My Journey" %}
+                <span>{% trans "Is Just Beginning." %}</span>
+            </h2>
 
-<p>
-    {{ about_profile.introduction }}
-</p>
-        </div>
-
-
-        <!-- About Cards -->
-        <div class="about-cards">
-
-            <article class="about-card">
-
-                <h3>
-    🎯 {% trans "My Mission" %}
-</h3>
-
-                <p>
-              {{ about_profile.mission }}
-              </p>
-
-            </article>
-
-
-            <article class="about-card">
-
-                <h3>
-    🎯 {% trans "My Mission" %}
-</h3>
-
-               <p>
-    {{ about_profile.vision }}
+            <p>
+                {% trans "Every line of code, every challenge and every project has been part of a bigger journey." %}
             </p>
 
+        </div>
+
+        <div class="about-timeline">
+
+            {% for journey in about_journeys %}
+
+            <article class="journey-item {% if forloop.last and journey.year == 'NEXT' %}journey-future{% endif %}">
+
+                <div class="journey-marker">
+                    <span>{{ forloop.counter|stringformat:"02d" }}</span>
+                </div>
+
+                <div class="journey-year">
+                    {% if journey.year == "NEXT" %}
+                        {% trans "NEXT" %}
+                    {% else %}
+                        {{ journey.year }}
+                    {% endif %}
+                </div>
+
+                <div class="journey-content">
+
+                    <span class="journey-label">
+                        {{ journey.display_label }}
+                    </span>
+
+                    <h3>{{ journey.display_title }}</h3>
+
+                    <p>{{ journey.display_description }}</p>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     MISSION / VISION / VALUES
+========================================= -->
+
+<section class="about-principles">
+
+    <div class="container">
+
+        <div class="about-section-heading">
+
+            <span class="about-eyebrow">
+                {% trans "WHAT DRIVES ME" %}
+            </span>
+
+            <h2>
+                {% trans "Purpose Behind" %}
+                <span>{% trans "Every Creation." %}</span>
+            </h2>
+
+            <p>
+                {% trans "Technology is more meaningful when it is built with purpose, responsibility and a clear vision." %}
+            </p>
+
+        </div>
+
+
+        <div class="about-principles-grid">
+
+            <article class="principle-card principle-mission">
+
+                <div class="principle-top">
+                    <span class="principle-icon">◎</span>
+                    <span class="principle-number">01</span>
+                </div>
+
+                <span class="principle-label">
+                    {% trans "MY PURPOSE" %}
+                </span>
+
+                <h3>{% trans "My Mission" %}</h3>
+
+              <p>{{ about_profile.display_mission }}</p>
+
+                <div class="principle-decoration"></div>
+
             </article>
 
 
-            <article class="about-card">
+            <article class="principle-card principle-vision">
 
-                <h3>
-    💎 {% trans "My Values" %}
-</h3>
+                <div class="principle-top">
+                    <span class="principle-icon">✧</span>
+                    <span class="principle-number">02</span>
+                </div>
+
+                <span class="principle-label">
+                    {% trans "WHERE I'M GOING" %}
+                </span>
+
+                <h3>{% trans "My Vision" %}</h3>
+
+                <p>{{ about_profile.display_vision }}</p>
+
+                <div class="principle-decoration"></div>
+
+            </article>
+
+
+            <article class="principle-card principle-values">
+
+                <div class="principle-top">
+                    <span class="principle-icon">◇</span>
+                    <span class="principle-number">03</span>
+                </div>
+
+                <span class="principle-label">
+                    {% trans "WHAT I BELIEVE IN" %}
+                </span>
+
+                <h3>{% trans "My Values" %}</h3>
+
+                <p>{{ about_profile.display_values }}</p>
+
+                <div class="principle-decoration"></div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FUTURE VISION
+========================================= -->
+
+<!-- =========================================
+     FUTURE VISION
+========================================= -->
+
+<section class="about-future">
+
+    <div class="container">
+
+        <div class="about-future-panel">
+
+            <div class="future-glow"></div>
+
+            <div class="future-content">
+
+                {% if about_future %}
+
+                <span class="about-eyebrow">
+                    {{ about_future.display_eyebrow }}
+                </span>
+
+                <h2>
+                    {{ about_future.display_heading }}
+                    <span>{{ about_future.display_heading_highlight }}</span>
+                </h2>
 
                 <p>
-    {{ about_profile.values }}
+                    {{ about_future.display_description }}
                 </p>
 
-            </article>
+                <div class="future-signature">
+                    <span>✦</span>
+                    {{ about_future.display_signature }}
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="future-decoration">
+                <span>∞</span>
+            </div>
 
         </div>
 
     </div>
-
-</div>
 
 </section>
 
-<!-- Quick Facts -->
-
-<section class="quick-facts ">
-
-<div class="container">
 
 
-    <div class="fact-card">
+<!-- =========================================
+     FINAL CTA
+========================================= -->
 
-        <span class="fact-icon">
-            📍
-        </span>
+<!-- =========================================
+     FINAL CTA
+========================================= -->
 
-        <h3>
-    {% trans "Location" %}
-</h3>
+<section class="about-cta">
 
-<p>
-    {% trans "Afghanistan" %}
-</p>
-    </div>
+    <div class="container">
 
+        <div class="about-cta-content">
 
-    <div class="fact-card">
+            {% if about_cta %}
 
-        <span class="fact-icon">
-            💻
-        </span>
+            <span class="about-eyebrow">
+                {{ about_cta.display_eyebrow }}
+            </span>
 
-        <h3>
-    {% trans "Focus" %}
-</h3>
+            <h2>
+                {{ about_cta.display_heading }}
+                <span>{{ about_cta.display_heading_highlight }}</span>
+            </h2>
 
-<p>
-    {% trans "Full Stack Development" %}
-</p>
+            <p>
+                {{ about_cta.display_description }}
+            </p>
 
-    </div>
+            <div class="about-cta-buttons">
 
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    {{ about_cta.display_primary_button_text }}
+                    <span>↗</span>
+                </a>
 
-    <div class="fact-card">
+                <a
+                    href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
+                    class="btn btn-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {{ about_cta.display_secondary_button_text }}
+                </a>
 
-        <span class="fact-icon">
-            🤖
-        </span>
+            </div>
 
-        <h3>
-    {% trans "Current Goal" %}
-</h3>
+            {% endif %}
 
-<p>
-    {% trans "AI & Software Engineering" %}
-</p>
-
-    </div>
-
-
-    <div class="fact-card">
-
-        <span class="fact-icon">
-            🌍
-        </span>
-
-        <h3>
-    {% trans "Languages" %}
-</h3>
-
-<p>
-    {% trans "Persian • Pashto • English" %}
-</p>
+        </div>
 
     </div>
-
-</div>
-
 
 </section>
 
-<!-- Journey -->
-
-<section class="journey ">
-
-
-<div class="container">
-
-
-    <div class="section-header">
-
-        <h2>
-    {% trans "My Journey" %}
-</h2>
-
-<p>
-    {% trans "The path that shaped my career and future vision." %}
-</p>
-
-    </div>
-
-
-    <div class="timeline">
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-year">
-                2024
-            </div>
-
-            <div class="timeline-content">
-
-                <h3>
-    {% trans "Started Software Development Journey" %}
-</h3>
-
-<p>
-    {% trans "Began learning Python and explored the fundamentals of programming." %}
-</p>
-
-            </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-year">
-                2025
-            </div>
-
-            <div class="timeline-content">
-
-                <h3>
-    {% trans "Built Real Projects" %}
-</h3>
-
-<p>
-    {% trans "Developed practical Python projects and strengthened problem-solving skills." %}
-</p>
-            </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-year">
-                2026
-            </div>
-
-            <div class="timeline-content">
-
-                <h3>
-    {% trans "Web Development & Full Stack Path" %}
-</h3>
-
-<p>
-    {% trans "Learned HTML, CSS and JavaScript while creating responsive websites." %}
-</p>
-            </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-           <div class="timeline-year">
-    {% trans "Future" %}
-</div>
-
-<div class="timeline-content">
-
-    <h3>
-        {% trans "AI Engineering & Technology Company" %}
-    </h3>
-
-    <p>
-        {% trans "Building innovative software solutions and AI-powered products that create meaningful impact." %}
-    </p>
-
-</div>
-        </div>
-
-
-    </div>
-
-</div>
-
-
-</section>
-
-<!-- CTA -->
-
-<section class="projects-cta ">
-
-
-<div class="container">
-<h2>
-    {% trans "Interested in Working Together?" %}
-</h2>
-
-<p>
-    {% trans "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software." %}
-</p>
-
-
-    <div class="cta-buttons">
-
-        <a
-            href="{% url 'contact' %}"
-            class="btn btn-primary"
-        >
-        {% trans "Contact Me" %}
-        </a>
-
-
-        <a
-            href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-            class="btn btn-secondary"
-            target="_blank"
-        >
-           {% trans "View Resume" %}
-        </a>
-
-    </div>
-
-</div>
-
-</section>
 
 </main>
 
 
-<!-- =========================
-     Footer
-========================= -->
-<footer class="footer">
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'site/css/about.css' %}">
+{% endblock %}
 
-    <div class="container">
-
-        <div class="footer-grid">
-
-
-            <!-- About -->
-            <div class="footer-column">
-
-                <h3>
-                    Rohullah Sadat
-                </h3>
-
-                <p>
-                    {% trans "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products." %}
-                </p>
-
-            </div>
+{% block extra_js %}
+<script src="{% static 'site/js/about.js' %}" defer></script>
+<script src="{% static 'site/js/apps.js' %}" defer></script>
+<script src="{% static 'site/js/animation.js' %}" defer></script>
+{% endblock %}
 
 
-            <!-- Quick Links -->
-            <div class="footer-column">
 
-                <h3>
-                    {% trans "Quick Links" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a href="{% url 'home' %}">
-                            {% trans "Home" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'about' %}">
-                            {% trans "About" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'projects' %}">
-                            {% trans "Projects" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'books' %}">
-                            {% trans "Books" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'articles' %}">
-                            {% trans "Articles" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'gallery' %}">
-                            {% trans "Gallery" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'resume' %}">
-                            {% trans "Resume" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'contact' %}">
-                            {% trans "Contact" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Resources -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Resources" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a
-                            href="https://github.com/rohullahsadat1997"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/rohullah-sadat-524424236"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="mailto:rohullahsadat1997@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            {% trans "Email" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-                            download
-                        >
-                            <i class="fas fa-file-pdf"></i>
-                            {% trans "Download Resume" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Contact -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Contact" %}
-                </h3>
-
-                <p>
-                    <a href="mailto:rohullahsadat1997@gmail.com">
-                        {% trans "Email Me" %}
-                    </a>
-                </p>
-
-                <p>
-                    {% trans "Available for Freelance" %}
-                </p>
-
-                <p>
-                    {% trans "Open to Collaboration" %}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 Rohullah Sadat.
-                {% trans "All Rights Reserved." %}
-            </p>
-
-            <p>
-                {% trans "Built with ❤️ using HTML, CSS &amp; JavaScript." %}
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
 
 
 <!-- =========================

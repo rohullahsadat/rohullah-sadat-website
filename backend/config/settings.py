@@ -5,6 +5,7 @@ import os
 
 from dotenv import load_dotenv
 
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
@@ -37,6 +38,7 @@ ALLOWED_HOSTS = [
 if RENDER_HOST:
     ALLOWED_HOSTS.append(RENDER_HOST)
 
+
 CSRF_TRUSTED_ORIGINS = [
     "https://rohullah-sadat-website-production.up.railway.app",
     "https://rohullahsadat.com",
@@ -61,7 +63,10 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+
     "core",
+    "accounts.apps.AccountsConfig",
+    "code_studio.apps.CodeStudioConfig",
 ]
 
 
@@ -120,7 +125,11 @@ TEMPLATES = [
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-if DATABASE_URL:
+USE_SQLITE = (
+    os.getenv("USE_SQLITE", "False").lower() == "true"
+)
+
+if DATABASE_URL and not USE_SQLITE:
     db_url = urlparse(DATABASE_URL)
 
     DATABASES = {
@@ -141,7 +150,7 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "data" / "db.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
         }
     }
 
@@ -152,16 +161,28 @@ else:
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "UserAttributeSimilarityValidator"
+        ),
     },
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "MinimumLengthValidator"
+        ),
     },
     {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "CommonPasswordValidator"
+        ),
     },
     {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "NumericPasswordValidator"
+        ),
     },
 ]
 
@@ -205,7 +226,10 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": (
+            "whitenoise.storage."
+            "CompressedManifestStaticFilesStorage"
+        ),
     },
 }
 
@@ -215,13 +239,20 @@ STORAGES = {
 # =========================================================
 
 MEDIA_URL = "/media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
+
 
 # =========================================================
 # RESEND EMAIL
 # =========================================================
 
 RESEND_API_KEY = os.getenv("RESEND_API_KEY")
+
+ACCOUNT_EMAIL_FROM = os.getenv(
+    "ACCOUNT_EMAIL_FROM",
+    "Rohullah Sadat <no-reply@rohullahsadat.com>",
+)
 
 CONTACT_EMAIL = os.getenv(
     "CONTACT_EMAIL",
@@ -230,7 +261,23 @@ CONTACT_EMAIL = os.getenv(
 
 
 # =========================================================
+# ACCOUNTS APPLICATION SETTINGS
+# =========================================================
+
+LOGIN_URL = "accounts:login"
+
+LOGIN_REDIRECT_URL = "accounts:profile"
+
+LOGOUT_REDIRECT_URL = "accounts:login"
+
+
+# =========================================================
 # DEFAULT PRIMARY KEY
 # =========================================================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+AUTHENTICATION_BACKENDS = [
+    "accounts.backends.EmailOrUsernameBackend",
+]

@@ -1,0 +1,288 @@
+
+{% extends "accounts/base_accounts.html" %}
+{% load static %}
+
+{% block account_title %}Edit Profile{% endblock %}
+
+{% block account_extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/profile-edit.css' %}">
+{% endblock %}
+
+{% block account_content %}
+
+<div class="profile-edit-page">
+
+    <div class="profile-edit-header">
+        <div>
+            <span class="profile-edit-eyebrow">ACCOUNT SETTINGS</span>
+            <h1>Edit Your Profile</h1>
+            <p>Update your personal information and account details.</p>
+        </div>
+
+        <a href="{% url 'accounts:profile' %}" class="profile-edit-back">
+            Back to Profile
+        </a>
+    </div>
+
+    <div class="profile-edit-card">
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="profile-edit-form"
+        >
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error-box">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- PROFILE PHOTO -->
+            <div class="profile-photo-section">
+
+                <div class="profile-photo-preview">
+                    {% if profile.avatar %}
+                        <img
+                            id="avatar-preview"
+                            src="{{ profile.avatar.url }}"
+                            alt="Profile photo"
+                        >
+                    {% else %}
+                        <div
+                            id="avatar-placeholder"
+                            class="profile-avatar-placeholder"
+                        >
+                            {{ user.first_name|default:user.username|first|upper }}
+                        </div>
+
+                        <img
+                            id="avatar-preview"
+                            src=""
+                            alt="Profile photo preview"
+                            style="display: none;"
+                        >
+                    {% endif %}
+                </div>
+
+                <div class="profile-photo-info">
+                    <h3>Profile Photo</h3>
+                    <p>Choose a clear photo for your account.</p>
+
+                    <label
+                        for="profile-avatar-input"
+                        class="profile-upload-button"
+                    >
+                        Choose Photo
+                    </label>
+
+                    {% if form.avatar.errors %}
+                        {% for error in form.avatar.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+
+                    <div class="profile-hidden-input">
+                        {{ form.avatar }}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="profile-edit-divider"></div>
+
+            <!-- ACCOUNT INFORMATION -->
+            <div class="profile-form-section">
+
+                <h2>Account Information</h2>
+                <p class="profile-section-description">
+                    Manage your username and email address.
+                </p>
+
+                <div class="profile-form-grid">
+
+                    <div class="form-group">
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">
+                            Email Address
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+
+                        <small class="form-help">
+                            A new email address must be verified before it
+                            replaces your current email address.
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="profile-edit-divider"></div>
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="profile-form-section">
+
+                <h2>Personal Information</h2>
+                <p class="profile-section-description">
+                    Tell people a little about yourself.
+                </p>
+
+                <div class="profile-form-grid">
+
+                    <div class="form-group">
+                        <label for="{{ form.first_name.id_for_label }}">
+                            First Name
+                        </label>
+
+                        {{ form.first_name }}
+
+                        {% for error in form.first_name.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.last_name.id_for_label }}">
+                            Last Name
+                        </label>
+
+                        {{ form.last_name }}
+
+                        {% for error in form.last_name.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group profile-form-full">
+                        <label for="{{ form.location.id_for_label }}">
+                            Location
+                        </label>
+
+                        {{ form.location }}
+
+                        {% for error in form.location.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group profile-form-full">
+                        <label for="{{ form.website.id_for_label }}">
+                            Website
+                        </label>
+
+                        {{ form.website }}
+
+                        {% for error in form.website.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group profile-form-full">
+                        <label for="{{ form.bio.id_for_label }}">
+                            About Me
+                        </label>
+
+                        {{ form.bio }}
+
+                        {% for error in form.bio.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+
+                        <small class="form-help">
+                            Maximum 500 characters.
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="profile-edit-divider"></div>
+
+            <!-- ACTIONS -->
+            <div class="profile-edit-actions">
+
+                <a
+                    href="{% url 'accounts:profile' %}"
+                    class="profile-cancel-button"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="profile-save-button"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block account_extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const input = document.getElementById("profile-avatar-input");
+    const preview = document.getElementById("avatar-preview");
+    const placeholder = document.getElementById("avatar-placeholder");
+
+    if (!input || !preview) {
+        return;
+    }
+
+    input.addEventListener("change", function () {
+        const file = this.files && this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            this.value = "";
+            alert("Please select a valid image file.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            preview.src = event.target.result;
+            preview.style.display = "block";
+
+            if (placeholder) {
+                placeholder.style.display = "none";
+            }
+        };
+
+        reader.readAsDataURL(file);
+    });
+});
+</script>
+{% endblock %}

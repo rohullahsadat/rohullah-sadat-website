@@ -54,92 +54,10 @@
 
 {% block content %}
 
+
+
 <div id="scroll-progress"></div>
 
-
-<!-- =========================
-     HEADER
-========================= -->
-
-<header class="header">
-
-    <div class="container">
-
-        <a href="{% url 'home' %}" class="logo">
-            {% if LANGUAGE_CODE == "fa" %}
-                روح‌الله سادات
-            {% else %}
-                Rohullah Sadat
-            {% endif %}
-        </a>
-
-        <nav class="navbar">
-
-            <ul class="nav-list">
-
-                <li>
-    <a href="{% url 'home' %}">
-        {% trans "Home" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'about' %}">
-        {% trans "About" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'projects' %}">
-        {% trans "Projects" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'books' %}">
-        {% trans "Books" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'articles' %}">
-        {% trans "Articles" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'gallery' %}">
-        {% trans "Gallery" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'resume' %}">
-        {% trans "Resume" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'contact' %}">
-        {% trans "Contact" %}
-    </a>
-            </ul>
-
-        </nav>
-
-        {% include "site/partials/language_switcher.html" %}
-
-        <button class="menu-toggle" aria-label="Open Menu">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <button class="theme-toggle">
-            🌙
-        </button>
-
-    </div>
-
-</header>
 
 
 <main>
@@ -338,6 +256,7 @@
     </div>
 
 </section>
+
 <!-- =========================
      PROJECTS
 ========================= -->
@@ -365,20 +284,13 @@
 
                     {% endif %}
 
-
                     <div class="project-image">
 
                         {% if project.image %}
 
                             <img
                                 src="{{ project.image.url }}"
-
-                                {% if LANGUAGE_CODE == "fa" %}
-                                    alt="{{ project.title_fa|default:project.title }}"
-                                {% else %}
-                                    alt="{{ project.title }}"
-                                {% endif %}
-
+                                alt="{{ project.display_title }}"
                                 loading="lazy"
                                 decoding="async"
                             >
@@ -387,9 +299,7 @@
 
                     </div>
 
-
                     <div class="project-content">
-
 
                         <div class="project-labels">
 
@@ -397,35 +307,19 @@
                                 {{ project.get_category_display }}
                             </span>
 
-
                             <span class="project-level">
                                 {{ project.get_level_display }}
                             </span>
 
                         </div>
 
-
                         <h3>
-
-                            {% if LANGUAGE_CODE == "fa" %}
-                                {{ project.title_fa|default:project.title }}
-                            {% else %}
-                                {{ project.title }}
-                            {% endif %}
-
+                            {{ project.display_title }}
                         </h3>
 
-
                         <p>
-
-                            {% if LANGUAGE_CODE == "fa" %}
-                                {{ project.description_fa|default:project.description }}
-                            {% else %}
-                                {{ project.description }}
-                            {% endif %}
-
+                            {{ project.display_description }}
                         </p>
-
 
                         <div class="project-tech">
 
@@ -437,22 +331,19 @@
 
                         </div>
 
-
                         <div class="project-meta">
 
                             <span>
                                 📅 {{ project.year }}
                             </span>
 
-
                             {% if project.duration %}
 
                                 <span>
-                                    ⏱ {{ project.duration }}
+                                    ⏱ {{ project.display_duration }}
                                 </span>
 
                             {% endif %}
-
 
                             <span class="project-status {{ project.status }}">
                                 {{ project.get_status_display }}
@@ -460,9 +351,7 @@
 
                         </div>
 
-
                         <div class="project-buttons">
-
 
                             {% if project.live_url %}
 
@@ -477,7 +366,6 @@
 
                             {% endif %}
 
-
                             {% if project.github_url %}
 
                                 <a
@@ -491,7 +379,6 @@
 
                             {% endif %}
 
-
                             <a
                                 href="{% url 'project_details' project.id %}"
                                 class="btn-details"
@@ -499,13 +386,34 @@
                                 📄 {% trans "Details" %}
                             </a>
 
+                            {% if user.is_authenticated %}
+    {% if project.is_saved %}
+        <span class="btn-details project-save-button is-saved">
+            ✓ {% trans "Saved" %}
+        </span>
+    {% else %}
+        <form method="post"
+              action="{% url 'accounts:save_item' 'project' project.id %}"
+              class="project-save-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="btn-details project-save-button">
+                ♡ {% trans "Save" %}
+            </button>
+        </form>
+    {% endif %}
+{% else %}
+    <a href="{% url 'accounts:login' %}"
+       class="btn-details project-save-button">
+        ♡ {% trans "Sign in to save" %}
+    </a>
+{% endif %}
 
                         </div>
 
                     </div>
 
                 </article>
-
 
             {% empty %}
 
@@ -565,189 +473,10 @@
 
 
 </main>
-<!-- =========================
-     Footer
-========================= -->
-<footer class="footer">
 
-    <div class="container">
-
-        <div class="footer-grid">
-
-
-            <!-- About -->
-            <div class="footer-column">
-
-                <h3>
-                    Rohullah Sadat
-                </h3>
-
-                <p>
-                    {% trans "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products." %}
-                </p>
-
-            </div>
-
-
-            <!-- Quick Links -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Quick Links" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a href="{% url 'home' %}">
-                            {% trans "Home" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'about' %}">
-                            {% trans "About" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'projects' %}">
-                            {% trans "Projects" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'books' %}">
-                            {% trans "Books" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'articles' %}">
-                            {% trans "Articles" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'gallery' %}">
-                            {% trans "Gallery" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'resume' %}">
-                            {% trans "Resume" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'contact' %}">
-                            {% trans "Contact" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Resources -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Resources" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a
-                            href="https://github.com/rohullahsadat1997"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/rohullah-sadat-524424236"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="mailto:rohullahsadat1997@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            {% trans "Email" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-                            download
-                        >
-                            <i class="fas fa-file-pdf"></i>
-                            {% trans "Download Resume" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Contact -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Contact" %}
-                </h3>
-
-                <p>
-                    <a href="mailto:rohullahsadat1997@gmail.com">
-                        {% trans "Email Me" %}
-                    </a>
-                </p>
-
-                <p>
-                    {% trans "Available for Freelance" %}
-                </p>
-
-                <p>
-                    {% trans "Open to Collaboration" %}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 Rohullah Sadat.
-                {% trans "All Rights Reserved." %}
-            </p>
-
-            <p>
-                {% trans "Built with ❤️ using HTML, CSS &amp; JavaScript." %}
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'site/css/projects.css' %}">
+{% endblock %}
 <!-- =========================
      Back To Top
 ========================= -->
@@ -758,6 +487,7 @@
 >
     <i class="fas fa-arrow-up"></i>
 </button>
+
 
 {% endblock %}
 

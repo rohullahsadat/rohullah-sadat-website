@@ -27,1017 +27,292 @@
 {% block content %}
     <div id="scroll-progress"></div>
 
-      <header class="header">
-<div class="container">
-      <a href="{% url 'home' %}" class="logo">
-            Rohullah Sadat
-        </a>
-
-    </a>
-    <nav class="navbar">
-        <ul class="nav-list">
-            <li>
-    <a href="{% url 'home' %}">
-        {% trans "Home" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'about' %}">
-        {% trans "About" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'projects' %}">
-        {% trans "Projects" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'books' %}">
-        {% trans "Books" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'articles' %}">
-        {% trans "Articles" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'gallery' %}">
-        {% trans "Gallery" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'resume' %}">
-        {% trans "Resume" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'contact' %}">
-        {% trans "Contact" %}
-    </a>
-</li>
-        </ul>
-    </nav>
-    {% include "site/partials/language_switcher.html" %}
-    <button class="menu-toggle" aria-label="Open Menu">
-<i class="fas fa-bars"></i>
-</button>
-    <button class="theme-toggle">
-        🌙
-    </button>
-</div>
-
-</header>
-<main>
-<!-- Hero -->
-<!-- Overview -->
-<!-- Technologies -->
-<!-- Features -->
-<!-- Gallery -->
-<!-- Video -->
-<!-- Challenges -->
-<!-- What I Learned -->
-<!-- Future Improvements -->
-<!-- Resources -->
+      
 
 
 
-<!-- =========================
-     PROJECT HERO
-========================= -->
-
-<section class="project-hero">
-
-    <div class="container">
-
-        <p class="section-tag">
-            {% trans "Featured Project" %}
-        </p>
-
-        <h1>
-            {% if LANGUAGE_CODE == "fa" %}
-                {{ project.title_fa }}
-            {% else %}
-                {{ project.title }}
-            {% endif %}
-        </h1>
-
-        <p class="project-hero-description">
-            {% if LANGUAGE_CODE == "fa" %}
-                {{ project.description_fa }}
-            {% else %}
-                {{ project.description }}
-            {% endif %}
-        </p>
-
-        <div class="project-meta">
-
-            <span>
-                📅 {{ project.year }}
-            </span>
-
-            <span>
-                🟢 {{ project.get_status_display }}
-            </span>
-
-            <span>
-                🌍 {{ project.get_category_display }}
-            </span>
-
-        </div>
-
-    </div>
-
-</section>
+{% load static i18n %}
 
 
-<!-- =========================
-     PROJECT OVERVIEW
-========================= -->
+<main class="project-details-page">
 
-<section class="project-overview">
+    <!-- PROJECT HERO -->
+    <section class="pd-hero">
+        <div class="container pd-container">
 
-    <div class="container">
+            <a href="{% url 'contact' %}" class="pd-back-link">
+                <span>←</span>
+                {% trans "Let's work together" %}
+            </a>
 
-        <div class="section-header">
+            <div class="pd-hero-content">
 
-            <h2>
-                {% trans "Project Overview" %}
-            </h2>
+                <div class="pd-hero-text">
+                    <span class="pd-eyebrow">
+                        {% trans "PROJECT SHOWCASE" %}
+                    </span>
 
-            <p>
-                {% if LANGUAGE_CODE == "fa" %}
-                    {{ project.detail.overview_fa }}
-                {% else %}
-                    {{ project.detail.overview }}
-                {% endif %}
-            </p>
+                    <h1>
+                        {{ project.display_title }}
+                    </h1>
 
-        </div>
+                    <p class="pd-hero-description">
+                        {{ project.display_description }}
+                    </p>
 
-
-        <div class="overview-content">
-
-            <div class="overview-text">
-
-                <p>
-                    {% trans "This personal portfolio website was created to showcase my skills, projects, and learning journey as a future Full Stack Developer. It serves as my professional online presence where visitors can explore my work, read my articles, discover my books, and connect with me." %}
-                </p>
-
-                <p>
-                    {% trans "The website is designed with a clean, responsive, and modern interface while following best practices in HTML, CSS, accessibility, and performance." %}
-                </p>
-
-            </div>
-
-
-            <div class="overview-info">
-
-                <div class="info-box">
-                    <h4>{% trans "Project Type" %}</h4>
-                    <p>{% trans "Personal Portfolio" %}</p>
+                    <div class="pd-meta">
+                        <span>{{ project.year }}</span>
+                        <span>{{ project.get_category_display }}</span>
+                        <span>{{ project.get_status_display }}</span>
+                    </div>
                 </div>
 
-                <div class="info-box">
-                    <h4>{% trans "Role" %}</h4>
-                    <p>{% trans "Designer & Developer" %}</p>
-                </div>
-
-                <div class="info-box">
-                    <h4>{% trans "Duration" %}</h4>
-                    <p>{% trans "2 Weeks" %}</p>
-                </div>
-
-                <div class="info-box">
-                    <h4>{% trans "Status" %}</h4>
-                    <p>{% trans "Completed" %}</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     TECHNOLOGIES
-========================= -->
-
-<section class="project-technologies">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Technologies Used" %}
-            </h2>
-
-            <p>
-                {% trans "The core technologies and tools used to build this project." %}
-            </p>
-
-        </div>
-
-
-        <div class="tech-grid">
-
-            <div class="tech-card">
-                <span class="tech-icon">
-                    <i class="fab fa-html5"></i>
-                </span>
-
-                <h3>HTML5</h3>
-
-                <p>
-                    {% trans "Semantic and accessible page structure." %}
-                </p>
-            </div>
-
-
-            <div class="tech-card">
-                <span class="tech-icon">
-                    <i class="fab fa-css3-alt"></i>
-                </span>
-
-                <h3>CSS3</h3>
-
-                <p>
-                    {% trans "Modern styling with Flexbox, Grid and animations." %}
-                </p>
-            </div>
-
-
-            <div class="tech-card">
-
-                <span class="tech-icon">
-                    <i class="fas fa-code"></i>
-                </span>
-
-                <h3>
-                    {% trans "Responsive Design" %}
-                </h3>
-
-                <p>
-                    {% trans "Optimized for desktop, tablet and mobile devices." %}
-                </p>
-
-            </div>
-
-
-            <div class="tech-card">
-
-                <span class="tech-icon">
-                    ⚙️
-                </span>
-
-                <h3>VS Code</h3>
-
-                <p>
-                    {% trans "Developed using Visual Studio Code." %}
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     FEATURES
-========================= -->
-
-<section class="project-features">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Key Features" %}
-            </h2>
-
-            <ul>
-
-                {% for feature in project.detail.features.splitlines %}
-
-                    {% if feature %}
-                        <li>{{ feature }}</li>
-                    {% endif %}
-
-                {% endfor %}
-
-            </ul>
-
-        </div>
-
-
-        <div class="features-grid">
-
-            <div class="feature-item">
-                {% trans "✅ Responsive Design" %}
-            </div>
-
-            <div class="feature-item">
-                {% trans "🌙 Dark Mode" %}
-            </div>
-
-            <div class="feature-item">
-                {% trans "📱 Mobile Friendly" %}
-            </div>
-
-            <div class="feature-item">
-                {% trans "⚡ Fast Performance" %}
-            </div>
-
-            <div class="feature-item">
-                {% trans "🎨 Modern UI Design" %}
-            </div>
-
-            <div class="feature-item">
-                {% trans "📂 Project Showcase" %}
-            </div>
-
-            <div class="feature-item">
-                {% trans "📚 Books & Articles Pages" %}
-            </div>
-
-            <div class="feature-item">
-                {% trans "📧 Contact Section" %}
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     PROJECT GALLERY
-========================= -->
-
-<section class="project-gallery">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Project Gallery" %}
-            </h2>
-
-            <p>
-                {% trans "Explore different screenshots of the project interface and design." %}
-            </p>
-
-        </div>
-
-
-        <div class="gallery-grid">
-
-            <div class="gallery-item">
-                <img
-                    src="{% static 'site/images/portfolio.png' %}"
-                    alt="{% trans 'Portfolio' %}"
-                    loading="lazy"
-                    decoding="async"
-                >
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="{% static 'site/images/portfolio.png' %}"
-                    alt="{% trans 'Homepage' %}"
-                    loading="lazy"
-                    decoding="async"
-                >
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="{% static 'site/images/portfolio.png' %}"
-                    alt="{% trans 'README Page' %}"
-                    loading="lazy"
-                    decoding="async"
-                >
-            </div>
-
-            <div class="gallery-item">
-                <img
-                    src="{% static 'site/images/portfolio.png' %}"
-                    alt="{% trans 'README Page' %}"
-                    loading="lazy"
-                    decoding="async"
-                >
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     PROJECT VIDEO
-========================= -->
-
-{% if project.gallery_videos.all %}
-
-<section class="project-video">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Project Demo" %}
-            </h2>
-
-            <p>
-                {% trans "Watch demonstrations of this project in action." %}
-            </p>
-
-        </div>
-
-
-        {% if project_videos %}
-
-            <div class="video-grid">
-
-                {% for gallery_video in project_videos %}
-
-                    <article class="video-card">
-
-                        <video
-                            controls
-                            preload="metadata"
+                {% if project.image %}
+                    <div class="pd-hero-image">
+                        <div class="pd-image-glow"></div>
+                        <img
+                            src="{{ project.image.url }}"
+                            alt="{{ project.display_title }}"
+                            loading="eager"
                         >
+                    </div>
+                {% endif %}
 
-                            <source
-                                src="{{ gallery_video.video.url }}"
-                            >
+            </div>
+        </div>
+    </section>
 
+
+    <!-- PROJECT OVERVIEW -->
+    {% if project_detail and project_detail.display_overview %}
+    <section class="pd-section pd-overview">
+        <div class="container pd-container">
+
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "THE IDEA" %}</span>
+                <h2>{% trans "About This Project" %}</h2>
+            </div>
+
+            <div class="pd-overview-content">
+                <div class="pd-overview-text">
+                    {{ project_detail.display_overview|linebreaks }}
+                </div>
+
+                <div class="pd-info-card">
+                    <div class="pd-info-item">
+                        <span>{% trans "Year" %}</span>
+                        <strong>{{ project.year }}</strong>
+                    </div>
+
+                    <div class="pd-info-item">
+                        <span>{% trans "Category" %}</span>
+                        <strong>{{ project.get_category_display }}</strong>
+                    </div>
+
+                    <div class="pd-info-item">
+                        <span>{% trans "Status" %}</span>
+                        <strong>{{ project.get_status_display }}</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    {% endif %}
+
+
+    <!-- PROJECT ROLE -->
+    {% if project_detail and project_detail.display_role %}
+    <section class="pd-section pd-role">
+        <div class="container pd-container">
+
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "MY CONTRIBUTION" %}</span>
+                <h2>{% trans "My Role" %}</h2>
+            </div>
+
+            <p>{{ project_detail.display_role }}</p>
+
+        </div>
+    </section>
+    {% endif %}
+
+
+    <!-- TECHNOLOGIES -->
+    {% if project.technology_list %}
+    <section class="pd-section pd-technologies">
+        <div class="container pd-container">
+
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "TECH STACK" %}</span>
+                <h2>{% trans "Technologies Used" %}</h2>
+                <p>{% trans "Tools and technologies behind this project." %}</p>
+            </div>
+
+            <div class="pd-tech-list">
+                {% for technology in project.technology_list %}
+                    <span class="pd-tech-item">{{ technology }}</span>
+                {% endfor %}
+            </div>
+
+        </div>
+    </section>
+    {% endif %}
+
+
+    <!-- KEY FEATURES -->
+    {% if project_detail and project_detail.display_features %}
+    <section class="pd-section pd-features">
+        <div class="container pd-container">
+
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "WHAT IT CAN DO" %}</span>
+                <h2>{% trans "Key Features" %}</h2>
+            </div>
+
+            <div class="pd-feature-list">
+                {% for feature in project_detail.display_features.splitlines %}
+                    {% if feature %}
+                        <div class="pd-feature-item">
+                            <span class="pd-feature-icon">✦</span>
+                            <span>{{ feature }}</span>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+        </div>
+    </section>
+    {% endif %}
+
+
+    <!-- PROJECT VIDEOS -->
+    {% if project_videos %}
+    <section class="pd-section pd-videos">
+        <div class="container pd-container">
+
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "IN ACTION" %}</span>
+                <h2>{% trans "Project Demo" %}</h2>
+            </div>
+
+            <div class="pd-video-grid">
+                {% for gallery_video in project_videos %}
+                    <article class="pd-video-card">
+
+                        <video controls preload="metadata">
+                            <source src="{{ gallery_video.video.url }}">
                             {% trans "Your browser does not support the video element." %}
-
                         </video>
 
-
-                        {% if gallery_video.title %}
-
-                            <h3>
-                                {% if LANGUAGE_CODE == "fa" and gallery_video.title_fa %}
-                                    {{ gallery_video.title_fa }}
-                                {% else %}
-                                    {{ gallery_video.title }}
-                                {% endif %}
-                            </h3>
-
+                        {% if gallery_video.display_title %}
+                            <h3>{{ gallery_video.display_title }}</h3>
                         {% endif %}
 
-
-                        {% if gallery_video.description %}
-
-                            <p>
-                                {% if LANGUAGE_CODE == "fa" and gallery_video.description_fa %}
-                                    {{ gallery_video.description_fa }}
-                                {% else %}
-                                    {{ gallery_video.description }}
-                                {% endif %}
-                            </p>
-
+                        {% if gallery_video.display_description %}
+                            <p>{{ gallery_video.display_description }}</p>
                         {% endif %}
 
                     </article>
-
                 {% endfor %}
-
             </div>
 
-        {% endif %}
-
-    </div>
-
-</section>
-
-{% endif %}
-
-
-<!-- =========================
-     CHALLENGES
-========================= -->
-
-<section class="project-challenges">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Challenges & Solutions" %}
-            </h2>
-
-            <p>
-                {% trans "Every project brings new challenges. Here are some of the key problems I faced and how I solved them." %}
-            </p>
-
         </div>
+    </section>
+    {% endif %}
 
 
-        <div class="challenge-list">
+    <!-- CHALLENGES -->
+    {% if challenges %}
+    <section class="pd-section pd-challenges">
+        <div class="container pd-container">
 
-            {% if LANGUAGE_CODE == "fa" %}
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "THE PROCESS" %}</span>
+                <h2>{% trans "Challenges & Solutions" %}</h2>
+            </div>
 
-                {% for challenge in challenges_fa %}
-
-                    <div class="challenge-card">
-
-                        <h3>
-                            🎯 {{ challenge }}
-                        </h3>
-
-                    </div>
-
-                {% empty %}
-
-                    <p>
-                        {% trans "No challenges added yet." %}
-                    </p>
-
-                {% endfor %}
-
-            {% else %}
-
+            <div class="pd-challenge-list">
                 {% for challenge in challenges %}
-
-                    <div class="challenge-card">
-
-                        <h3>
-                            🎯 {{ challenge }}
-                        </h3>
-
+                    <div class="pd-challenge-item">
+                        <span>↗</span>
+                        <p>{{ challenge }}</p>
                     </div>
-
-                {% empty %}
-
-                    <p>
-                        {% trans "No challenges added yet." %}
-                    </p>
-
                 {% endfor %}
-
-            {% endif %}
-
-        </div>
-
-
-        <div class="challenge-card">
-
-            <h3>
-                🚀 {% trans "Performance" %}
-            </h3>
-
-            <p>
-                {% trans "Optimized images, reused CSS components, and followed semantic HTML practices to improve loading speed and maintainability." %}
-            </p>
+            </div>
 
         </div>
-
-    </div>
-
-</section>
+    </section>
+    {% endif %}
 
 
-<!-- =========================
-     WHAT I LEARNED
-========================= -->
+    <!-- WHAT I LEARNED -->
+    {% if project_detail and project_detail.display_what_i_learned %}
+    <section class="pd-section pd-learning">
+        <div class="container pd-container">
 
-<section class="project-learning">
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "GROWTH" %}</span>
+                <h2>{% trans "What I Learned" %}</h2>
+            </div>
 
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "What I Learned" %}
-            </h2>
-
-            <p>
-                {% trans "Every project is an opportunity to improve my technical skills and gain valuable experience." %}
-            </p>
+            <div class="pd-learning-content">
+                {{ project_detail.display_what_i_learned|linebreaks }}
+            </div>
 
         </div>
+    </section>
+    {% endif %}
 
 
-        <div class="learning-grid">
+    <!-- FUTURE IMPROVEMENTS -->
+    {% if project_detail and project_detail.display_future_improvements %}
+    <section class="pd-section pd-future">
+        <div class="container pd-container">
 
-            <div class="learning-card">
+            <div class="pd-section-heading">
+                <span class="pd-eyebrow">{% trans "WHAT'S NEXT" %}</span>
+                <h2>{% trans "Future Improvements" %}</h2>
+            </div>
 
-                <h3>
-                    🌐 {% trans "Semantic HTML" %}
-                </h3>
+            <div class="pd-future-content">
+                {{ project_detail.display_future_improvements|linebreaks }}
+            </div>
+
+        </div>
+    </section>
+    {% endif %}
+
+
+    <!-- FINAL CTA -->
+    <section class="pd-section pd-cta">
+        <div class="container pd-container">
+
+            <div class="pd-cta-panel">
+                <span class="pd-eyebrow">{% trans "HAVE AN IDEA?" %}</span>
+
+                <h2>{% trans "Let's Build Something Great Together" %}</h2>
 
                 <p>
-                    {% trans "Learned how to build accessible and well-structured web pages using semantic HTML elements." %}
+                    {% trans "Have a project in mind? Let's discuss how we can turn your idea into reality." %}
                 </p>
 
-            </div>
-
-
-            <div class="learning-card">
-
-                <h3>
-                    🎨 {% trans "CSS Architecture" %}
-                </h3>
-
-                <p>
-                    {% trans "Organized styles into reusable components, variables, utilities, layouts, and responsive files." %}
-                </p>
-
-            </div>
-
-
-            <div class="learning-card">
-
-                <h3>
-                    📱 {% trans "Responsive Design" %}
-                </h3>
-
-                <p>
-                    {% trans "Improved my ability to create layouts that work seamlessly across all screen sizes." %}
-                </p>
-
-            </div>
-
-
-            <div class="learning-card">
-
-                <h3>
-                    🚀 {% trans "Project Organization" %}
-                </h3>
-
-                <p>
-                    {% trans "Built a scalable folder structure for HTML, CSS, JavaScript, images, fonts, videos, and future development." %}
-                </p>
-
-            </div>
-
-
-            <div class="learning-card">
-
-                <h3>
-                    💻 Git & GitHub
-                </h3>
-
-                <p>
-                    {% trans "Practiced version control, repository management, and publishing projects with GitHub Pages." %}
-                </p>
-
-            </div>
-
-
-            <div class="learning-card">
-
-                <h3>
-                    🧩 {% trans "UI Design" %}
-                </h3>
-
-                <p>
-                    {% trans "Learned how to design clean, modern, and reusable user interface components." %}
-                </p>
-
+                <a href="{% url 'contact' %}" class="pd-cta-button">
+                    {% trans "Start a Conversation" %}
+                    <span>↗</span>
+                </a>
             </div>
 
         </div>
-
-    </div>
-
-</section>
-<section class="project-features">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% translate "Key Features" %}
-            </h2>
-
-            {% if LANGUAGE_CODE == "fa" %}
-                <ul>
-                    {% for feature in project.detail.features_fa.splitlines %}
-                        {% if feature %}
-                            <li>{{ feature }}</li>
-                        {% endif %}
-                    {% endfor %}
-                </ul>
-            {% else %}
-                <ul>
-                    {% for feature in project.detail.features.splitlines %}
-                        {% if feature %}
-                            <li>{{ feature }}</li>
-                        {% endif %}
-                    {% endfor %}
-                </ul>
-            {% endif %}
-
-        </div>
-
-
-        <div class="features-grid">
-
-            <div class="feature-item">
-                ✅ {% translate "Responsive Design" %}
-            </div>
-
-            <div class="feature-item">
-                🌙 {% translate "Dark Mode" %}
-            </div>
-
-            <div class="feature-item">
-                📱 {% translate "Mobile Friendly" %}
-            </div>
-
-            <div class="feature-item">
-                ⚡ {% translate "Fast Performance" %}
-            </div>
-
-            <div class="feature-item">
-                🎨 {% translate "Modern UI Design" %}
-            </div>
-
-            <div class="feature-item">
-                📂 {% translate "Project Showcase" %}
-            </div>
-
-            <div class="feature-item">
-                📚 {% translate "Books & Articles Pages" %}
-            </div>
-
-            <div class="feature-item">
-                📧 {% translate "Contact Section" %}
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<section class="project-resources">
-    <div class="container">
-        <div class="section-header">
-            <h2>{% trans "Project Resources" %}</h2>
-            <p>
-              {% trans "Explore the project source code, live website, and documentation." %}
-            </p>
-        </div>
-        <div class="resource-buttons">
-            <a href="https://rohullahsadat1997.github.io/portfolio/"
-               class="btn btn-primary"
-               target="_blank">
-                🌐 Live Demo
-            </a>
-            <a href="https://github.com/rohullahsadat1997/portfolio"
-               class="btn btn-secondary"
-               target="_blank">
-                💻 GitHub Repository
-            </a>
-            <a href="../README.md"
-               class="btn btn-outline">
-                📄 Documentation
-            </a>
-        </div>
-    </div>
-</section>
-
-<section class="projects-cta">
-    <div class="container">
-        <h2>
-           {% trans "Interested in Working Together?" %} 
-        </h2>
-        <p>
-            {% trans "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software." %}
-        </p>
-        <div class="cta-buttons">
-           <a
-                href="{% url 'contact' %}"
-                class="btn btn-primary"
-            >
-                {% trans "Contact Me" %}
-            </a>
-
-            <a
-                href="{% url 'resume' %}"
-                class="btn btn-secondary"
-            >
-                {% trans "View Resume" %}
-            </a>
-
-        </div>
-    </div>
-</section>
+    </section>
 
 </main>
 
+
    
-
-<!-- =========================
-     Footer
-========================= -->
-<footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-grid">
-
-
-            <!-- About -->
-            <div class="footer-column">
-
-                <h3>
-                    Rohullah Sadat
-                </h3>
-
-                <p>
-                    {% trans "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products." %}
-                </p>
-
-            </div>
-
-
-            <!-- Quick Links -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Quick Links" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a href="{% url 'home' %}">
-                            {% trans "Home" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'about' %}">
-                            {% trans "About" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'projects' %}">
-                            {% trans "Projects" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'books' %}">
-                            {% trans "Books" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'articles' %}">
-                            {% trans "Articles" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'gallery' %}">
-                            {% trans "Gallery" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'resume' %}">
-                            {% trans "Resume" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'contact' %}">
-                            {% trans "Contact" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Resources -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Resources" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a
-                            href="https://github.com/rohullahsadat1997"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/rohullah-sadat-524424236"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="mailto:rohullahsadat1997@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            {% trans "Email" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-                            download
-                        >
-                            <i class="fas fa-file-pdf"></i>
-                            {% trans "Download Resume" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Contact -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Contact" %}
-                </h3>
-
-                <p>
-                    <a href="mailto:rohullahsadat1997@gmail.com">
-                        {% trans "Email Me" %}
-                    </a>
-                </p>
-
-                <p>
-                    {% trans "Available for Freelance" %}
-                </p>
-
-                <p>
-                    {% trans "Open to Collaboration" %}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 Rohullah Sadat.
-                {% trans "All Rights Reserved." %}
-            </p>
-
-            <p>
-                {% trans "Built with ❤️ using HTML, CSS &amp; JavaScript." %}
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'site/css/project_details.css' %}">
+{% endblock %}
 <!-- =========================
      Back To Top
 ========================= -->

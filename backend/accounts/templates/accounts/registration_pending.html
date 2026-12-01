@@ -1,0 +1,60 @@
+
+{% extends "accounts/base_accounts.html" %}
+{% load i18n %}
+
+{% block account_title %}{% trans "Verify Your Email" %}{% endblock %}
+
+{% block account_content %}
+<section class="account-page registration-pending">
+    <div class="account-container">
+        <div class="account-card verification-card">
+
+            <div class="verification-icon">
+                <span>✉</span>
+                <span class="verification-check">✓</span>
+            </div>
+
+            <span class="verification-label">
+                {% trans "ACCOUNT CREATED" %}
+            </span>
+
+            <h1>{% trans "One Last Step!" %}</h1>
+
+            <p class="verification-intro">
+                {% trans "Your account has been created successfully." %}
+            </p>
+
+            <div class="verification-message">
+                <p>{% trans "We have sent a verification link to:" %}</p>
+                <strong class="account-email">{{ email }}</strong>
+            </div>
+
+            <div class="verification-steps">
+                <div class="step-number">1</div>
+                <p>{% trans "Open your email inbox." %}</p>
+
+                <div class="step-number">2</div>
+                <p>{% trans "Find the verification email from us." %}</p>
+
+                <div class="step-number">3</div>
+                <p>{% trans "Click the verification link to activate your account." %}</p>
+            </div>
+
+            <p class="account-help">
+                <span>ⓘ</span>
+                {% trans "Didn't receive the email? Check your spam or junk folder." %}
+            </p>
+
+            <a href="{% url 'accounts:login' %}" class="account-button">
+                {% trans "Go to Login" %}
+                <span>←</span>
+            </a>
+
+            <div class="verification-footer">
+                {% trans "Thank you for joining us!" %}
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
