@@ -1,10 +1,11 @@
 # Persian translations for Rohullah Sadat Website.
 # Copyright (C) 2026
 # This file is distributed under the same license as the project.
-
 msgid ""
 msgstr ""
 "Project-Id-Version: Rohullah Sadat Website 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-13 22:31+0330\n"
 "PO-Revision-Date: 2026-08-23 00:00+0330\n"
 "Last-Translator: Rohullah Sadat\n"
 "Language-Team: Persian\n"
@@ -14,950 +15,5105 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-# =========================================================
-# NAVIGATION
-# =========================================================
+#: .\core\forms.py:10
+#, fuzzy
+#| msgid "Your Name"
+msgid "Name"
+msgstr "نام شما"
 
-msgid "Home"
-msgstr "خانه"
-
-msgid "About"
-msgstr "درباره من"
-
-msgid "Projects"
-msgstr "پروژه‌ها"
-
-msgid "Books"
-msgstr "کتاب‌ها"
-
-msgid "Articles"
-msgstr "مقالات"
-
-msgid "Gallery"
-msgstr "گالری"
-
-msgid "Resume"
-msgstr "رزومه"
-
-msgid "Contact"
-msgstr "تماس"
-
-
-# =========================================================
-# HOME
-# =========================================================
-
-msgid "Hello, I'm"
-msgstr "سلام، من"
-
-msgid "Full Stack Developer"
-msgstr "توسعه‌دهنده فول‌استک"
-
-msgid "Building technology that creates opportunities through software development, education and innovation."
-msgstr "ساخت فناوری‌هایی که از طریق توسعه نرم‌افزار، آموزش و نوآوری فرصت ایجاد می‌کنند."
-
-msgid "View Projects"
-msgstr "مشاهده پروژه‌ها"
-
-msgid "Download CV"
-msgstr "دانلود رزومه"
-
-msgid "20+ Projects"
-msgstr "۲۰+ پروژه"
-
-msgid "Author"
-msgstr "نویسنده"
-
-msgid "AI Journey"
-msgstr "مسیر هوش مصنوعی"
-
-msgid "Technical Skills"
-msgstr "مهارت‌های فنی"
-
-msgid "Technologies and tools I use to build modern software."
-msgstr "فناوری‌ها و ابزارهایی که برای ساخت نرم‌افزارهای مدرن استفاده می‌کنم."
-
-msgid "Front-End"
-msgstr "فرانت‌اند"
-
-msgid "Responsive Design"
-msgstr "طراحی واکنش‌گرا"
-
-msgid "Back-End"
-msgstr "بک‌اند"
-
-msgid "Database"
-msgstr "پایگاه داده"
-
-msgid "Tools"
-msgstr "ابزارها"
-
-msgid "Featured Projects"
-msgstr "پروژه‌های منتخب"
-
-msgid "Explore my software development projects across multiple technologies and skill levels."
-msgstr "پروژه‌های توسعه نرم‌افزار من را در زمینه فناوری‌ها و سطوح مختلف مهارت بررسی کنید."
-
-msgid "All"
-msgstr "همه"
-
-msgid "Web"
-msgstr "وب"
-
-msgid "Python"
-msgstr "پایتون"
-
-msgid "Full Stack"
-msgstr "فول‌استک"
-
-msgid "AI"
-msgstr "هوش مصنوعی"
-
-msgid "Let's Build Something Great Together"
-msgstr "بیایید با هم چیز بزرگی بسازیم"
-
-msgid "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software."
-msgstr "همیشه آماده گفت‌وگو درباره پروژه‌های جدید، ایده‌های خلاقانه و فرصت‌های ساخت نرم‌افزارهای ارزشمند هستم."
-
-msgid "View Resume"
-msgstr "مشاهده رزومه"
-
-
-# =========================================================
-# FOOTER
-# =========================================================
-
-msgid "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products."
-msgstr "توسعه‌دهنده فول‌استک، نویسنده و کارآفرین آینده در حوزه هوش مصنوعی، علاقه‌مند به ساخت محصولات دیجیتال تأثیرگذار."
-
-msgid "Quick Links"
-msgstr "لینک‌های سریع"
-
-msgid "Resources"
-msgstr "منابع"
-
+#: .\core\forms.py:19 .\core\templates\site\contact.html:175
 msgid "Email"
 msgstr "ایمیل"
 
-msgid "Download Resume"
-msgstr "دانلود رزومه"
+#: .\core\forms.py:29 .\core\templates\site\contact.html:498
+msgid "Subject"
+msgstr "موضوع"
 
-msgid "Email Me"
-msgstr "ارسال ایمیل"
+#: .\core\forms.py:33
+#, fuzzy
+#| msgid "Your Message"
+msgid "Message"
+msgstr "پیام شما"
 
-msgid "Available for Freelance"
-msgstr "آماده همکاری فریلنسری"
+#: .\core\forms.py:43 .\core\templates\site\contact.html:540
+msgid "Attachment"
+msgstr "پیوست"
 
-msgid "Open to Collaboration"
-msgstr "آماده همکاری"
+#: .\core\forms.py:44
+#, fuzzy
+#| msgid "PDF, JPG, JPEG or PNG — Maximum 5MB"
+msgid "Optional. PDF, JPG, JPEG, or PNG. Maximum size: 5 MB."
+msgstr "PDF، JPG، JPEG یا PNG — حداکثر ۵ مگابایت"
 
-msgid "All Rights Reserved."
-msgstr "تمامی حقوق محفوظ است."
+#: .\core\forms.py:59
+msgid "File size must not exceed 5 MB."
+msgstr ""
 
-msgid "Built with ❤️ using HTML, CSS &amp; JavaScript."
-msgstr "ساخته‌شده با ❤️ با استفاده از HTML، CSS و JavaScript."
+#: .\core\forms.py:76
+msgid "Only PDF, JPG, JPEG, and PNG files are allowed."
+msgstr ""
 
-msgid "Back to top"
-msgstr "بازگشت به بالا"
-
-
-# =========================================================
-# ABOUT
-# =========================================================
-
-msgid "About Me"
-msgstr "درباره من"
-
-msgid "Learn more about my journey, skills and future goals."
-msgstr "درباره مسیر، مهارت‌ها و اهداف آینده من بیشتر بدانید."
-
-msgid "My Mission"
-msgstr "ماموریت من"
-
-msgid "My Vision"
-msgstr "چشم‌انداز من"
-
-msgid "My Values"
-msgstr "ارزش‌های من"
-
-msgid "Location"
-msgstr "موقعیت"
-
-msgid "Afghanistan"
-msgstr "افغانستان"
-
-msgid "Focus"
-msgstr "تمرکز"
-
-msgid "Full Stack Development"
-msgstr "توسعه فول‌استک"
-
-msgid "Current Goal"
-msgstr "هدف فعلی"
-
-msgid "AI & Software Engineering"
-msgstr "هوش مصنوعی و مهندسی نرم‌افزار"
-
-msgid "Languages"
-msgstr "زبان‌ها"
-
-msgid "Persian • Pashto • English"
-msgstr "فارسی • پشتو • انگلیسی"
-
-msgid "My Journey"
-msgstr "مسیر من"
-
-msgid "The path that shaped my career and future vision."
-msgstr "مسیری که حرفه و چشم‌انداز آینده من را شکل داده است."
-
-msgid "Started Software Development Journey"
-msgstr "شروع مسیر توسعه نرم‌افزار"
-
-msgid "Began learning Python and explored the fundamentals of programming."
-msgstr "یادگیری Python را آغاز کردم و با مبانی برنامه‌نویسی آشنا شدم."
-
-msgid "Built Real Projects"
-msgstr "ساخت پروژه‌های واقعی"
-
-msgid "Developed practical Python projects and strengthened problem-solving skills."
-msgstr "پروژه‌های عملی Python را توسعه دادم و مهارت‌های حل مسئله خود را تقویت کردم."
-
-msgid "Web Development & Full Stack Path"
-msgstr "توسعه وب و مسیر فول‌استک"
-
-msgid "Learned HTML, CSS and JavaScript while creating responsive websites."
-msgstr "در کنار ساخت وب‌سایت‌های واکنش‌گرا، HTML، CSS و JavaScript را یاد گرفتم."
-
-msgid "Future"
-msgstr "آینده"
-
-msgid "AI Engineering & Technology Company"
-msgstr "مهندسی هوش مصنوعی و شرکت فناوری"
-
-msgid "Building innovative software solutions and AI-powered products that create meaningful impact."
-msgstr "ساخت راهکارهای نوآورانه نرم‌افزاری و محصولات مبتنی بر هوش مصنوعی که تأثیر معناداری ایجاد می‌کنند."
-
-msgid "Interested in Working Together?"
-msgstr "علاقه‌مند به همکاری هستید؟"
-
-
-# =========================================================
-# PROJECTS
-# =========================================================
-
-msgid "My Portfolio"
-msgstr "نمونه‌کارهای من"
-
-msgid "My Projects"
-msgstr "پروژه‌های من"
-
-msgid "Explore my journey through web development, Python, full-stack applications, and future AI projects. Every project represents a step toward becoming a better software engineer."
-msgstr "مسیر من را در زمینه توسعه وب، Python، برنامه‌های Full Stack و پروژه‌های آینده هوش مصنوعی ببینید. هر پروژه یک گام در مسیر تبدیل شدن به یک مهندس نرم‌افزار بهتر است."
-
-msgid "Projects Completed"
-msgstr "پروژه‌های تکمیل‌شده"
-
-msgid "Technologies Used"
-msgstr "فناوری‌های استفاده‌شده"
-
-msgid "Learning Years"
-msgstr "سال‌های یادگیری"
-
-msgid "Passion for Learning"
-msgstr "علاقه به یادگیری"
-
-msgid "Frontend"
-msgstr "فرانت‌اند"
-
+#: .\core\models.py:111
 msgid "Frontend Development"
 msgstr "توسعه فرانت‌اند"
 
+#: .\core\models.py:112
 msgid "Backend Development"
 msgstr "توسعه بک‌اند"
 
-msgid "Backend"
-msgstr "بک‌اند"
 
+#: .\core\models.py:114 .\core\models.py:602
+#: .\core\templates\site\projects.html:199
+msgid "Python"
+msgstr "پایتون"
+
+#: .\core\models.py:115 .\core\models.py:603
 msgid "Django"
 msgstr "جنگو"
 
+#: .\core\models.py:116 .\core\models.py:605
+#: .\core\templates\site\index.html:680
 msgid "Artificial Intelligence"
 msgstr "هوش مصنوعی"
 
+#: .\core\models.py:117 .\core\models.py:462 .\core\models.py:608
+#: .\core\models.py:748 .\core\models.py:825
+#: .\core\templates\site\books.html:97
 msgid "Other"
 msgstr "سایر"
 
-msgid "All Levels"
-msgstr "همه سطوح"
-
+#: .\core\models.py:121 .\core\templates\site\projects.html:235
 msgid "Beginner"
 msgstr "مقدماتی"
 
+#: .\core\models.py:122 .\core\templates\site\projects.html:243
 msgid "Intermediate"
 msgstr "متوسط"
 
+#: .\core\models.py:123 .\core\templates\site\projects.html:251
 msgid "Advanced"
 msgstr "پیشرفته"
-
-msgid "Featured"
-msgstr "منتخب"
-
-msgid "Live Demo"
-msgstr "مشاهده آنلاین"
-
-msgid "Details"
-msgstr "جزئیات"
-
-msgid "No projects available yet."
-msgstr "هنوز پروژه‌ای ثبت نشده است."
-
 
 # =========================================================
 # PROJECT CATEGORY / STATUS
 # =========================================================
-
+#: .\core\models.py:127 .\core\templates\site\resume.html:297
+#: .\core\templates\site\resume.html:304
 msgid "Completed"
 msgstr "تکمیل‌شده"
 
+#: .\core\models.py:128
 msgid "In Progress"
 msgstr "در حال انجام"
 
+#: .\core\models.py:129 .\core\models.py:468
+#: .\core\templates\site\resume.html:318 .\core\templates\site\resume.html:325
+#: .\core\templates\site\resume.html:332
 msgid "Planned"
 msgstr "برنامه‌ریزی‌شده"
 
+#: .\core\models.py:188
+msgid "Separate technologies with commas."
+msgstr ""
 
-# =========================================================
-# PROJECT DETAIL
-# =========================================================
+#: .\core\models.py:306
+msgid "Write each feature on a new line."
+msgstr ""
 
-msgid "Featured Project"
-msgstr "پروژه منتخب"
+#: .\core\models.py:311
+msgid "Write each feature in Persian, one per line."
+msgstr ""
 
-msgid "Project Overview"
-msgstr "نمای کلی پروژه"
+#: .\core\models.py:457 .\core\models.py:600 .\core\models.py:745
+#: .\core\models.py:820 .\core\templates\site\books.html:92
+#: .\core\templates\site\gallery.html:192
+msgid "Programming"
+msgstr "برنامه‌نویسی"
 
-msgid "This personal portfolio website was created to showcase my skills, projects, and learning journey as a future Full Stack Developer. It serves as my professional online presence where visitors can explore my work, read my articles, discover my books, and connect with me."
-msgstr "این وب‌سایت نمونه‌کار شخصی برای نمایش مهارت‌ها، پروژه‌ها و مسیر یادگیری من به‌عنوان یک توسعه‌دهنده فول‌استک آینده ایجاد شده است. این وب‌سایت حضور حرفه‌ای آنلاین من است که بازدیدکنندگان می‌توانند در آن پروژه‌هایم را ببینند، مقالاتم را بخوانند، کتاب‌هایم را مشاهده کنند و با من ارتباط بگیرند."
+#: .\core\models.py:458 .\core\models.py:606 .\core\models.py:747
+#: .\core\models.py:823 .\core\templates\site\books.html:93
+#: .\core\templates\site\gallery.html:206
+msgid "Technology"
+msgstr "فناوری"
 
-msgid "The website is designed with a clean, responsive, and modern interface while following best practices in HTML, CSS, accessibility, and performance."
-msgstr "این وب‌سایت با یک رابط کاربری ساده، واکنش‌گرا و مدرن طراحی شده و هم‌زمان از بهترین روش‌ها در HTML، CSS، دسترس‌پذیری و عملکرد پیروی می‌کند."
+#: .\core\models.py:459 .\core\templates\site\books.html:94
+msgid "Business"
+msgstr "کسب‌وکار"
 
-msgid "Project Type"
-msgstr "نوع پروژه"
+#: .\core\models.py:460 .\core\templates\site\books.html:95
+msgid "Personal Development"
+msgstr "توسعه فردی"
 
-msgid "Personal Portfolio"
+#: .\core\models.py:461 .\core\templates\site\books.html:96
+msgid "Fiction"
+msgstr "داستانی"
+#: .\core\models.py:467
+#, fuzzy
+#| msgid "Current Goal"
+msgid "Currently Reading"
+msgstr "هدف فعلی"
+
+#: .\core\models.py:469 .\core\templates\site\books.html:462
+msgid "Coming Soon"
+msgstr "به‌زودی"
+
+#: .\core\models.py:473 .\core\templates\site\books.html:177
+msgid "Free"
+msgstr "رایگان"
+
+#: .\core\models.py:474
+msgid "Paid"
+msgstr ""
+
+#: .\core\models.py:601 .\core\templates\site\contact.html:86
+#: .\core\templates\site\index.html:577
+#, fuzzy
+#| msgid "Backend Development"
+msgid "Web Development"
+msgstr "توسعه بک‌اند"
+
+#: .\core\models.py:604
+msgid "JavaScript"
+msgstr ""
+
+#: .\core\models.py:607
+msgid "Career"
+msgstr ""
+
+#: .\core\models.py:742
+#, fuzzy
+#| msgid "Personal Portfolio"
+msgid "Personal"
 msgstr "نمونه‌کار شخصی"
 
-msgid "Role"
-msgstr "نقش"
+#: .\core\models.py:743 .\core\models.py:821
+#: .\core\templates\site\base.html:210 .\core\templates\site\base.html:390
+#: .\core\templates\site\gallery.html:185 .\core\templates\site\index.html:534
+msgid "Projects"
+msgstr "پروژه‌ها"
 
-msgid "Designer & Developer"
-msgstr "طراح و توسعه‌دهنده"
+#: .\core\models.py:744 .\core\models.py:824
+#: .\core\templates\site\gallery.html:213
+msgid "Events"
+msgstr "رویدادها"
 
-msgid "Duration"
-msgstr "مدت زمان"
+#: .\core\models.py:746 .\core\models.py:822
+#: .\core\templates\site\gallery.html:199 .\core\templates\site\resume.html:216
+msgid "Education"
+msgstr "آموزش"
 
-msgid "2 Weeks"
-msgstr "۲ هفته"
+#: .\core\models.py:749 .\core\templates\site\gallery.html:227
+msgid "Certificates"
+msgstr "گواهی‌نامه‌ها"
 
-msgid "Status"
-msgstr "وضعیت"
 
+#: .\core\templates\site\about.html:92
+msgid "Driven by Innovation"
+msgstr ""
+
+#: .\core\templates\site\about.html:93
+msgid "Creating with Purpose"
+msgstr ""
+
+#: .\core\templates\site\about.html:107
+msgid "THE PERSON BEHIND THE CODE"
+msgstr "فردی که پشت این کدهاست"
+
+#: .\core\templates\site\about.html:111
+msgid "More Than a Developer."
+msgstr "فراتر از یک برنامه‌نویس."
+
+#: .\core\templates\site\about.html:112
+msgid "A Creator of Possibilities."
+msgstr "خالق فرصت‌ها."
 
 # =========================================================
-# PROJECT TECHNOLOGIES
+# HOME
 # =========================================================
+#: .\core\templates\site\about.html:116 .\core\templates\site\index.html:54
+msgid "Hello, I'm"
+msgstr "سلام، من"
 
-msgid "The core technologies and tools used to build this project."
-msgstr "فناوری‌ها و ابزارهای اصلی استفاده‌شده برای ساخت این پروژه."
 
-msgid "Semantic and accessible page structure."
-msgstr "ساختار معنایی و قابل‌دسترس صفحات."
 
-msgid "Modern styling with Flexbox, Grid and animations."
-msgstr "استایل‌دهی مدرن با استفاده از Flexbox، Grid و انیمیشن‌ها."
+#: .\core\templates\site\about.html:154 .\core\templates\site\gallery.html:136
+#: .\core\templates\site\index.html:349
+msgid "SCROLL TO EXPLORE"
+msgstr ""
 
-msgid "Optimized for desktop, tablet and mobile devices."
-msgstr "بهینه‌سازی‌شده برای دستگاه‌های دسکتاپ، تبلت و موبایل."
+#: .\core\templates\site\about.html:175
+msgid "LOCATION"
+msgstr ""
 
-msgid "Developed using Visual Studio Code."
-msgstr "با استفاده از Visual Studio Code توسعه داده شده است."
+#: .\core\templates\site\about.html:176
+msgid "Afghanistan"
+msgstr "افغانستان"
 
+#: .\core\templates\site\about.html:183
+msgid "SPECIALIZATION"
+msgstr ""
+
+#: .\core\templates\site\about.html:191
+msgid "FUTURE DIRECTION"
+msgstr ""
+
+#: .\core\templates\site\about.html:192
+msgid "AI & Software Engineering"
+msgstr "هوش مصنوعی و مهندسی نرم‌افزار"
+
+#: .\core\templates\site\about.html:199
+msgid "LANGUAGES"
+msgstr ""
+
+#: .\core\templates\site\about.html:200
+msgid "Persian • Pashto • English"
+msgstr "فارسی • پشتو • انگلیسی"
+
+#: .\core\templates\site\about.html:255
+msgid "THE ROAD SO FAR"
+msgstr ""
+
+#: .\core\templates\site\about.html:259
+msgid "My Journey"
+msgstr "مسیر من"
+
+#: .\core\templates\site\about.html:260
+#: .\core\templates\site\about.html:264
+msgid ""
+"Every line of code, every challenge and every project has been part of a "
+"bigger journey."
+msgstr ""
+"هر خط کد، هر چالش و هر پروژه، بخشی از مسیری بزرگ‌تر بوده است."
+
+#: .\core\templates\site\about.html:282
+msgid "THE BEGINNING"
+msgstr ""
+
+#: .\core\templates\site\about.html:286
+msgid "Discovering the World of Programming"
+msgstr ""
+
+#: .\core\templates\site\about.html:290
+#, fuzzy
+#| msgid "Began learning Python and explored the fundamentals of programming."
+msgid ""
+"Started learning Python and exploring the foundations of programming, logic "
+"and problem-solving."
+msgstr "یادگیری Python را آغاز کردم و با مبانی برنامه‌نویسی آشنا شدم."
+
+#: .\core\templates\site\about.html:307
+msgid "LEARNING BY BUILDING"
+msgstr ""
+
+#: .\core\templates\site\about.html:311
+msgid "Turning Knowledge into Projects"
+msgstr ""
+
+#: .\core\templates\site\about.html:315
+msgid ""
+"Built practical Python projects, explored software development and developed "
+"a stronger engineering mindset."
+msgstr ""
+
+#: .\core\templates\site\about.html:332
+msgid "EXPANDING HORIZONS"
+msgstr ""
+
+#: .\core\templates\site\about.html:336
+#, fuzzy
+#| msgid "Full Stack Development"
+msgid "Full Stack Development & Beyond"
+msgstr "توسعه فول‌استک"
+
+#: .\core\templates\site\about.html:340
+msgid ""
+"Expanded into modern web technologies, Django, databases and full stack "
+"development while working on real-world ideas."
+msgstr ""
+
+#: .\core\templates\site\about.html:354
+msgid "NEXT"
+msgstr ""
+
+#: .\core\templates\site\about.html:359
+#, fuzzy
+#| msgid "MY VISION"
+msgid "THE VISION"
+msgstr "چشم‌انداز من"
+
+#: .\core\templates\site\about.html:363
+msgid "Building the Future with AI"
+msgstr ""
+
+#: .\core\templates\site\about.html:367
+msgid ""
+"Working toward intelligent products, meaningful technology and a future "
+"software company that creates opportunities and helps people."
+msgstr ""
+
+#: .\core\templates\site\about.html:391
+msgid "WHAT DRIVES ME"
+msgstr "انگیزه من چیست"
+
+#: .\core\templates\site\about.html:395
+msgid "Purpose Behind"
+msgstr "هدف نهفته در"
+
+#: .\core\templates\site\about.html:396
+msgid "Every Creation."
+msgstr "هر آفرینش."
+
+#: .\core\templates\site\about.html:400
+msgid ""
+"Technology is more meaningful when it is built with purpose, responsibility "
+"and a clear vision."
+msgstr ""
+"فناوری زمانی ارزشمندتر است که با هدف، مسئولیت‌پذیری و چشم‌اندازی روشن ساخته شود."
+
+#: .\core\templates\site\about.html:416
+msgid "MY PURPOSE"
+msgstr ""
+
+#: .\core\templates\site\about.html:419
+msgid "My Mission"
+msgstr "ماموریت من"
+
+#: .\core\templates\site\about.html:436
+msgid "WHERE I'M GOING"
+msgstr ""
+
+#: .\core\templates\site\about.html:439
+msgid "My Vision"
+msgstr "چشم‌انداز من"
+
+#: .\core\templates\site\about.html:456
+msgid "WHAT I BELIEVE IN"
+msgstr ""
+
+#: .\core\templates\site\about.html:459
+msgid "My Values"
+msgstr "ارزش‌های من"
+
+#: .\core\templates\site\about.html:489
+msgid "LOOKING AHEAD"
+msgstr ""
+
+#: .\core\templates\site\about.html:493
+msgid "The Future Isn't Just Something We Wait For."
+msgstr ""
+
+#: .\core\templates\site\about.html:494
+msgid "It's Something We Build."
+msgstr ""
+
+#: .\core\templates\site\about.html:498
+msgid ""
+"My ambition goes beyond writing code. I want to build intelligent "
+"technology, create meaningful opportunities and contribute to a future where "
+"innovation can make a real difference in people's lives."
+msgstr ""
+
+#: .\core\templates\site\about.html:503
+msgid "Think Bigger. Build Better. Create Impact."
+msgstr ""
+
+#: .\core\templates\site\about.html:530
+msgid "LET'S CREATE SOMETHING MEANINGFUL"
+msgstr ""
+
+#: .\core\templates\site\about.html:534
+msgid "Have an Idea?"
+msgstr ""
+
+#: .\core\templates\site\about.html:535 .\core\templates\site\contact.html:759
+msgid "Let's Make It Real."
+msgstr ""
+
+#: .\core\templates\site\about.html:539
+#, fuzzy
+#| msgid ""
+#| "I'm always open to discussing new projects, creative ideas, and "
+#| "opportunities to build meaningful software."
+msgid ""
+"I'm always interested in meaningful projects, creative ideas and "
+"opportunities to build something extraordinary together."
+msgstr ""
+"همیشه آماده گفت‌وگو درباره پروژه‌های جدید، ایده‌های خلاقانه و فرصت‌های ساخت "
+"نرم‌افزارهای ارزشمند هستم."
+
+#: .\core\templates\site\about.html:545 .\core\templates\site\contact.html:71
+#: .\core\templates\site\index.html:754
+#: .\core\templates\site\project_details.html:291
+msgid "Start a Conversation"
+msgstr ""
+
+#: .\core\templates\site\about.html:555 .\core\templates\site\books.html:589
+#: .\core\templates\site\index.html:758 .\core\templates\site\projects.html:475
+#: .\core\templates\site\resume.html:599
+msgid "View Resume"
+msgstr "مشاهده رزومه"
+
+#: .\core\templates\site\about.html:590 .\core\templates\site\articles.html:273
+#: .\core\templates\site\base.html:505 .\core\templates\site\books.html:610
+#: .\core\templates\site\contact.html:805
+#: .\core\templates\site\project_details.html:311
+#: .\core\templates\site\projects.html:496
+#: .\core\templates\site\resume.html:620
+msgid "Back to top"
+msgstr "بازگشت به بالا"
+
+#: .\core\templates\site\articles.html:45
+msgid "PERSONAL KNOWLEDGE SPACE"
+msgstr ""
+
+#: .\core\templates\site\articles.html:49
+msgid "Ideas That"
+msgstr ""
+
+#: .\core\templates\site\articles.html:50
+msgid "Create Impact."
+msgstr ""
+
+#: .\core\templates\site\articles.html:54
+msgid ""
+"A collection of my thoughts, experiences, tutorials, and discoveries in "
+"technology, programming, and artificial intelligence."
+msgstr ""
+
+#: .\core\templates\site\articles.html:60
+msgid "Explore my knowledge"
+msgstr ""
+
+#: .\core\templates\site\articles.html:93
+msgid "MY KNOWLEDGE COLLECTION"
+msgstr ""
+
+#: .\core\templates\site\articles.html:97
+msgid "Latest"
+msgstr ""
+
+#: .\core\templates\site\articles.html:98 .\core\templates\site\base.html:222
+#: .\core\templates\site\base.html:425
+msgid "Articles"
+msgstr "مقالات"
+
+#: .\core\templates\site\articles.html:102
+#, fuzzy
+#| msgid "Important milestones throughout my software development journey."
+msgid ""
+"Thoughts, lessons, and ideas collected through my learning and development "
+"journey."
+msgstr "مهم‌ترین دستاوردها و مراحل مسیر توسعه نرم‌افزار من."
+
+#: .\core\templates\site\articles.html:169
+msgid "Read Article"
+msgstr "مطالعه مقاله"
+
+#: .\core\templates\site\articles.html:184
+msgid "The Story Starts Here"
+msgstr ""
+
+#: .\core\templates\site\articles.html:187
+msgid ""
+"No articles have been published yet. New ideas and knowledge will appear "
+"here soon."
+msgstr ""
+
+#: .\core\templates\site\articles.html:206
+msgid "A PERSONAL PHILOSOPHY"
+msgstr ""
+
+#: .\core\templates\site\articles.html:209
+msgid "Knowledge becomes more valuable when"
+msgstr ""
+
+#: .\core\templates\site\articles.html:210
+msgid "we share it."
+msgstr ""
+
+#: .\core\templates\site\articles.html:214
+msgid ""
+"Every article is an opportunity to learn something new, document an "
+"experience, and make knowledge accessible to others."
+msgstr ""
+
+#: .\core\templates\site\articles.html:232
+msgid "BEYOND MY PERSONAL COLLECTION"
+msgstr ""
+
+#: .\core\templates\site\articles.html:236
+msgid "A Space for"
+msgstr ""
+
+#: .\core\templates\site\articles.html:237
+msgid "Everyone's Ideas."
+msgstr ""
+
+#: .\core\templates\site\articles.html:241
+msgid ""
+"A separate community space is part of the future vision of this platform — "
+"where writers, developers, and learners can create profiles and share their "
+"own knowledge."
+msgstr ""
+
+#: .\core\templates\site\articles.html:246
+msgid "Community space — coming in a future phase"
+msgstr ""
+
+#: .\core\templates\site\base.html:17 .\core\templates\site\base.html:45
+msgid ""
+"Official portfolio of Rohullah Sadat — Full Stack Developer, Author, and "
+"Future AI Entrepreneur."
+msgstr ""
+
+#: .\core\templates\site\base.html:40 .\core\templates\site\base.html:60
+#: .\core\templates\site\base.html:75
+#, fuzzy
+#| msgid "Full Stack Developer"
+msgid "Rohullah Sadat | Full Stack Developer"
+msgstr "توسعه‌دهنده فول‌استک"
+
+#: .\core\templates\site\base.html:65
+msgid "Official portfolio of Rohullah Sadat — Full Stack Developer and Author."
+msgstr ""
+
+#: .\core\templates\site\base.html:109
+msgid "Loading..."
+msgstr ""
+
+#: .\core\templates\site\base.html:127
+msgid "MY VISION"
+msgstr "چشم‌انداز من"
+
+#: .\core\templates\site\base.html:135
+msgid "From code to AI — turning ideas into solutions for a smarter future."
+msgstr ""
+"از کدنویسی تا هوش مصنوعی؛ ایده‌ها را به راهکارهایی برای آینده‌ای هوشمندتر "
+"تبدیل می‌کنم."
+
+#: .\core\templates\site\base.html:143 .\core\templates\site\base.html:413
+msgid "Explore"
+msgstr ""
+
+#: .\core\templates\site\base.html:154
+msgid "Close announcement"
+msgstr ""
 
 # =========================================================
-# PROJECT FEATURES
+# NAVIGATION
 # =========================================================
+#: .\core\templates\site\base.html:174 .\core\templates\site\base.html:198
+#: .\core\templates\site\base.html:378
+msgid "Home"
+msgstr "خانه"
 
-msgid "Key Features"
-msgstr "ویژگی‌های کلیدی"
+#: .\core\templates\site\base.html:181
+msgid "Developer & Author"
+msgstr ""
 
-msgid "Dark Mode"
-msgstr "حالت تاریک"
+#: .\core\templates\site\base.html:191
+msgid "Main navigation"
+msgstr ""
 
-msgid "Mobile Friendly"
-msgstr "مناسب برای موبایل"
+#: .\core\templates\site\base.html:204 .\core\templates\site\base.html:384
+msgid "About"
+msgstr "درباره من"
 
-msgid "Fast Performance"
-msgstr "عملکرد سریع"
+#: .\core\templates\site\base.html:216 .\core\templates\site\base.html:419
+msgid "Books"
+msgstr "کتاب‌ها"
 
-msgid "Modern UI Design"
-msgstr "طراحی رابط کاربری مدرن"
+#: .\core\templates\site\base.html:228 .\core\templates\site\base.html:431
+msgid "Gallery"
+msgstr "گالری"
 
-msgid "Project Showcase"
-msgstr "نمایش پروژه‌ها"
+#: .\core\templates\site\base.html:234 .\core\templates\site\base.html:396
+msgid "Resume"
+msgstr "رزومه"
 
-msgid "Books & Articles Pages"
-msgstr "صفحات کتاب‌ها و مقالات"
+#: .\core\templates\site\base.html:240 .\core\templates\site\base.html:402
+msgid "Contact"
+msgstr "تماس"
 
-msgid "Contact Section"
-msgstr "بخش تماس"
+#: .\core\templates\site\base.html:260 .\core\templates\site\base.html:261
+msgid "Toggle Theme"
+msgstr ""
 
+#: .\core\templates\site\base.html:270
+msgid "Open Menu"
+msgstr ""
+
+# =========================================================
+# FOOTER
+# =========================================================
+#: .\core\templates\site\base.html:315
+msgid ""
+"Full Stack Developer, Author, and Future AI Entrepreneur passionate about "
+"building impactful digital products."
+msgstr ""
+"توسعه‌دهنده فول‌استک، نویسنده و کارآفرین آینده در حوزه هوش مصنوعی، علاقه‌مند به "
+"ساخت محصولات دیجیتال تأثیرگذار."
+
+#: .\core\templates\site\base.html:373
+msgid "Quick Links"
+msgstr "لینک‌های سریع"
+
+#: .\core\templates\site\base.html:440
+msgid "Download Resume"
+msgstr "دانلود رزومه"
+
+#: .\core\templates\site\base.html:452
+msgid "Get In Touch"
+msgstr ""
+
+
+
+#: .\core\templates\site\base.html:455
+msgid "Have a project, an idea, or an opportunity? Let's connect."
+msgstr ""
+
+# =========================================================
+# CTA
+# =========================================================
+#: .\core\templates\site\base.html:470 .\core\templates\site\books.html:585
+#: .\core\templates\site\projects.html:467 .\core\templates\site\resume.html:65
+#: .\core\templates\site\resume.html:594
+msgid "Contact Me"
+msgstr "تماس با من"
+
+#: .\core\templates\site\base.html:484
+msgid "All Rights Reserved."
+msgstr "تمامی حقوق محفوظ است."
+
+#: .\core\templates\site\base.html:488
+msgid "Designed & Built with"
+msgstr ""
+
+#: .\core\templates\site\base.html:489
+msgid "love"
+msgstr ""
+
+#: .\core\templates\site\base.html:490
+msgid "by Rohullah Sadat."
+msgstr ""
+
+#: .\core\templates\site\books.html:41
+msgid "MY DIGITAL LIBRARY"
+msgstr ""
+
+# =========================================================
+# BOOKS - PUBLISHED BOOKS
+# =========================================================
+#: .\core\templates\site\books.html:44
+msgid "Books &amp; Publications"
+msgstr "کتاب‌ها و انتشارات"
+
+#: .\core\templates\site\books.html:48
+msgid ""
+"A collection of ideas, knowledge, stories, and books that shape my journey "
+"as a developer and lifelong learner."
+msgstr ""
+"مجموعه‌ای از ایده‌ها، دانش، داستان‌ها و کتاب‌هایی که مسیر من را به‌عنوان یک "
+"توسعه‌دهنده و یادگیرنده همیشگی شکل می‌دهند."
+
+#: .\core\templates\site\books.html:62
+msgid "Search and filter books"
+msgstr ""
+
+
+
+
+
+#: .\core\templates\site\books.html:74
+#, fuzzy
+#| msgid "Facebook"
+msgid "Search books"
+msgstr "فیسبوک"
+
+#: .\core\templates\site\books.html:78
+msgid "Search by title or author..."
+msgstr ""
+
+#: .\core\templates\site\books.html:82
+msgid "Clear search"
+msgstr ""
+
+#: .\core\templates\site\books.html:88
+msgid "Filter by category"
+msgstr ""
+
+#: .\core\templates\site\books.html:91
+msgid "All Categories"
+msgstr "همه دسته‌بندی‌ها"
+
+#: .\core\templates\site\books.html:103
+msgid "Showing all books"
+msgstr ""
+
+#: .\core\templates\site\books.html:106
+msgid "Reset filters"
+msgstr ""
+
+#: .\core\templates\site\books.html:120
+msgid "THE COLLECTION"
+msgstr ""
+
+#: .\core\templates\site\books.html:121 .\core\templates\site\books.html:540
+msgid "Published Books"
+msgstr "کتاب‌های منتشرشده"
+
+#: .\core\templates\site\books.html:122
+msgid "Books I have written and published."
+msgstr "کتاب‌هایی که نوشته و منتشر کرده‌ام."
+
+#: .\core\templates\site\books.html:129 .\core\templates\site\books.html:133
+#: .\core\templates\site\books.html:227 .\core\templates\site\books.html:231
+#: .\core\templates\site\books.html:313 .\core\templates\site\books.html:317
+#: .\core\templates\site\books.html:399 .\core\templates\site\books.html:403
+#: .\core\templates\site\books.html:470 .\core\templates\site\books.html:474
+#, fuzzy
+#| msgid "View PDF"
+msgid "View All"
+msgstr "مشاهده PDF"
+
+#: .\core\templates\site\books.html:130 .\core\templates\site\books.html:228
+#: .\core\templates\site\books.html:314 .\core\templates\site\books.html:400
+#: .\core\templates\site\books.html:471
+msgid "Show Less"
+msgstr ""
+
+#: .\core\templates\site\books.html:163 .\core\templates\site\books.html:259
+#: .\core\templates\site\books.html:345 .\core\templates\site\books.html:431
+#: .\core\templates\site\books.html:502
+msgid "By"
+msgstr "نویسنده:"
+
+#: .\core\templates\site\books.html:188 .\core\templates\site\books.html:274
+#: .\core\templates\site\books.html:360
+msgid "Read Online"
+msgstr "مطالعه آنلاین"
+
+#: .\core\templates\site\books.html:195 .\core\templates\site\books.html:281
+#: .\core\templates\site\books.html:367
+msgid "Download PDF"
+msgstr "دانلود PDF"
+
+#: .\core\templates\site\books.html:203
+msgid "No published books available yet."
+msgstr "هنوز کتاب منتشرشده‌ای در دسترس نیست."
+
+#: .\core\templates\site\books.html:218
+msgid "CURRENTLY EXPLORING"
+msgstr ""
+
+# =========================================================
+# BOOKS - READING / FAVORITE / PLANNED / COMING SOON
+# =========================================================
+#: .\core\templates\site\books.html:219
+msgid "Reading List"
+msgstr "فهرست مطالعه"
+
+#: .\core\templates\site\books.html:220
+msgid "Books that inspire my programming journey."
+msgstr "کتاب‌هایی که الهام‌بخش مسیر برنامه‌نویسی من هستند."
+
+#: .\core\templates\site\books.html:289
+msgid "No books in the reading list yet."
+msgstr "هنوز کتابی در فهرست مطالعه وجود ندارد."
+
+#: .\core\templates\site\books.html:304
+msgid "PERSONAL PICKS"
+msgstr ""
+
+#: .\core\templates\site\books.html:305 .\core\templates\site\books.html:554
+msgid "Favorite Books"
+msgstr "کتاب‌های موردعلاقه"
+
+#: .\core\templates\site\books.html:306
+msgid "Books that inspire my thinking, creativity, and personal growth."
+msgstr "کتاب‌هایی که الهام‌بخش تفکر، خلاقیت و رشد شخصی من هستند."
+
+#: .\core\templates\site\books.html:354
+msgid "Favorite"
+msgstr "موردعلاقه"
+
+#: .\core\templates\site\books.html:375
+msgid "No favorite books added yet."
+msgstr "هنوز کتاب موردعلاقه‌ای اضافه نشده است."
+
+#: .\core\templates\site\books.html:390
+msgid "FUTURE IDEAS"
+msgstr ""
+
+#: .\core\templates\site\books.html:391
+msgid "Planned Books"
+msgstr "کتاب‌های برنامه‌ریزی‌شده"
+
+#: .\core\templates\site\books.html:392
+msgid "Books I plan to write in the future."
+msgstr "کتاب‌هایی که قصد دارم در آینده بنویسم."
+
+#: .\core\templates\site\books.html:446
+msgid "No planned books yet."
+msgstr "هنوز کتابی برای آینده برنامه‌ریزی نشده است."
+
+#: .\core\templates\site\books.html:461
+msgid "ON THE HORIZON"
+msgstr ""
+
+#: .\core\templates\site\books.html:463
+msgid "Upcoming books and publications."
+msgstr "کتاب‌ها و انتشاراتی که به‌زودی منتشر خواهند شد."
+
+#: .\core\templates\site\books.html:517
+msgid "No upcoming books yet."
+msgstr "هنوز کتابی برای انتشار در آینده وجود ندارد."
+
+
+#: .\core\templates\site\books.html:547
+msgid "Books in Progress"
+msgstr "کتاب‌های در حال مطالعه"
+
+#: .\core\templates\site\books.html:561
+msgid "Books Planned"
+msgstr "کتاب‌های برنامه‌ریزی‌شده"
+
+#: .\core\templates\site\books.html:573 .\core\templates\site\contact.html:53
+msgid "LET'S CONNECT"
+msgstr ""
+
+
+#: .\core\templates\site\books.html:580 .\core\templates\site\projects.html:457
+#: .\core\templates\site\resume.html:587
+msgid ""
+"I'm always open to discussing new projects, creative ideas, and "
+"opportunities to build meaningful software."
+msgstr ""
+"همیشه آماده گفت‌وگو درباره پروژه‌های جدید، ایده‌های خلاقانه و فرصت‌های ساخت "
+"نرم‌افزارهای ارزشمند هستم."
+
+#: .\core\templates\site\contact.html:57 .\core\templates\site\index.html:743
+#, fuzzy
+#| msgid "Let's Build Something Great Together"
+msgid "Let's Build Something"
+msgstr "بیایید با هم چیز بزرگی بسازیم"
+
+#: .\core\templates\site\contact.html:59 .\core\templates\site\index.html:744
+msgid "Extraordinary."
+msgstr ""
+
+#: .\core\templates\site\contact.html:64
+msgid ""
+"Have an idea, a project, or an opportunity? I'd love to hear about it. Let's "
+"turn your vision into something meaningful."
+msgstr ""
+
+#: .\core\templates\site\contact.html:77 .\core\templates\site\index.html:74
+msgid "Explore My Work"
+msgstr ""
+
+#: .\core\templates\site\contact.html:91
+msgid "AI Solutions"
+msgstr ""
+
+#: .\core\templates\site\contact.html:96 .\core\templates\site\index.html:154
+#: .\core\templates\site\index.html:629 .\core\templates\site\projects.html:207
+msgid "Full Stack"
+msgstr "فول‌استک"
+
+#: .\core\templates\site\contact.html:146
+msgid "FIND ME ONLINE"
+msgstr ""
+
+#: .\core\templates\site\contact.html:152
+msgid "Everywhere."
+msgstr ""
+
+#: .\core\templates\site\contact.html:157
+msgid "Choose your preferred way to connect with me."
+msgstr ""
+
+#: .\core\templates\site\contact.html:197
+msgid "Explore my repositories"
+msgstr ""
+
+#: .\core\templates\site\contact.html:218
+#, fuzzy
+#| msgid "Professional Resume"
+msgid "Professional network"
+msgstr "رزومه حرفه‌ای"
+
+#: .\core\templates\site\contact.html:239
+#, fuzzy
+#| msgid "Connect to Database"
+msgid "Connect with me"
+msgstr "اتصال به پایگاه داده"
+
+#: .\core\templates\site\contact.html:260
+msgid "Watch my content"
+msgstr ""
+
+#: .\core\templates\site\contact.html:281
+msgid "Follow my updates"
+msgstr ""
+
+#: .\core\templates\site\contact.html:302
+msgid "Follow my journey"
+msgstr ""
+
+#: .\core\templates\site\contact.html:329
+msgid "GET IN TOUCH"
+msgstr ""
+
+#: .\core\templates\site\contact.html:333
+msgid "Tell Me About Your"
+msgstr ""
+
+#: .\core\templates\site\contact.html:335
+msgid "Next Big Idea."
+msgstr ""
+
+#: .\core\templates\site\contact.html:340
+msgid ""
+"Whether you have a project in mind, need a developer, or simply want to "
+"exchange ideas, send me a message."
+msgstr ""
+
+#: .\core\templates\site\contact.html:349
+msgid "Share Your Idea"
+msgstr ""
+
+#: .\core\templates\site\contact.html:350
+msgid "Tell me what you are planning."
+msgstr ""
+
+#: .\core\templates\site\contact.html:357
+msgid "Let's Discuss"
+msgstr ""
+
+#: .\core\templates\site\contact.html:358
+msgid "We can explore the details together."
+msgstr ""
+
+#: .\core\templates\site\contact.html:365
+#, fuzzy
+#| msgid "Let's Build Something Great Together"
+msgid "Build Something Great"
+msgstr "بیایید با هم چیز بزرگی بسازیم"
+
+#: .\core\templates\site\contact.html:366
+msgid "Let's turn ideas into real solutions."
+msgstr ""
+
+#: .\core\templates\site\contact.html:380
+msgid "Prefer email?"
+msgstr ""
+
+#: .\core\templates\site\contact.html:401
+#, fuzzy
+#| msgid "Send Message"
+msgid "Send a Message"
+msgstr "ارسال پیام"
+
+#: .\core\templates\site\contact.html:402
+msgid "I'll be glad to hear from you."
+msgstr ""
+
+#: .\core\templates\site\contact.html:452
+msgid "Your Name"
+msgstr "نام شما"
+
+#: .\core\templates\site\contact.html:462
+msgid "Enter your name"
+msgstr "نام خود را وارد کنید"
+
+#: .\core\templates\site\contact.html:474
+msgid "Your Email"
+msgstr "ایمیل شما"
+
+#: .\core\templates\site\contact.html:484
+msgid "Enter your email"
+msgstr "ایمیل خود را وارد کنید"
+
+#: .\core\templates\site\contact.html:508
+msgid "Enter message subject"
+msgstr "موضوع پیام را وارد کنید"
+
+#: .\core\templates\site\contact.html:519
+msgid "Your Message"
+msgstr "پیام شما"
+
+#: .\core\templates\site\contact.html:529
+msgid "Tell me about your idea or project..."
+msgstr ""
+
+#: .\core\templates\site\contact.html:541
+msgid "Optional"
+msgstr "اختیاری"
+
+#: .\core\templates\site\contact.html:549
+#, fuzzy
+#| msgid "Attachment"
+msgid "Attach a file"
+msgstr "پیوست"
+
+#: .\core\templates\site\contact.html:551
+msgid "PDF, JPG, JPEG or PNG — Maximum 5MB"
+msgstr "PDF، JPG، JPEG یا PNG — حداکثر ۵ مگابایت"
+
+#: .\core\templates\site\contact.html:570
+msgid "Send Message"
+msgstr "ارسال پیام"
+
+#: .\core\templates\site\contact.html:578
+msgid "Your message and information will be treated with care."
+msgstr ""
+
+#: .\core\templates\site\contact.html:607
+msgid "WORK TOGETHER"
+msgstr ""
+
+#: .\core\templates\site\contact.html:610
+msgid "Open to New Opportunities"
+msgstr ""
+
+#: .\core\templates\site\contact.html:620
+msgid "Available for Freelance"
+msgstr "آماده همکاری فریلنسری"
+
+#: .\core\templates\site\contact.html:625
+#, fuzzy
+#| msgid "Open to Collaboration"
+msgid "Open for Collaboration"
+msgstr "آماده همکاری"
+
+#: .\core\templates\site\contact.html:630
+msgid "Open Source Contributions"
+msgstr "مشارکت در پروژه‌های متن‌باز"
+
+#: .\core\templates\site\contact.html:650
+msgid "NEED TO KNOW?"
+msgstr ""
+
+#: .\core\templates\site\contact.html:654
+#, fuzzy
+#| msgid "Frequently Asked Questions"
+msgid "Frequently Asked"
+msgstr "سؤالات متداول"
+
+#: .\core\templates\site\contact.html:655
+msgid "Questions."
+msgstr ""
+
+#: .\core\templates\site\contact.html:659
+msgid "A few things you might want to know before reaching out."
+msgstr ""
+
+#: .\core\templates\site\contact.html:670
+msgid "What technologies do you work with?"
+msgstr "با چه فناوری‌هایی کار می‌کنید؟"
+
+#: .\core\templates\site\contact.html:678
+#, fuzzy
+#| msgid "Python, HTML, CSS, JavaScript, Django, and Full Stack Development."
+msgid ""
+"I work with Python, Django, HTML, CSS, JavaScript, databases, APIs, and full-"
+"stack development technologies."
+msgstr "Python، HTML، CSS، JavaScript، Django و توسعه فول‌استک."
+
+#: .\core\templates\site\contact.html:688
+msgid "Are you available for freelance work?"
+msgstr "آیا برای کار فریلنسری در دسترس هستید؟"
+
+#: .\core\templates\site\contact.html:696
+#, fuzzy
+#| msgid "Yes, I'm available for freelance and collaborative projects."
+msgid ""
+"Yes, I'm available for freelance projects and collaboration opportunities."
+msgstr "بله، برای پروژه‌های فریلنسری و همکاری مشترک در دسترس هستم."
+
+#: .\core\templates\site\contact.html:706
+msgid "What should I include in my message?"
+msgstr ""
+
+#: .\core\templates\site\contact.html:714
+msgid ""
+"A short description of your idea, project goals, requirements, and any "
+"useful details will help us get started."
+msgstr ""
+
+#: .\core\templates\site\contact.html:724
+msgid "Can I contact you about a collaboration?"
+msgstr ""
+
+#: .\core\templates\site\contact.html:732
+msgid ""
+"Absolutely. Feel free to reach out if you have an interesting idea or want "
+"to work together."
+msgstr ""
+
+#: .\core\templates\site\contact.html:753
+msgid "THE NEXT STEP STARTS HERE"
+msgstr ""
+
+#: .\core\templates\site\contact.html:757
+msgid "Have Something in Mind?"
+msgstr ""
+
+#: .\core\templates\site\contact.html:764
+msgid ""
+"Great things begin with a conversation. Let's create something that makes a "
+"difference."
+msgstr ""
+
+#: .\core\templates\site\contact.html:771
+msgid "Let's Talk"
+msgstr ""
+
+#: .\core\templates\site\contact.html:777 .\core\templates\site\index.html:176
+#, fuzzy
+#| msgid "View Resume"
+msgid "View My Resume"
+msgstr "مشاهده رزومه"
+
+#: .\core\templates\site\gallery.html:56
+msgid "THE VISUAL JOURNEY"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:60
+msgid "Life Through"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:61
+msgid "My Lens."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:65
+#, fuzzy
+#| msgid ""
+#| "A visual collection of my projects, certificates, coding journey, events, "
+#| "achievements, and future milestones."
+msgid ""
+"A cinematic collection of moments, ideas, creativity, technology, "
+"achievements and memories."
+msgstr ""
+"مجموعه‌ای تصویری از پروژه‌ها، گواهی‌نامه‌ها، مسیر برنامه‌نویسی، رویدادها، "
+"دستاوردها و اهداف آینده من."
 
 # =========================================================
 # PROJECT GALLERY
 # =========================================================
-
-msgid "Project Gallery"
+#: .\core\templates\site\gallery.html:71
+#, fuzzy
+#| msgid "Project Gallery"
+msgid "Explore Gallery"
 msgstr "گالری پروژه"
 
-msgid "Explore different screenshots of the project interface and design."
-msgstr "تصاویر مختلف از رابط کاربری و طراحی پروژه را مشاهده کنید."
+#: .\core\templates\site\gallery.html:76
+msgid "A STORY IN EVERY FRAME"
+msgstr ""
 
-msgid "Portfolio"
-msgstr "نمونه‌کار"
+#: .\core\templates\site\gallery.html:87
+msgid "Photographs"
+msgstr ""
 
-msgid "homepage"
-msgstr "صفحه اصلی"
+#: .\core\templates\site\gallery.html:94 .\core\templates\site\gallery.html:220
+msgid "Videos"
+msgstr "ویدیوها"
 
-msgid "READMEPAGE"
-msgstr "صفحه README"
+#: .\core\templates\site\gallery.html:101
+#, fuzzy
+#| msgid "Categories"
+msgid "Memories"
+msgstr "دسته‌بندی‌ها"
 
+#: .\core\templates\site\gallery.html:116
+msgid "VISUAL STORIES"
+msgstr ""
 
-# =========================================================
-# PROJECT VIDEO
-# =========================================================
+#: .\core\templates\site\gallery.html:120
+msgid "ROHULLAH SADAT"
+msgstr ""
 
-msgid "Project Demo"
-msgstr "دموی پروژه"
+#: .\core\templates\site\gallery.html:128
+msgid "CREATIVITY IN MOTION"
+msgstr ""
 
-msgid "Watch demonstrations of this project in action."
-msgstr "نمونه‌های اجرای این پروژه را مشاهده کنید."
+#: .\core\templates\site\gallery.html:155
+msgid "CURATED MOMENTS"
+msgstr ""
 
+#: .\core\templates\site\gallery.html:159
+#, fuzzy
+#| msgid "Open to Collaboration"
+msgid "Explore the Collection"
+msgstr "آماده همکاری"
+
+#: .\core\templates\site\gallery.html:164
+msgid "Every picture tells a different story."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:172
+#, fuzzy
+#| msgid "Gallery image"
+msgid "Gallery categories"
+msgstr "تصویر گالری"
+
+#: .\core\templates\site\gallery.html:178
+msgid "All Moments"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:233
+msgid "SHOWING"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:237
+msgid "ITEMS"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:259
+msgid "THE PHOTOGRAPHY"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:262
+#, fuzzy
+#| msgid "Featured Projects"
+msgid "Captured Moments"
+msgstr "پروژه‌های منتخب"
+
+#: .\core\templates\site\gallery.html:266
+msgid "A visual archive of my journey, work and inspiration."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:285
+#, fuzzy
+#| msgid "Gallery image"
+msgid "Open image"
+msgstr "تصویر گالری"
+
+#: .\core\templates\site\gallery.html:334
+msgid "The gallery is waiting for stories."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:335
+msgid "New photographs will appear here soon."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:344
+msgid "No items found in this category."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:364
+msgid "MOTION & STORIES"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:367
+#, fuzzy
+#| msgid "Behind the Scenes"
+msgid "Beyond the Frame"
+msgstr "پشت صحنه"
+
+#: .\core\templates\site\gallery.html:371
+msgid "Some moments deserve to move, not just be seen."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:388
+#: .\core\templates\site\project_details.html:208
 msgid "Your browser does not support the video element."
 msgstr "مرورگر شما از عنصر ویدیو پشتیبانی نمی‌کند."
 
+#: .\core\templates\site\gallery.html:393
+msgid "CINEMATIC VIDEO"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:420
+msgid "New visual stories are coming soon."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:443
+msgid "THE NEXT CHAPTER"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:447
+msgid "Every Great Story"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:448
+msgid "Starts With an Idea."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:452
+msgid ""
+"Let's create something meaningful, memorable and extraordinary together."
+msgstr ""
+
+#: .\core\templates\site\gallery.html:484
+msgid "Image viewer"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:489
+msgid "Close image viewer"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:496
+msgid "Previous image"
+msgstr ""
+
+#: .\core\templates\site\gallery.html:516
+#, fuzzy
+#| msgid "Gallery image"
+msgid "Next image"
+msgstr "تصویر گالری"
+
+#: .\core\templates\site\index.html:7
+msgid "Rohullah Sadat | Personal Website"
+msgstr ""
+
+#: .\core\templates\site\index.html:11
+msgid ""
+"Official website of Rohullah Sadat — Full Stack Developer, Python developer, "
+"author, and aspiring AI entrepreneur. Explore his projects, books, articles, "
+"skills, and professional journey."
+msgstr ""
+
+#: .\core\templates\site\index.html:15
+msgid "Rohullah Sadat | Full Stack Developer, Python Developer & Author"
+msgstr ""
+
+#: .\core\templates\site\index.html:19
+msgid ""
+"Explore the official website of Rohullah Sadat — Full Stack Developer, "
+"Python developer, author, and aspiring AI entrepreneur."
+msgstr ""
+
+#: .\core\templates\site\index.html:41
+msgid "Rohullah Sadat"
+msgstr ""
+
+#: .\core\templates\site\index.html:50
+msgid "WELCOME TO MY WORLD"
+msgstr ""
+
+#: .\core\templates\site\index.html:63
+msgid "Developer, Creator & AI Enthusiast"
+msgstr ""
+
+#: .\core\templates\site\index.html:67
+msgid ""
+"I build digital experiences, intelligent solutions and technology that "
+"creates opportunities for a better future."
+msgstr ""
+
+#: .\core\templates\site\index.html:80
+msgid "Discover My Story"
+msgstr ""
+
+#: .\core\templates\site\index.html:94
+#, fuzzy
+#| msgid "Backend Development"
+msgid "Web design and development"
+msgstr "توسعه بک‌اند"
+
+#: .\core\templates\site\index.html:102
+msgid "CREATIVE DIGITAL EXPERIENCES"
+msgstr ""
+
+#: .\core\templates\site\index.html:106
+msgid "Modern"
+msgstr ""
+
+#: .\core\templates\site\index.html:107
+#, fuzzy
+#| msgid "UI Design"
+msgid "Web Design"
+msgstr "طراحی رابط کاربری"
+
+#: .\core\templates\site\index.html:111
+msgid "Turning Ideas Into Beautiful Websites"
+msgstr ""
+
+#: .\core\templates\site\index.html:115
+msgid ""
+"Creating modern, responsive and engaging websites with thoughtful design and "
+"smooth user experiences."
+msgstr ""
+
+#: .\core\templates\site\index.html:122
+#, fuzzy
+#| msgid "View Projects"
+msgid "View Web Projects"
+msgstr "مشاهده پروژه‌ها"
+
+#: .\core\templates\site\index.html:128
+#, fuzzy
+#| msgid "Built Real Projects"
+msgid "Start a Project"
+msgstr "ساخت پروژه‌های واقعی"
+
+#: .\core\templates\site\index.html:142
+#, fuzzy
+#| msgid "Full Stack Development"
+msgid "Full stack development"
+msgstr "توسعه فول‌استک"
+
+#: .\core\templates\site\index.html:150
+msgid "FROM FRONTEND TO BACKEND"
+msgstr ""
+
+#: .\core\templates\site\index.html:155 .\core\templates\site\index.html:251
+#, fuzzy
+#| msgid "Backend Development"
+msgid "Development"
+msgstr "توسعه بک‌اند"
+
+#: .\core\templates\site\index.html:159
+msgid "Building Complete Software Solutions"
+msgstr ""
+
+#: .\core\templates\site\index.html:163
+msgid ""
+"Developing powerful web applications using Python, Django, JavaScript and "
+"modern development technologies."
+msgstr ""
+
+#: .\core\templates\site\index.html:170
+#, fuzzy
+#| msgid "Frontend Development"
+msgid "Explore Development"
+msgstr "توسعه فرانت‌اند"
+
+#: .\core\templates\site\index.html:190
+#, fuzzy
+#| msgid "Artificial Intelligence"
+msgid "Artificial intelligence and Brain project"
+msgstr "هوش مصنوعی"
+
+#: .\core\templates\site\index.html:198
+msgid "EXPLORING THE FUTURE"
+msgstr ""
+
+#: .\core\templates\site\index.html:202
+#, fuzzy
+#| msgid "Articles"
+msgid "Artificial"
+msgstr "مقالات"
+
+#: .\core\templates\site\index.html:203
+#, fuzzy
+#| msgid "Artificial Intelligence"
+msgid "Intelligence"
+msgstr "هوش مصنوعی"
+
+#: .\core\templates\site\index.html:207
+msgid "Building Smarter Digital Experiences"
+msgstr ""
+
+#: .\core\templates\site\index.html:211
+msgid ""
+"Exploring AI technologies and developing Brain, an intelligent assistant "
+"designed to make knowledge and technology more accessible."
+msgstr ""
+
+#: .\core\templates\site\index.html:218
+#, fuzzy
+#| msgid "View Projects"
+msgid "Explore AI Projects"
+msgstr "مشاهده پروژه‌ها"
+
+#: .\core\templates\site\index.html:224
+#, fuzzy
+#| msgid "Open to Collaboration"
+msgid "Let's Collaborate"
+msgstr "آماده همکاری"
+
+#: .\core\templates\site\index.html:238
+msgid "Mobile application development"
+msgstr ""
+
+#: .\core\templates\site\index.html:246
+msgid "TECHNOLOGY WITHOUT LIMITS"
+msgstr ""
+
+#: .\core\templates\site\index.html:250
+#, fuzzy
+#| msgid "Location"
+msgid "Application"
+msgstr "موقعیت"
+
+#: .\core\templates\site\index.html:255
+msgid "Technology That Connects People"
+msgstr ""
+
+#: .\core\templates\site\index.html:259
+msgid ""
+"Building useful digital applications and accessible technology solutions for "
+"real-world challenges."
+msgstr ""
+
+#: .\core\templates\site\index.html:266
+#, fuzzy
+#| msgid "View Projects"
+msgid "Discover Projects"
+msgstr "مشاهده پروژه‌ها"
+
+#: .\core\templates\site\index.html:272
+msgid "Work With Me"
+msgstr ""
+
+#: .\core\templates\site\index.html:289
+msgid "Previous slide"
+msgstr ""
+
+#: .\core\templates\site\index.html:299
+msgid "Slide 1"
+msgstr ""
+
+#: .\core\templates\site\index.html:304
+msgid "Slide 2"
+msgstr ""
+
+#: .\core\templates\site\index.html:309
+msgid "Slide 3"
+msgstr ""
+
+#: .\core\templates\site\index.html:314
+msgid "Slide 4"
+msgstr ""
+
+#: .\core\templates\site\index.html:319
+msgid "Slide 5"
+msgstr ""
+
+#: .\core\templates\site\index.html:326
+msgid "Next slide"
+msgstr ""
+
+#: .\core\templates\site\index.html:368
+msgid "WHAT I WORK WITH"
+msgstr ""
+
+#: .\core\templates\site\index.html:372 .\core\templates\site\resume.html:124
+msgid "Technical Skills"
+msgstr "مهارت‌های فنی"
+
+#: .\core\templates\site\index.html:374
+#, fuzzy
+#| msgid "Technologies Used"
+msgid "& Technologies"
+msgstr "فناوری‌های استفاده‌شده"
+
+#: .\core\templates\site\index.html:379
+msgid "Technologies and tools I use to build modern software."
+msgstr "فناوری‌ها و ابزارهایی که برای ساخت نرم‌افزارهای مدرن استفاده می‌کنم."
+
+#: .\core\templates\site\index.html:392
+msgid "DEVELOPMENT"
+msgstr ""
+
+#: .\core\templates\site\index.html:399 .\core\templates\site\resume.html:140
+msgid "Front-End"
+msgstr "فرانت‌اند"
+
+#: .\core\templates\site\index.html:402
+msgid "Creating responsive and engaging user interfaces."
+msgstr ""
+
+#: .\core\templates\site\index.html:409 .\core\templates\site\resume.html:146
+msgid "Responsive Design"
+msgstr "طراحی واکنش‌گرا"
+
+#: .\core\templates\site\index.html:422
+msgid "ENGINEERING"
+msgstr ""
+
+#: .\core\templates\site\index.html:429 .\core\templates\site\resume.html:159
+msgid "Back-End"
+msgstr "بک‌اند"
+
+#: .\core\templates\site\index.html:432
+msgid "Building powerful server-side applications and APIs."
+msgstr ""
+
+#: .\core\templates\site\index.html:451
+msgid "DATA SYSTEMS"
+msgstr ""
+
+#: .\core\templates\site\index.html:458 .\core\templates\site\resume.html:177
+msgid "Database"
+msgstr "پایگاه داده"
+
+#: .\core\templates\site\index.html:461
+msgid "Organizing, storing and managing application data."
+msgstr ""
+
+#: .\core\templates\site\index.html:479
+msgid "WORKFLOW"
+msgstr ""
+
+#: .\core\templates\site\index.html:486 .\core\templates\site\resume.html:194
+msgid "Tools"
+msgstr "ابزارها"
+
+#: .\core\templates\site\index.html:489
+msgid "Tools that support my development workflow."
+msgstr ""
+
+#: .\core\templates\site\index.html:506
+msgid "Always learning. Always building."
+msgstr ""
+
+#: .\core\templates\site\index.html:529
+msgid "MY CREATIVE WORK"
+msgstr ""
+
+#: .\core\templates\site\index.html:533 .\core\templates\site\projects.html:281
+msgid "Featured"
+msgstr "منتخب"
+
+#: .\core\templates\site\index.html:538
+msgid ""
+"A selection of projects where creativity meets technology and ideas become "
+"reality."
+msgstr ""
+
+#: .\core\templates\site\index.html:562
+#, fuzzy
+#| msgid "Web Development & Full Stack Path"
+msgid "Web Development Project"
+msgstr "توسعه وب و مسیر فول‌استک"
+
+#: .\core\templates\site\index.html:584
+#, fuzzy
+#| msgid "Experience"
+msgid "Modern Web Experiences"
+msgstr "تجربه کاری"
+
+#: .\core\templates\site\index.html:587
+msgid ""
+"Building modern, responsive and elegant websites with powerful functionality "
+"and thoughtful user experiences."
+msgstr ""
+
+# =========================================================
+# PROJECT DETAIL
+# =========================================================
+#: .\core\templates\site\index.html:598 .\core\templates\site\index.html:649
+#: .\core\templates\site\index.html:700
+#, fuzzy
+#| msgid "Featured Project"
+msgid "Explore Project"
+msgstr "پروژه منتخب"
+
+#: .\core\templates\site\index.html:614
+#, fuzzy
+#| msgid "Full Stack Development"
+msgid "Full Stack Development Project"
+msgstr "توسعه فول‌استک"
+
+#: .\core\templates\site\index.html:636
+#, fuzzy
+#| msgid "Full Stack Development"
+msgid "Full Stack Applications"
+msgstr "توسعه فول‌استک"
+
+#: .\core\templates\site\index.html:639
+msgid ""
+"Developing complete applications with structured backends, dynamic "
+"interfaces and reliable data management."
+msgstr ""
+
+#: .\core\templates\site\index.html:665
+#, fuzzy
+#| msgid "Artificial Intelligence"
+msgid "Artificial Intelligence Project"
+msgstr "هوش مصنوعی"
 
 # =========================================================
 # CHALLENGES & SOLUTIONS
 # =========================================================
+#: .\core\templates\site\index.html:687
+#, fuzzy
+#| msgid "Challenges & Solutions"
+msgid "Intelligent AI Solutions"
+msgstr "چالش‌ها و راه‌حل‌ها"
 
+#: .\core\templates\site\index.html:690
+msgid ""
+"Exploring intelligent systems and AI-powered experiences designed to solve "
+"real-world problems."
+msgstr ""
+
+#: .\core\templates\site\index.html:714
+msgid "Want to explore more of my work?"
+msgstr ""
+
+#: .\core\templates\site\index.html:717
+#, fuzzy
+#| msgid "Built Real Projects"
+msgid "Explore All Projects"
+msgstr "ساخت پروژه‌های واقعی"
+
+#: .\core\templates\site\index.html:739
+#: .\core\templates\site\project_details.html:282
+msgid "HAVE AN IDEA?"
+msgstr ""
+
+#: .\core\templates\site\index.html:748
+msgid ""
+"Have a project in mind? Let's turn your ideas into meaningful digital "
+"experiences."
+msgstr ""
+
+#: .\core\templates\site\partials\language_switcher.html:11
+msgid "Switch to English"
+msgstr ""
+
+#: .\core\templates\site\partials\language_switcher.html:20
+msgid "Switch to Persian"
+msgstr ""
+
+#: .\core\templates\site\project_details.html:44
+#, fuzzy
+#| msgid "Let's Work Together"
+msgid "Let's work together"
+msgstr "بیایید با هم همکاری کنیم."
+
+#: .\core\templates\site\project_details.html:51
+msgid "PROJECT SHOWCASE"
+msgstr ""
+
+#: .\core\templates\site\project_details.html:98
+msgid "THE IDEA"
+msgstr ""
+
+#: .\core\templates\site\project_details.html:99
+msgid "About This Project"
+msgstr ""
+
+#: .\core\templates\site\project_details.html:113
+msgid "Year"
+msgstr ""
+
+#: .\core\templates\site\project_details.html:118
+#, fuzzy
+#| msgid "Categories"
+msgid "Category"
+msgstr "دسته‌بندی‌ها"
+
+#: .\core\templates\site\project_details.html:123
+msgid "Status"
+msgstr "وضعیت"
+
+#: .\core\templates\site\project_details.html:139
+msgid "TECH STACK"
+msgstr ""
+
+#: .\core\templates\site\project_details.html:140
+#: .\core\templates\site\projects.html:127
+msgid "Technologies Used"
+msgstr "فناوری‌های استفاده‌شده"
+
+# =========================================================
+# PROJECT TECHNOLOGIES
+# =========================================================
+#: .\core\templates\site\project_details.html:141
+#, fuzzy
+#| msgid "The core technologies and tools used to build this project."
+msgid "Tools and technologies behind this project."
+msgstr "فناوری‌ها و ابزارهای اصلی استفاده‌شده برای ساخت این پروژه."
+
+#: .\core\templates\site\project_details.html:161
+msgid "WHAT IT CAN DO"
+msgstr ""
+
+# =========================================================
+# PROJECT FEATURES
+# =========================================================
+#: .\core\templates\site\project_details.html:162
+msgid "Key Features"
+msgstr "ویژگی‌های کلیدی"
+
+#: .\core\templates\site\project_details.html:198
+msgid "IN ACTION"
+msgstr ""
+
+# =========================================================
+# PROJECT VIDEO
+# =========================================================
+#: .\core\templates\site\project_details.html:199
+msgid "Project Demo"
+msgstr "دموی پروژه"
+
+#: .\core\templates\site\project_details.html:246
+msgid "THE PROCESS"
+msgstr ""
+
+# =========================================================
+# CHALLENGES & SOLUTIONS
+# =========================================================
+#: .\core\templates\site\project_details.html:247
 msgid "Challenges & Solutions"
 msgstr "چالش‌ها و راه‌حل‌ها"
 
-msgid "Every project brings new challenges. Here are some of the key problems I faced and how I solved them."
-msgstr "هر پروژه چالش‌های جدیدی به همراه دارد. در اینجا برخی از مشکلات اصلی که با آن‌ها روبه‌رو شدم و راه‌حل‌هایی که برای آن‌ها پیدا کردم آورده شده است."
+#: .\core\templates\site\project_details.html:258
+#: .\core\templates\site\project_details.html:267
+#, fuzzy
+#| msgid "No favorite books added yet."
+msgid "No challenges added yet."
+msgstr "هنوز کتاب موردعلاقه‌ای اضافه نشده است."
 
-msgid "Performance"
-msgstr "عملکرد"
+#: .\core\templates\site\project_details.html:284
+msgid "Let's Build Something Great Together"
+msgstr "بیایید با هم چیز بزرگی بسازیم"
 
-msgid "Optimized images, reused CSS components, and followed semantic HTML practices to improve loading speed and maintainability."
-msgstr "تصاویر را بهینه کردم، از کامپوننت‌های CSS دوباره استفاده کردم و از اصول HTML معنایی پیروی کردم تا سرعت بارگذاری و قابلیت نگهداری پروژه را بهبود دهم."
+#: .\core\templates\site\project_details.html:287
+msgid ""
+"Have a project in mind? Let's discuss how we can turn your idea into reality."
+msgstr ""
 
+# =========================================================
+# PROJECTS
+# =========================================================
+#: .\core\templates\site\projects.html:74
+msgid "My Portfolio"
+msgstr "نمونه‌کارهای من"
+
+#: .\core\templates\site\projects.html:78
+msgid "My Projects"
+msgstr "پروژه‌های من"
+
+#: .\core\templates\site\projects.html:82
+msgid ""
+"Explore my journey through web development, Python, full-stack applications, "
+"and future AI projects. Every project represents a step toward becoming a "
+"better software engineer."
+msgstr ""
+"مسیر من را در زمینه توسعه وب، Python، برنامه‌های Full Stack و پروژه‌های آینده "
+"هوش مصنوعی ببینید. هر پروژه یک گام در مسیر تبدیل شدن به یک مهندس نرم‌افزار "
+"بهتر است."
+
+#: .\core\templates\site\projects.html:110
+msgid "Projects Completed"
+msgstr "پروژه‌های تکمیل‌شده"
+
+#: .\core\templates\site\projects.html:144
+msgid "Learning Years"
+msgstr "سال‌های یادگیری"
+
+#: .\core\templates\site\projects.html:157
+msgid "Passion for Learning"
+msgstr "علاقه به یادگیری"
+
+#: .\core\templates\site\projects.html:183
+msgid "All"
+msgstr "همه"
+
+#: .\core\templates\site\projects.html:191
+msgid "Frontend"
+msgstr "فرانت‌اند"
+
+#: .\core\templates\site\projects.html:215
+msgid "AI"
+msgstr "هوش مصنوعی"
+
+#: .\core\templates\site\projects.html:227
+msgid "All Levels"
+msgstr "همه سطوح"
+
+#: .\core\templates\site\projects.html:393
+msgid "Live Demo"
+msgstr "مشاهده آنلاین"
+
+#: .\core\templates\site\projects.html:417
+msgid "Details"
+msgstr "جزئیات"
+
+#: .\core\templates\site\projects.html:431
+msgid "No projects available yet."
+msgstr "هنوز پروژه‌ای ثبت نشده است."
+
+#: .\core\templates\site\projects.html:452
+#: .\core\templates\site\resume.html:584
+msgid "Interested in Working Together?"
+msgstr "علاقه‌مند به همکاری هستید؟"
+
+#: .\core\templates\site\resume.html:45
+msgid "CAREER PROFILE"
+msgstr ""
+
+#: .\core\templates\site\resume.html:49
+msgid "Professional Resume"
+msgstr "رزومه حرفه‌ای"
+
+#: .\core\templates\site\resume.html:54
+msgid ""
+"Explore my education, professional experience, technical skills, "
+"certifications, and career journey as a future Full Stack Developer and AI "
+"Engineer."
+msgstr ""
+"تحصیلات، تجربه حرفه‌ای، مهارت‌های فنی، گواهینامه‌ها و مسیر شغلی من را به‌عنوان "
+"یک توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی آینده بررسی کنید."
+
+#: .\core\templates\site\resume.html:60
+#, fuzzy
+#| msgid "Professional Certifications"
+msgid "Explore Certifications"
+msgstr "گواهینامه‌های حرفه‌ای"
+
+#: .\core\templates\site\resume.html:93
+msgid "INTRODUCTION"
+msgstr ""
+
+#: .\core\templates\site\resume.html:94
+msgid "Professional Summary"
+msgstr "خلاصه حرفه‌ای"
+
+
+
+
+
+"توسعه‌دهنده فول‌استک با علاقه جدی به Python، توسعه وب، هوش مصنوعی و ساخت "
+"راهکارهای نرم‌افزاری واقعی. متعهد به یادگیری مداوم، حل مسائل پیچیده و ایجاد "
+"فناوری‌هایی که تأثیر مثبتی دارند."
+
+#: .\core\templates\site\resume.html:123
+msgid "EXPERTISE"
+msgstr ""
+
+#: .\core\templates\site\resume.html:126
+#, fuzzy
+#| msgid "Technologies and tools I use to build modern software."
+msgid "Technologies and tools I use to build modern software solutions."
+msgstr "فناوری‌ها و ابزارهایی که برای ساخت نرم‌افزارهای مدرن استفاده می‌کنم."
+
+#: .\core\templates\site\resume.html:164
+msgid "REST API"
+msgstr "REST API"
+
+#: .\core\templates\site\resume.html:215
+msgid "ACADEMIC BACKGROUND"
+msgstr ""
+
+
+
+#: .\core\templates\site\resume.html:230
+msgid "Bachelor of Logistics"
+msgstr "لیسانس لجستیک"
+
+#: .\core\templates\site\resume.html:234
+msgid "University of Kabul"
+msgstr "دانشگاه کابل"
+
+
+#: .\core\templates\site\resume.html:252
+msgid "Experience"
+msgstr "تجربه کاری"
+
+#: .\core\templates\site\resume.html:253
+msgid "My professional experience and responsibilities."
+msgstr ""
+
+#: .\core\templates\site\resume.html:266
+msgid "Communication & Computer Officer"
+msgstr "مسئول ارتباطات و کامپیوتر"
+
+#: .\core\templates\site\resume.html:269
+msgid ""
+"Managed communication systems, computer maintenance, technical support, and "
+"IT operations."
+msgstr ""
+"مدیریت سیستم‌های ارتباطی، نگهداری کامپیوترها، پشتیبانی فنی و عملیات فناوری "
+"اطلاعات."
+
+#: .\core\templates\site\resume.html:286
+msgid "CONTINUOUS LEARNING"
+msgstr ""
+
+#: .\core\templates\site\resume.html:287
+msgid "Favorite Programming Books"
+msgstr "کتاب‌های برنامه‌نویسی مورد علاقه"
+
+#: .\core\templates\site\resume.html:289
+msgid ""
+"Books that helped shape my programming journey and the books I plan to study "
+"next."
+msgstr ""
+"کتاب‌هایی که در شکل‌گیری مسیر برنامه‌نویسی من نقش داشته‌اند و کتاب‌هایی که قصد "
+"دارم در ادامه مطالعه کنم."
+
+#: .\core\templates\site\resume.html:311
+msgid "Learning"
+msgstr "در حال یادگیری"
+
+#: .\core\templates\site\resume.html:349
+msgid "CREDENTIALS"
+msgstr ""
+
+#: .\core\templates\site\resume.html:350
+msgid "Professional Certifications"
+msgstr "گواهینامه‌های حرفه‌ای"
+
+#: .\core\templates\site\resume.html:352
+msgid ""
+"Professional certifications earned through internationally recognized "
+"universities, technology companies, and online learning platforms, "
+"demonstrating continuous learning and technical growth."
+msgstr ""
+"گواهینامه‌های حرفه‌ای کسب‌شده از دانشگاه‌های معتبر بین‌المللی، شرکت‌های فناوری و "
+"پلتفرم‌های آموزش آنلاین که نشان‌دهنده یادگیری مداوم و رشد فنی من هستند."
+
+#: .\core\templates\site\resume.html:378
+#, fuzzy
+#| msgid "Verify Credential"
+msgid "Credential"
+msgstr "تأیید گواهینامه"
+
+#: .\core\templates\site\resume.html:391
+msgid "Organization:"
+msgstr "سازمان:"
+
+#: .\core\templates\site\resume.html:398
+msgid "Platform:"
+msgstr "پلتفرم:"
+
+#: .\core\templates\site\resume.html:406
+msgid "Issued:"
+msgstr "تاریخ صدور:"
+
+#: .\core\templates\site\resume.html:429
+msgid "View PDF"
+msgstr "مشاهده PDF"
+
+#: .\core\templates\site\resume.html:441
+msgid "Verify Credential"
+msgstr "تأیید گواهینامه"
+
+#: .\core\templates\site\resume.html:455
+msgid "No certifications available at the moment."
+msgstr "در حال حاضر گواهینامه‌ای موجود نیست."
+
+#: .\core\templates\site\resume.html:472
+msgid "MILESTONES"
+msgstr ""
+
+#: .\core\templates\site\resume.html:473
+msgid "Achievements & Highlights"
+msgstr "دستاوردها و نکات برجسته"
+
+#: .\core\templates\site\resume.html:475
+msgid "Important milestones throughout my software development journey."
+msgstr "مهم‌ترین دستاوردها و مراحل مسیر توسعه نرم‌افزار من."
+
+#: .\core\templates\site\resume.html:484
+msgid "Front-End Projects Completed"
+msgstr "پروژه‌های فرانت‌اند تکمیل‌شده"
+
+#: .\core\templates\site\resume.html:490
+msgid "Completed Professional Training"
+msgstr "دوره آموزشی حرفه‌ای تکمیل‌شده"
+
+#: .\core\templates\site\resume.html:495
+msgid "Book"
+msgstr "کتاب"
+
+#: .\core\templates\site\resume.html:496
+msgid "Programming Book In Progress"
+msgstr "کتاب برنامه‌نویسی در حال تکمیل"
+
+#: .\core\templates\site\resume.html:501
+msgid "Portfolio"
+msgstr "نمونه‌کار"
+
+#: .\core\templates\site\resume.html:502
+msgid "Personal Website Published"
+msgstr "وب‌سایت شخصی منتشرشده"
+
+#: .\core\templates\site\resume.html:507
+msgid "Future Goal"
+msgstr "هدف آینده"
+
+#: .\core\templates\site\resume.html:508
+msgid "AI & Software Company"
+msgstr "شرکت هوش مصنوعی و نرم‌افزار"
+
+#: .\core\templates\site\resume.html:514
+msgid "Active Project Portfolio"
+msgstr "نمونه‌کار فعال پروژه‌ها"
+
+#: .\core\templates\site\resume.html:529
+msgid "COMMUNICATION"
+msgstr ""
+
+#: .\core\templates\site\resume.html:530
+msgid "Languages"
+msgstr "زبان‌ها"
+
+#: .\core\templates\site\resume.html:532
+msgid "Languages I use for communication and professional work."
+msgstr "زبان‌هایی که برای ارتباط و کار حرفه‌ای استفاده می‌کنم."
+
+#: .\core\templates\site\resume.html:541
+msgid "Persian (Dari)"
+msgstr "فارسی (دری)"
+
+#: .\core\templates\site\resume.html:542 .\core\templates\site\resume.html:551
+msgid "Native Proficiency"
+msgstr "تسلط در حد زبان مادری"
+
+#: .\core\templates\site\resume.html:550
+msgid "Pashto"
+msgstr "پشتو"
+
+#: .\core\templates\site\resume.html:559
+msgid "English"
+msgstr "انگلیسی"
+
+#: .\core\templates\site\resume.html:560
+msgid "Upper Intermediate (B2)"
+msgstr "متوسط رو به بالا (B2)"
+
+#: .\core\templates\site\resume.html:582
+msgid "LET'S BUILD SOMETHING"
+msgstr ""
+
+#: .\core\views.py:548
+msgid "Failed to send message. Please try again."
+msgstr ""
+
+#: .\core\views.py:555
+msgid "Your message has been sent successfully!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\messages\apps.py:16
+#, fuzzy
+#| msgid "Your Message"
+msgid "Messages"
+msgstr "پیام شما"
+
+#: .\venv\Lib\site-packages\django\contrib\sitemaps\apps.py:8
+msgid "Site Maps"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\staticfiles\apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\syndication\apps.py:7
+#, fuzzy
+#| msgid "Education"
+msgid "Syndication"
+msgstr "آموزش"
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: .\venv\Lib\site-packages\django\core\paginator.py:33
+msgid "…"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:35
+msgid "That page number is not an integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:36
+msgid "That page number is less than 1"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:37
+msgid "That page contains no results"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:22
+msgid "Enter a valid value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:70
+msgid "Enter a valid domain name."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:153
+#: .\venv\Lib\site-packages\django\forms\fields.py:775
+msgid "Enter a valid URL."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:200
+msgid "Enter a valid integer."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:211
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: .\venv\Lib\site-packages\django\core\validators.py:289
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:297
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:309
+#: .\venv\Lib\site-packages\django\core\validators.py:318
+#: .\venv\Lib\site-packages\django\core\validators.py:332
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2299
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:311
+msgid "IPv4"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:320
+#: .\venv\Lib\site-packages\django\utils\ipv6.py:43
+msgid "IPv6"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:334
+msgid "IPv4 or IPv6"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:441
+#, python-format
+msgid ""
+"Ensure this value is a multiple of step size %(limit_value)s, starting from "
+"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:473
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:491
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:514
+#: .\venv\Lib\site-packages\django\forms\fields.py:366
+#: .\venv\Lib\site-packages\django\forms\fields.py:405
+#, fuzzy
+#| msgid "Enter your name"
+msgid "Enter a number."
+msgstr "نام خود را وارد کنید"
+
+#: .\venv\Lib\site-packages\django\core\validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:526
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:597
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:659
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1666
+#: .\venv\Lib\site-packages\django\forms\models.py:933
+#, fuzzy
+#| msgid "Backend"
+msgid "and"
+msgstr "بک‌اند"
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1668
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\constraints.py:22
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:94
+msgid "- Select an option -"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:143
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:144
+msgid "This field cannot be null."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:145
+msgid "This field cannot be blank."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:146
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:150
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:187
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1203
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1204
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1206
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1256
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1258
+msgid "String (unlimited)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1367
+msgid "Comma-separated integers"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1468
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1472
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1607
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1476
+msgid "Date (without time)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1603
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1611
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1616
+msgid "Date (with time)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1743
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1745
+msgid "Decimal number"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1947
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1951
+msgid "Duration"
+msgstr "مدت زمان"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1999
+#, fuzzy
+#| msgid "Email Me"
+msgid "Email address"
+msgstr "ارسال ایمیل"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2024
+msgid "File path"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2102
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2104
+msgid "Floating point number"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2144
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2146
+msgid "Integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2242
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2259
+msgid "Small integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2267
+msgid "IPv4 address"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2298
+msgid "IP address"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2389
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2390
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2392
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2443
+msgid "Positive big integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2458
+msgid "Positive integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2473
+msgid "Positive small integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2489
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2525
+msgid "Text"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2605
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2609
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2613
+msgid "Time"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2721
+msgid "URL"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2745
+msgid "Raw binary data"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2748
+#, python-format
+msgid "“%(value)s” is not a valid binary value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2821
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2823
+msgid "Universally unique identifier"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\files.py:247
+msgid "File"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\files.py:423
+msgid "Image"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\json.py:26
+#, fuzzy
+#| msgid "Subject"
+msgid "A JSON object"
+msgstr "موضوع"
+
+#: .\venv\Lib\site-packages\django\db\models\fields\json.py:28
+msgid "Value must be valid JSON."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:983
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:986
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1361
+msgid "One-to-one relationship"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1418
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1420
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1468
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to
+#. the label
+#: .\venv\Lib\site-packages\django\forms\boundfield.py:188
+msgid ":?.!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:93
+msgid "This field is required."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:315
+#, fuzzy
+#| msgid "Enter your name"
+msgid "Enter a whole number."
+msgstr "نام خود را وارد کنید"
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:486
+#: .\venv\Lib\site-packages\django\forms\fields.py:1246
+msgid "Enter a valid date."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:509
+#: .\venv\Lib\site-packages\django\forms\fields.py:1247
+msgid "Enter a valid time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:536
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:570
+msgid "Enter a valid duration."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:571
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:640
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:641
+msgid "No file was submitted."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:642
+msgid "The submitted file is empty."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:644
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:649
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:717
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:864
+#: .\venv\Lib\site-packages\django\forms\fields.py:951
+#: .\venv\Lib\site-packages\django\forms\models.py:1624
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:953
+#: .\venv\Lib\site-packages\django\forms\fields.py:1073
+#: .\venv\Lib\site-packages\django\forms\models.py:1622
+msgid "Enter a list of values."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1074
+msgid "Enter a complete value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1318
+msgid "Enter a valid UUID."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1348
+msgid "Enter a valid JSON."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: .\venv\Lib\site-packages\django\forms\forms.py:97
+msgid ":"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\forms.py:239
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:61
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:65
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:70
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:484
+#: .\venv\Lib\site-packages\django\forms\formsets.py:491
+msgid "Order"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:499
+msgid "Delete"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:926
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:931
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:938
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:947
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1384
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1475
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1626
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\utils.py:229
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:573
+msgid "Clear"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:574
+#, fuzzy
+#| msgid "Current Goal"
+msgid "Currently"
+msgstr "هدف فعلی"
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:575
+msgid "Change"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:914
+msgid "Unknown"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:915
+msgid "Yes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:916
+msgid "No"
+msgstr ""
+
+#. Translators: %s is the name of a model, e.g. "No City matches the
+#. given query."
+#: .\venv\Lib\site-packages\django\shortcuts.py:105
+#: .\venv\Lib\site-packages\django\shortcuts.py:125
+#: .\venv\Lib\site-packages\django\shortcuts.py:149
+#: .\venv\Lib\site-packages\django\shortcuts.py:168
+#, python-format
+msgid "No %s matches the given query."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\tasks\base.py:35
+msgctxt "Task"
+msgid "Ready"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\tasks\base.py:37
+msgctxt "Task"
+msgid "Running"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\tasks\base.py:39
+msgctxt "Task"
+msgid "Failed"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\tasks\base.py:41
+msgctxt "Task"
+msgid "Successful"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:879
+msgid "yes,no,maybe"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:909
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:926
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:928
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:930
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:932
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:934
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:936
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:74
+msgid "p.m."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:75
+msgid "a.m."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:80
+msgid "PM"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:81
+msgid "AM"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:153
+msgid "midnight"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:155
+msgid "noon"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:7
+msgid "Monday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:8
+msgid "Tuesday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:9
+msgid "Wednesday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:10
+msgid "Thursday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:11
+msgid "Friday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:12
+#, fuzzy
+#| msgid "Featured"
+msgid "Saturday"
+msgstr "منتخب"
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:13
+msgid "Sunday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:16
+msgid "Mon"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:17
+#, fuzzy
+#| msgid "YouTube"
+msgid "Tue"
+msgstr "یوتیوب"
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:18
+#, fuzzy
+#| msgid "Web"
+msgid "Wed"
+msgstr "وب"
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:21
+#, fuzzy
+#| msgid "Status"
+msgid "Sat"
+msgstr "وضعیت"
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:22
+msgid "Sun"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:25
+msgid "January"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:26
+msgid "February"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:27
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:28
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:29
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:30
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:31
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:32
+msgid "August"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:33
+msgid "September"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:34
+msgid "October"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:35
+msgid "November"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:36
+msgid "December"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:39
+#, fuzzy
+#| msgid "Django"
+msgid "jan"
+msgstr "جنگو"
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:40
+#, fuzzy
+#| msgid "Web"
+msgid "feb"
+msgstr "وب"
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:41
+msgid "mar"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:42
+msgid "apr"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:43
+msgid "may"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:44
+msgid "jun"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:45
+msgid "jul"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:46
+msgid "aug"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:47
+msgid "sep"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:48
+#, fuzzy
+#| msgid "Contact"
+msgid "oct"
+msgstr "تماس"
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:49
+msgid "nov"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:50
+msgid "dec"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:55
+msgctxt "abbrev. month"
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:56
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:57
+msgctxt "abbrev. month"
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:58
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:59
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:67
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:68
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:69
+msgctxt "alt. month"
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:70
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:71
+msgctxt "alt. month"
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:72
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:73
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:74
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:75
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:76
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:77
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:78
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\ipv6.py:20
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\text.py:76
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\text.py:282
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: .\venv\Lib\site-packages\django\utils\text.py:301
+#: .\venv\Lib\site-packages\django\utils\timesince.py:135
+msgid ", "
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:30
+msgid "Forbidden"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:31
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:35
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:41
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:46
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:55
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:61
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:67
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:64
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:115
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:214
+msgid "Date out of range"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:353
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:384
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:680
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:720
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\detail.py:56
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:173
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:49
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:51
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:68
+#: .\venv\Lib\site-packages\django\views\templates\directory_index.html:9
+#: .\venv\Lib\site-packages\django\views\templates\directory_index.html:12
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:7
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:197
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:199
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:201
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:220
+#, fuzzy
+#| msgid "Documentation"
+msgid "Django Documentation"
+msgstr "مستندات"
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:221
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:229
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:230
+#, fuzzy
+#| msgid "Convert to Django"
+msgid "Get started with Django"
+msgstr "تبدیل به Django"
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:238
+msgid "Django Community"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:239
+msgid "Connect, get help, or contribute"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:139
+#, python-format
+msgid "Error: Cannot handle glob %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:375
+#, python-format
+msgid "Cannot read %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:557
+#, python-format
+msgid "Unimplemented function: %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:707
+#, python-format
+msgid "new name needed for rename of %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:729
+#, python-format
+msgid "Unhandled filechange type: %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1138
+msgid "Couldn't parse rename source"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1168
+#, python-format
+msgid "Malformed %(refname)s line: '%(line)s'"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1550
+#, python-format
+msgid "Unsupported command: '%s'"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1552
+#, python-format
+msgid "Could not parse line: '%s'"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1569
+#, python-format
+msgid ""
+"\n"
+"NEXT STEPS FOR YOUR SENSITIVE DATA REMOVAL:\n"
+"  * If you are doing your rewrite in multiple steps, ignore these next "
+"steps\n"
+"    until you have completed all your invocations of git-filter-repo.\n"
+"  * See the \"Sensitive Data Removal\" subsection of the \"DISCUSSION\" "
+"section\n"
+"    of the manual for more details about any of the steps below.\n"
+"  * Inspect this repository and verify that the sensitive data is indeed\n"
+"    completely removed from all commits.\n"
+"  * Force push the rewritten history to the server:\n"
+"      %s\n"
+"  * Contact the server admins for additional steps they need to take; the\n"
+"    First Changed Commit(s)%s may come in handy here.\n"
+"  * Have other colleagues with a clone either discard their clone and "
+"reclone\n"
+"    OR follow the detailed steps in the manual to repeatedly rebase and\n"
+"    purge the sensitive data from their copy.  Again, the First Changed\n"
+"    Commit(s)%s may come in handy.\n"
+"  * See the \"Prevent repeats and avoid future sensitive data spills\" "
+"section\n"
+"    of the manual.\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1640
+#, python-format
+msgid "%s does not appear to be a valid git repository"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1699
+#, python-format
+msgid "Processed %d blob sizes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1718
+#, python-format
+msgid "Error: unexpected `git cat-file` output: \"%s\"\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1777
+msgid ""
+"Error: --path-rename expects one colon in its argument: <old_name:new_name>."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1781
+msgid ""
+"Error: With --path-rename, if OLD_NAME and NEW_NAME are both non-empty and "
+"either ends with a slash then both must."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1785
+#: .\venv\Lib\site-packages\git_filter_repo.py:1792
+msgid "Error: Pathnames cannot begin with a '/'"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1795
+#, python-format
+msgid "Error: Invalid path component '%s' found in '%s'"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1818
+#, python-format
+msgid "Error: HelperFilter given invalid option_string: %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1830
+msgid ""
+"Rewrite (or analyze) repository history\n"
+"\n"
+"    git-filter-repo destructively rewrites history (unless --analyze or\n"
+"    --dry-run are given) according to specified rules.  It refuses to do "
+"any\n"
+"    rewriting unless either run from a clean fresh clone, or --force was\n"
+"    given.\n"
+"\n"
+"    Basic Usage:\n"
+"      git-filter-repo --analyze\n"
+"      git-filter-repo [FILTER/RENAME/CONTROL OPTIONS]\n"
+"\n"
+"    See EXAMPLES section for details.\n"
+"    "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1845
+msgid ""
+"CALLBACKS\n"
+"\n"
+"    Most callback functions are of the same general format.  For a command "
+"line\n"
+"    argument like\n"
+"      --foo-callback 'BODY'\n"
+"\n"
+"    the following code will be compiled and called:\n"
+"      def foo_callback(foo):\n"
+"        BODY\n"
+"\n"
+"    The exception on callbacks is the --file-info-callback, which will be\n"
+"    discussed further below.\n"
+"\n"
+"    Given the callback style, we can thus make a simple callback to replace\n"
+"    'Jon' with 'John' in author/committer/tagger names:\n"
+"      git filter-repo --name-callback 'return name.replace(b\"Jon\", "
+"b\"John\")'\n"
+"\n"
+"    To remove all 'Tested-by' tags in commit (or tag) messages:\n"
+"      git filter-repo --message-callback 'return re.sub(br\"\\nTested-"
+"by:.*\", \"\", message)'\n"
+"\n"
+"    To remove all .DS_Store files:\n"
+"      git filter-repo --filename-callback 'return None if "
+"os.path.basename(filename) == b\".DS_Store\" else filename'\n"
+"\n"
+"    Note that if BODY resolves to a filename, then the contents of that "
+"file\n"
+"    will be used as the BODY in the callback function.\n"
+"\n"
+"    The --file-info-callback has a more involved function callback; for it "
+"the\n"
+"    following code will be compiled and called:\n"
+"      def file_info_callback(filename, mode, blob_id, value):\n"
+"        BODY\n"
+"\n"
+"    It is designed to be used in cases where filtering depends on both\n"
+"    filename and contents (and maybe mode).  It is called for file changes\n"
+"    other than deletions (since deletions have no file contents to operate\n"
+"    on).  This callback is expected to return a tuple of (filename, mode,\n"
+"    blob_id).  It can make use of the following functions from the value\n"
+"    instance:\n"
+"      value.get_contents_by_identifier(blob_id) -> contents (bytestring)\n"
+"      value.get_size_by_identifier(blob_id) -> size_of_blob (int)\n"
+"      value.insert_file_with_contents(contents) -> blob_id\n"
+"      value.is_binary(contents) -> bool\n"
+"      value.apply_replace_text(contents) -> new_contents (bytestring)\n"
+"    and can read/write the following data member from the value instance:\n"
+"      value.data (dict)\n"
+"\n"
+"    The filename can be used for renaming the file similar to\n"
+"    --filename-callback (or None to drop the change), and mode is one\n"
+"    of b'100644', b'100755', b'120000', or b'160000'.\n"
+"\n"
+"    For more detailed examples and explanations AND caveats, see\n"
+"      https://htmlpreview.github.io/?https://github.com/newren/git-filter-"
+"repo/blob/docs/html/git-filter-repo.html#CALLBACKS\n"
+"\n"
+"EXAMPLES\n"
+"\n"
+"    To get a bunch of reports mentioning renames that have occurred in\n"
+"    your repo and listing sizes of objects aggregated by any of path,\n"
+"    directory, extension, or blob-id:\n"
+"      git filter-repo --analyze\n"
+"\n"
+"    (These reports can help you choose how to filter your repo; it can\n"
+"    be useful to re-run this command after filtering to regenerate the\n"
+"    report and verify the changes look correct.)\n"
+"\n"
+"    To extract the history that touched just 'guides' and 'tools/releases':\n"
+"      git filter-repo --path guides/ --path tools/releases\n"
+"\n"
+"    To remove foo.zip and bar/baz/zips from every revision in history:\n"
+"      git filter-repo --path foo.zip --path bar/baz/zips/ --invert-paths\n"
+"\n"
+"    To replace the text 'password' with 'p455w0rd':\n"
+"      git filter-repo --replace-text <(echo \"password==>p455w0rd\")\n"
+"\n"
+"    To use the current version of the .mailmap file to update authors,\n"
+"    committers, and taggers throughout history and make it permanent:\n"
+"      git filter-repo --use-mailmap\n"
+"\n"
+"    To extract the history of 'src/', rename all files to have a new "
+"leading\n"
+"    directory 'my-module' (e.g. src/foo.java -> my-module/src/foo.java), "
+"and\n"
+"    add a 'my-module-' prefix to all tags:\n"
+"      git filter-repo --path src/ --to-subdirectory-filter my-module --tag-"
+"rename '':'my-module-'\n"
+"\n"
+"    For more detailed examples and explanations, see\n"
+"      https://htmlpreview.github.io/?https://github.com/newren/git-filter-"
+"repo/blob/docs/html/git-filter-repo.html#EXAMPLES"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1936
+msgid "Analysis"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1938
+msgid ""
+"Analyze repository history and create a report that may be useful in "
+"determining what to filter in a subsequent run. Will not modify your repo."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1945
+msgid ""
+"Directory to write report, defaults to GIT_DIR/filter_repo/analysis,refuses "
+"to run if exists, --force delete existing dir first."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1948
+msgid "Filtering based on paths (see also --filename-callback)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1950
+msgid ""
+"\n"
+"           These options specify the paths to select.  Note that much like "
+"git\n"
+"           itself, renames are NOT followed so you may need to specify "
+"multiple\n"
+"           paths, e.g. `--path olddir/ --path newdir/`\n"
+"           "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1957
+msgid ""
+"Invert the selection of files from the specified --path-{match,glob,regex} "
+"options below, i.e. only select files matching none of those options."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1964
+msgid ""
+"Exact paths (files or directories) to include in filtered history.  Multiple "
+"--path options can be specified to get a union of paths."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1969
+msgid ""
+"Glob of paths to include in filtered history. Multiple --path-glob options "
+"can be specified to get a union of paths."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1974
+msgid ""
+"Regex of paths to include in filtered history. Multiple --path-regex options "
+"can be specified to get a union of paths"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1978
+msgid ""
+"Match on file base name instead of full path from the top of the repo.  "
+"Incompatible with --path-rename, and incompatible with matching against "
+"directory names."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1982
+msgid "Renaming based on paths (see also --filename-callback)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1987
+msgid ""
+"Path to rename; if filename or directory matches OLD_NAME rename to "
+"NEW_NAME.  Multiple --path-rename options can be specified.  NOTE: If you "
+"combine filtering options with renaming ones, do not rely on a rename "
+"argument to select paths; you also need a filter to select them."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1993
+msgid "Path shortcuts"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:1998
+msgid ""
+"Specify several path filtering and renaming directives, one per line.  Lines "
+"with '==>' in them specify path renames, and lines can begin with 'literal:' "
+"(the default), 'glob:', or 'regex:' to specify different matching styles.  "
+"Blank lines and lines starting with a '#' are ignored."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2005
+msgid ""
+"Only look at history that touches the given subdirectory and treat that "
+"directory as the project root.  Equivalent to using '--path DIRECTORY/ --"
+"path-rename DIRECTORY/:'"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2010
+msgid ""
+"Treat the project root as if it were under DIRECTORY. Equivalent to using '--"
+"path-rename :DIRECTORY/'"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2013
+msgid "Content editing filters (see also --blob-callback)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2016
+#, python-brace-format
+msgid ""
+"A file with expressions that, if found, will be replaced. By default, each "
+"expression is treated as literal text, but 'regex:' and 'glob:' prefixes are "
+"supported.  You can end the line with '==>' and some replacement text to "
+"choose a replacement choice other than the default of '{}'."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2024
+msgid "Strip blobs (files) bigger than specified size (e.g. '5M', '2G', etc)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2027
+msgid ""
+"Read git object ids from each line of the given file, and strip all of them "
+"from history"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2030
+msgid "Renaming of refs (see also --refname-callback)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2033
+msgid ""
+"Rename tags starting with OLD to start with NEW.  For example, --tag-rename "
+"foo:bar will rename tag foo-1.2.3 to bar-1.2.3; either OLD or NEW can be "
+"empty."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2037
+msgid "Filtering of commit messages (see also --message-callback)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2040
+msgid ""
+"A file with expressions that, if found in commit or tag messages, will be "
+"replaced. This file uses the same syntax as --replace-text."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2044
+msgid ""
+"By default, since commits are rewritten and thus gain new hashes, references "
+"to old commit hashes in commit messages are replaced with new commit hashes "
+"(abbreviated to the same length as the old reference).  Use this flag to "
+"turn off updating commit hashes in commit messages."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2050
+msgid ""
+"Do not reencode commit messages into UTF-8.  By default, if the commit "
+"object specifies an encoding for the commit message, the message is re-"
+"encoded into UTF-8."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2054
+msgid ""
+"Filtering of names & emails (see also --name-callback and --email-callback)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2059
+msgid ""
+"Use specified mailmap file (see git-shortlog(1) for details on the format) "
+"when rewriting author, committer, and tagger names and emails.  If the "
+"specified file is part of git history, historical versions of the file will "
+"be ignored; only the current contents are consulted."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2066
+msgid "Same as: '--mailmap .mailmap' "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2068
+msgid "Parent rewriting"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2073
+msgid ""
+"How to handle replace refs (see git-replace(1)).  Replace refs can be added "
+"during the history rewrite as a way to allow users to pass old commit IDs "
+"(from before git-filter-repo was run) to git commands and have git know how "
+"to translate those old commit IDs to the new (post-rewrite) commit IDs.  "
+"Also, replace refs that existed before the rewrite can either be deleted or "
+"updated.  The choices to pass to --replace-refs thus need to specify both "
+"what to do with existing refs and what to do with commit rewrites.  Thus "
+"'update-and-add' means to update existing replace refs, and for any commit "
+"rewrite (even if already pointed at by a replace ref) add a new refs/"
+"replace/ reference to map from the old commit ID to the new commit ID.  The "
+"default is update-no-add, meaning update existing replace refs but do not "
+"add any new ones.  There is also a special 'old-default' option for picking "
+"the default used in versions prior to git-filter-repo-2.45, namely 'update-"
+"and-add' upon the first run of git-filter-repo in a repository and 'update-"
+"or-add' if running git-filter-repo again on a repository."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2095
+msgid ""
+"Whether to prune empty commits.  'auto' (the default) means only prune "
+"commits which become empty (not commits which were empty in the original "
+"repo, unless their parent was pruned). When the parent of a commit is "
+"pruned, the first non-pruned ancestor becomes the new parent."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2102
+msgid ""
+"Since merge commits are needed for history topology, they are typically "
+"exempt from pruning.  However, they can become degenerate with the pruning "
+"of other commits (having fewer than two parents, having one commit serve as "
+"both parents, or having one parent as the ancestor of the other.)  If such "
+"merge commits have no file changes, they can be pruned.  The default "
+"('auto') is to only prune empty merge commits which become degenerate (not "
+"which started as such)."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2111
+msgid ""
+"Even if the first parent is or becomes an ancestor of another parent, do not "
+"prune it.  This modifies how --prune-degenerate behaves, and may be useful "
+"in projects who always use merge --no-ff."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2116
+msgid "Generic callback code snippets"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2118
+msgid ""
+"Python code body for processing filenames; see CALLBACKS sections below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2121
+msgid ""
+"Python code body for processing file and metadata; see CALLBACKS sections "
+"below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2124
+msgid ""
+"Python code body for processing messages (both commit messages and tag "
+"messages); see CALLBACKS section below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2127
+msgid ""
+"Python code body for processing names of people; see CALLBACKS section below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2130
+msgid ""
+"Python code body for processing emails addresses; see CALLBACKS section "
+"below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2133
+msgid "Python code body for processing refnames; see CALLBACKS section below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2137
+msgid ""
+"Python code body for processing blob objects; see CALLBACKS section below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2140
+msgid ""
+"Python code body for processing commit objects; see CALLBACKS section below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2143
+msgid ""
+"Python code body for processing tag objects.  Note that lightweight tags "
+"have no tag object and are thus not handled by this callback. See CALLBACKS "
+"section below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2147
+msgid ""
+"Python code body for processing reset objects; see CALLBACKS section below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2150
+msgid "Sensitive Data Removal Handling"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2152
+msgid ""
+"This rewrite is intended to remove sensitive data from a repository.  Gather "
+"extra information from the rewrite needed to provide additional instructions "
+"on how to clean up other copies."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2157
+msgid ""
+"By default, --sensitive-data-removal will trigger a mirror-like fetch of all "
+"refs from origin, discarding local changes, but ensuring that _all_ "
+"fetchable refs that hold on to the sensitve data are rewritten.  This flag "
+"removes that fetch, risking that other refs continue holding on to the "
+"sensitive data.  This option is implied by --partial or any flag that "
+"implies --partial."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2166
+msgid ""
+"Specifying alternate source or target locations implies --partial,\n"
+"except that the normal default for --replace-refs is used.  However,\n"
+"unlike normal uses of --partial, this doesn't risk mixing old and new\n"
+"history since the old and new histories are in different repositories."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2170
+msgid "Location to filter from/to"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2173
+msgid "Git repository to read from"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2175
+msgid "Git repository to overwrite with filtered history"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2177
+msgid "Ordering of commits"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2179
+msgid "Processes commits in commit timestamp order."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2181
+msgid "Miscellaneous options"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2183
+msgid "Show this help message and exit."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2185
+msgid "Display filter-repo's version and exit."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2187
+msgid "Avoid triggering the no-arguments-specified check."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2189
+msgid ""
+"Rewrite repository history even if the current repo does not look like a "
+"fresh clone.  History rewriting is irreversible (and includes immediate "
+"pruning of reflogs and old objects), so be cautious about using this flag."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2194
+msgid ""
+"Do a partial history rewrite, resulting in the mixture of old and new "
+"history.  This disables rewriting refs/remotes/origin/* to refs/heads/*, "
+"disables removing of the 'origin' remote, disables removing unexported refs, "
+"disables expiring the reflog, and disables the automatic post-filter gc.  "
+"Also, this modifies --tag-rename and --refname-callback options such that "
+"instead of replacing old refs with new refnames, it will instead create new "
+"refs and keep the old ones around.  Use with caution."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2204
+msgid "Do not run 'git gc' after filtering."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2211
+msgid ""
+"Limit history rewriting to the specified refs.  Implies --partial.  In "
+"addition to the normal caveats of --partial (mixing old and new history, no "
+"automatic remapping of refs/remotes/origin/* to refs/heads/*, etc.), this "
+"also may cause problems for pruning of degenerate empty merge commits when "
+"negative revisions are specified."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2219
+msgid ""
+"Do not change the repository.  Run `git fast-export` and filter its output, "
+"and save both the original and the filtered version for comparison.  This "
+"also disables rewriting commit messages due to not knowing new commit IDs "
+"and disables filtering of some empty commits due to inability to query the "
+"fast-import backend."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2226
+msgid ""
+"Print additional information about operations being performed and commands "
+"being run.  When used together with --dry-run, also show extra information "
+"about what would be run."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2248
+msgid ""
+"Instead of running `git fast-export` and filtering its output, filter the "
+"fast-export stream from stdin.    The stdin must be in the expected input "
+"format (e.g. it needs to include original-oid directives)."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2253
+msgid "Pass --quiet to other git commands called"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2259
+msgid ""
+"Error: --analyze is incompatible with --path* flags; it's a read-only "
+"operation."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2262
+msgid "Error: --analyze is incompatible with --stdin."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2277
+msgid "Error: --use-base-name and --path-rename are incompatible."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2292
+msgid "Error: need git >= 2.24.0"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2296
+msgid "Error: need git >= 2.23.0"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2309
+msgid "Error: need git >= 2.22.0"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2316
+#, python-format
+msgid "Error: could not parse --strip-blobs-bigger-than argument %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2324
+msgid ""
+"Error: --file-info-callback is incompatible with --stdin, --blob-callback,\n"
+"and --filename-callback."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2385
+#, python-format
+msgid ""
+"Error: In %s, 'glob:' and '==>' are incompatible (renaming globs makes no "
+"sense)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2393
+msgid ""
+"Error: When rename directories, if OLDNAME and NEW_NAME are both non-empty "
+"and either ends with a slash then both must."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2416
+msgid "No arguments specified."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2545
+#, python-format
+msgid "Unhandled change type(s): %(change_type)s (in commit %(commit)s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2564
+#, python-format
+msgid "Processed %d commits"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2574
+msgid "Nothing to analyze; repository is empty."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2631
+msgid "Error: rev-list|diff-tree pipeline failed; see above."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2638
+msgid "<present>"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2688
+msgid "Overall Statistics"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2689
+msgid "Number of commits"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2691
+msgid "Number of filenames"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2693
+msgid "Number of directories"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2695
+msgid "Number of file extensions"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2698
+msgid "Total unpacked size (bytes)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2700
+msgid "Total packed size (bytes)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2705
+msgid "Caveats"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2706
+msgid "Sizes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2707
+msgid ""
+"\n"
+"        Packed size represents what size your repository would be if no\n"
+"        trees, commits, tags, or other metadata were included (though it "
+"may\n"
+"        fail to represent de-duplication; see below).  It also represents "
+"the\n"
+"        current packing, which may be suboptimal if you haven't gc'ed for a\n"
+"        while.\n"
+"\n"
+"        Unpacked size represents what size your repository would be if no\n"
+"        trees, commits, tags, or other metadata were included AND if no\n"
+"        files were packed; i.e., without delta-ing or compression.\n"
+"\n"
+"        Both unpacked and packed sizes can be slightly misleading.  "
+"Deleting\n"
+"        a blob from history not save as much space as the unpacked size,\n"
+"        because it is obviously normally stored in packed form.  Also,\n"
+"        deleting a blob from history may not save as much space as its "
+"packed\n"
+"        size either, because another blob could be stored as a delta "
+"against\n"
+"        that blob, so when you remove one blob another blob's packed size "
+"may\n"
+"        grow.\n"
+"\n"
+"        Also, the sum of the packed sizes can add up to more than the\n"
+"        repository size; if the same contents appeared in the repository in\n"
+"        multiple places, git will automatically de-dupe and store only one\n"
+"        copy, while the way sizes are added in this analysis adds the size\n"
+"        for each file path that has those contents.  Further, if a file is\n"
+"        ever reverted to a previous version's contents, the previous\n"
+"        version's size will be counted multiple times in this analysis, "
+"even\n"
+"        though git will only store it once.\n"
+"        "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2736
+msgid "Deletions"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2737
+msgid ""
+"\n"
+"        Whether a file is deleted is not a binary quality, since it can be\n"
+"        deleted on some branches but still exist in others.  Also, it might\n"
+"        exist in an old tag, but have been deleted in versions newer than\n"
+"        that.  More thorough tracking could be done, including looking at\n"
+"        merge commits where one side of history deleted and the other "
+"modified,\n"
+"        in order to give a more holistic picture of deletions.  However, "
+"that\n"
+"        algorithm would not only be more complex to implement, it'd also be\n"
+"        quite difficult to present and interpret by users.  Since --analyze\n"
+"        is just about getting a high-level rough picture of history, it "
+"instead\n"
+"        implements the simplistic rule that is good enough for 98% of "
+"cases:\n"
+"          A file is marked as deleted if the last commit in the fast-export\n"
+"          stream that mentions the file lists it as deleted.\n"
+"        This makes it dependent on topological ordering, but generally "
+"gives\n"
+"        the \"right\" answer.\n"
+"        "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2754
+msgid "Renames"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2755
+msgid ""
+"\n"
+"        Renames share the same non-binary nature that deletions do, plus\n"
+"        additional challenges:\n"
+"          * If the renamed file is renamed again, instead of just two names "
+"for\n"
+"            a path you can have three or more.\n"
+"          * Rename pairs of the form (oldname, newname) that we consider to "
+"be\n"
+"            different names of the \"same file\" might only be valid over "
+"certain\n"
+"            commit ranges.  For example, if a new commit reintroduces a "
+"file\n"
+"            named oldname, then new versions of oldname aren't the \"same "
+"file\"\n"
+"            anymore.  We could try to portray this to the user, but it's "
+"easier\n"
+"            for the user to just break the pairing and only report unbroken\n"
+"            rename pairings to the user.\n"
+"          * The ability for users to rename files differently in different\n"
+"            branches means that our chains of renames will not necessarily "
+"be\n"
+"            linear but may branch out.\n"
+"        "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2789
+msgid "Deleted directories by reverse size"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2791
+#: .\venv\Lib\site-packages\git_filter_repo.py:2803
+msgid "Format: unpacked size, packed size, date deleted, directory name\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2799
+#: .\venv\Lib\site-packages\git_filter_repo.py:2810
+msgid "<toplevel>"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2802
+msgid "All directories by reverse size"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2814
+msgid "Deleted extensions by reverse size"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2816
+#: .\venv\Lib\site-packages\git_filter_repo.py:2828
+msgid "Format: unpacked size, packed size, date deleted, extension name\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2824
+#: .\venv\Lib\site-packages\git_filter_repo.py:2835
+msgid "<no extension>"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2827
+msgid "All extensions by reverse size"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2839
+msgid "Deleted paths by reverse accumulated size"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2841
+msgid "Format: unpacked size, packed size, date deleted, path name(s)\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2853
+msgid "All paths by reverse accumulated size"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2855
+msgid "Format: unpacked size, packed size, date deleted, path name\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2867
+msgid "Files by sha and associated pathnames in reverse size"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2868
+msgid "Format: sha, unpacked size, packed size, filename(s) object stored as\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2900
+#, python-format
+msgid "Warning: Removing recursively: \"%s\""
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2903
+#, python-format
+msgid "Error: dir already exists (use --force to delete): \"%s\"\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2912
+#, python-format
+msgid "Writing reports to %s..."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:2915
+msgid "done.\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3216
+#, python-format
+msgid "Parsed %d commits"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3241
+#, python-format
+msgid "Error: Cannot pass a %s_callback to RepoFilter AND pass --%s-callback"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3246
+#, python-format
+msgid "Error: --%s-callback should have a return statement"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3297
+msgid ""
+"      Error: Cannot specify --sensitive-data-removal on a follow-up "
+"invocation\n"
+"             of git-filter-repo unless it was specified in previously runs."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3313
+msgid "Error: sensitive data removal is incompatible with --stdin"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3316
+msgid ""
+"Error: sensitive data removal is incompatible with --source and --target"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3399
+msgid ""
+"Note: when cloning local repositories, you need to pass\n"
+"      --no-local to git clone to avoid this issue.\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3402
+#, python-format
+msgid ""
+"Aborting: Refusing to destructively overwrite repo history since\n"
+"this does not look like a fresh clone.\n"
+"  (%s)\n"
+"%sPlease operate on a fresh clone instead.  If you want to proceed\n"
+"anyway, use --force."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3412
+msgid "GIT_DIR must be ."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3414
+msgid "GIT_DIR must be .git"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3427
+#, python-format
+msgid ""
+"Aborting: Cannot rewrite history on a case insensitive\n"
+"filesystem since you have refs that differ in case only:\n"
+"%s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3442
+#, python-format
+msgid ""
+"Aborting: Cannot rewrite history on a character normalizing\n"
+"filesystem since you have refs that differ in normalization:\n"
+"%s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3459
+msgid "expected freshly packed repo"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3465
+msgid "expected one remote, origin"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3475
+#, python-format
+msgid "expected at most one entry in the reflog for %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3480
+msgid "has stashed changes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3486
+msgid "you have uncommitted changes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3488
+msgid "you have unstaged changes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3498
+msgid "you have untracked changes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3506
+#, python-format
+msgid "%s exists, but %s not found"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3509
+#, python-format
+msgid "%s does not match %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3515
+msgid "you have multiple worktrees"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3526
+msgid "Repacking your repo and cleaning out old unneeded objects"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3925
+msgid "File renaming caused colliding pathnames!\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3926
+#, python-brace-format
+msgid "  Commit: {}\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:3927
+#, python-brace-format
+msgid "  Filename: {}"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4219
+#, python-format
+msgid "Failed loading %s from %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4244
+#, python-format
+msgid "Failed to find %s to save to %s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4312
+msgid "Rewrote the stash."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4415
+#: .\venv\Lib\site-packages\git_filter_repo.py:4530
+msgid "git update-ref failed; see above"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4445
+msgid ""
+"NOTICE: Fetching all refs from origin to make sure we rewrite\n"
+"        all history that may reference the sensitive data, via\n"
+"      "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4452
+msgid "WARNING: Fetching all refs from origin failed"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4459
+#, python-format
+msgid ""
+"NOTICE: Removing 'origin' remote; see 'Why is my origin removed?'\n"
+"        in the manual if you want to push back there.\n"
+"        (was %s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4783
+#: .\venv\Lib\site-packages\git_filter_repo.py:4789
+msgid "old"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4783
+#: .\venv\Lib\site-packages\git_filter_repo.py:4789
+msgid "new"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4789
+msgid "ref"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4809
+msgid ""
+"\n"
+"          The following commits used to be merge commits but due to "
+"filtering\n"
+"          are now regular commits; they likely have suboptimal commit "
+"messages\n"
+"          (e.g. \"Merge branch next into master\").  Original commit hash on "
+"the\n"
+"          left, commit hash after filtering/rewriting on the right:\n"
+"          "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4821
+msgid ""
+"\n"
+"          The following commits were filtered out, but referenced in "
+"another\n"
+"          commit message.  The reference to the now-nonexistent commit hash\n"
+"          (or a substring thereof) was left as-is in any commit messages:\n"
+"          "
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4831
+msgid "No filtering problems encountered.\n"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4834
+msgid ""
+"This file exists to allow you to filter again without --force,\n"
+"and to specify that metadata files should be updated instead\n"
+"of rewritten"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4898
+msgid "Error: fast-export failed; see above."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4908
+msgid "Error: fast-import failed; see above."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4922
+msgid "NOTE: Not running fast-import or cleaning up; --dry-run passed."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4924
+msgid "      Requested filtering can be seen by comparing:"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4927
+msgid "      Requested filtering can be seen at:"
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4947
+#, python-brace-format
+msgid "Completely finished after {:.2f} seconds."
+msgstr ""
+
+#: .\venv\Lib\site-packages\git_filter_repo.py:4955
+msgid " and LFS Objects Orphaned"
+msgstr ""
+
+#~ msgid ""
+#~ "Building technology that creates opportunities through software "
+#~ "development, education and innovation."
+#~ msgstr ""
+#~ "ساخت فناوری‌هایی که از طریق توسعه نرم‌افزار، آموزش و نوآوری فرصت ایجاد "
+#~ "می‌کنند."
+
+#~ msgid "Download CV"
+#~ msgstr "دانلود رزومه"
+
+#~ msgid "20+ Projects"
+#~ msgstr "۲۰+ پروژه"
+
+#~ msgid "Author"
+#~ msgstr "نویسنده"
+
+#~ msgid "AI Journey"
+#~ msgstr "مسیر هوش مصنوعی"
+
+#~ msgid ""
+#~ "Explore my software development projects across multiple technologies and "
+#~ "skill levels."
+#~ msgstr ""
+#~ "پروژه‌های توسعه نرم‌افزار من را در زمینه فناوری‌ها و سطوح مختلف مهارت بررسی "
+#~ "کنید."
+
+#~ msgid "Resources"
+#~ msgstr "منابع"
+
+#~ msgid "Built with ❤️ using HTML, CSS &amp; JavaScript."
+#~ msgstr "ساخته‌شده با ❤️ با استفاده از HTML، CSS و JavaScript."
+
+# =========================================================
+# ABOUT
+# =========================================================
+#~ msgid "About Me"
+#~ msgstr "درباره من"
+
+#~ msgid "Learn more about my journey, skills and future goals."
+#~ msgstr "درباره مسیر، مهارت‌ها و اهداف آینده من بیشتر بدانید."
+
+#~ msgid "Focus"
+#~ msgstr "تمرکز"
+
+#~ msgid "The path that shaped my career and future vision."
+#~ msgstr "مسیری که حرفه و چشم‌انداز آینده من را شکل داده است."
+
+#~ msgid "Started Software Development Journey"
+#~ msgstr "شروع مسیر توسعه نرم‌افزار"
+
+#~ msgid ""
+#~ "Developed practical Python projects and strengthened problem-solving "
+#~ "skills."
+#~ msgstr ""
+#~ "پروژه‌های عملی Python را توسعه دادم و مهارت‌های حل مسئله خود را تقویت کردم."
+
+#~ msgid "Learned HTML, CSS and JavaScript while creating responsive websites."
+#~ msgstr ""
+#~ "در کنار ساخت وب‌سایت‌های واکنش‌گرا، HTML، CSS و JavaScript را یاد گرفتم."
+
+#~ msgid "Future"
+#~ msgstr "آینده"
+
+#~ msgid "AI Engineering & Technology Company"
+#~ msgstr "مهندسی هوش مصنوعی و شرکت فناوری"
+
+#~ msgid ""
+#~ "Building innovative software solutions and AI-powered products that "
+#~ "create meaningful impact."
+#~ msgstr ""
+#~ "ساخت راهکارهای نوآورانه نرم‌افزاری و محصولات مبتنی بر هوش مصنوعی که تأثیر "
+#~ "معناداری ایجاد می‌کنند."
+
+#~ msgid "Project Overview"
+#~ msgstr "نمای کلی پروژه"
+
+#~ msgid ""
+#~ "This personal portfolio website was created to showcase my skills, "
+#~ "projects, and learning journey as a future Full Stack Developer. It "
+#~ "serves as my professional online presence where visitors can explore my "
+#~ "work, read my articles, discover my books, and connect with me."
+#~ msgstr ""
+#~ "این وب‌سایت نمونه‌کار شخصی برای نمایش مهارت‌ها، پروژه‌ها و مسیر یادگیری من "
+#~ "به‌عنوان یک توسعه‌دهنده فول‌استک آینده ایجاد شده است. این وب‌سایت حضور حرفه‌ای "
+#~ "آنلاین من است که بازدیدکنندگان می‌توانند در آن پروژه‌هایم را ببینند، "
+#~ "مقالاتم را بخوانند، کتاب‌هایم را مشاهده کنند و با من ارتباط بگیرند."
+
+#~ msgid ""
+#~ "The website is designed with a clean, responsive, and modern interface "
+#~ "while following best practices in HTML, CSS, accessibility, and "
+#~ "performance."
+#~ msgstr ""
+#~ "این وب‌سایت با یک رابط کاربری ساده، واکنش‌گرا و مدرن طراحی شده و هم‌زمان از "
+#~ "بهترین روش‌ها در HTML، CSS، دسترس‌پذیری و عملکرد پیروی می‌کند."
+
+#~ msgid "Project Type"
+#~ msgstr "نوع پروژه"
+
+#~ msgid "Role"
+#~ msgstr "نقش"
+
+#~ msgid "2 Weeks"
+#~ msgstr "۲ هفته"
+
+#~ msgid "Semantic and accessible page structure."
+#~ msgstr "ساختار معنایی و قابل‌دسترس صفحات."
+
+#~ msgid "Modern styling with Flexbox, Grid and animations."
+#~ msgstr "استایل‌دهی مدرن با استفاده از Flexbox، Grid و انیمیشن‌ها."
+
+#~ msgid "Optimized for desktop, tablet and mobile devices."
+#~ msgstr "بهینه‌سازی‌شده برای دستگاه‌های دسکتاپ، تبلت و موبایل."
+
+#~ msgid "Developed using Visual Studio Code."
+#~ msgstr "با استفاده از Visual Studio Code توسعه داده شده است."
+
+#~ msgid "Dark Mode"
+#~ msgstr "حالت تاریک"
+
+#~ msgid "Mobile Friendly"
+#~ msgstr "مناسب برای موبایل"
+
+#~ msgid "Fast Performance"
+#~ msgstr "عملکرد سریع"
+
+#~ msgid "Modern UI Design"
+#~ msgstr "طراحی رابط کاربری مدرن"
+
+#~ msgid "Project Showcase"
+#~ msgstr "نمایش پروژه‌ها"
+
+#~ msgid "Books & Articles Pages"
+#~ msgstr "صفحات کتاب‌ها و مقالات"
+
+#~ msgid "Contact Section"
+#~ msgstr "بخش تماس"
+
+#~ msgid "Explore different screenshots of the project interface and design."
+#~ msgstr "تصاویر مختلف از رابط کاربری و طراحی پروژه را مشاهده کنید."
+
+#~ msgid "homepage"
+#~ msgstr "صفحه اصلی"
+
+#~ msgid "READMEPAGE"
+#~ msgstr "صفحه README"
+
+#~ msgid "Watch demonstrations of this project in action."
+#~ msgstr "نمونه‌های اجرای این پروژه را مشاهده کنید."
+
+#~ msgid ""
+#~ "Every project brings new challenges. Here are some of the key problems I "
+#~ "faced and how I solved them."
+#~ msgstr ""
+#~ "هر پروژه چالش‌های جدیدی به همراه دارد. در اینجا برخی از مشکلات اصلی که با "
+#~ "آن‌ها روبه‌رو شدم و راه‌حل‌هایی که برای آن‌ها پیدا کردم آورده شده است."
+
+#~ msgid "Performance"
+#~ msgstr "عملکرد"
+
+#~ msgid ""
+#~ "Optimized images, reused CSS components, and followed semantic HTML "
+#~ "practices to improve loading speed and maintainability."
+#~ msgstr ""
+#~ "تصاویر را بهینه کردم، از کامپوننت‌های CSS دوباره استفاده کردم و از اصول "
+#~ "HTML معنایی پیروی کردم تا سرعت بارگذاری و قابلیت نگهداری پروژه را بهبود "
+#~ "دهم."
 
 # =========================================================
 # WHAT I LEARNED
 # =========================================================
 
-msgid "What I Learned"
-msgstr "آنچه یاد گرفتم"
+#~ msgid ""
+#~ "Every project is an opportunity to improve my technical skills and gain "
+#~ "valuable experience."
+#~ msgstr "هر پروژه فرصتی برای بهبود مهارت‌های فنی و کسب تجربه ارزشمند است."
 
-msgid "Every project is an opportunity to improve my technical skills and gain valuable experience."
-msgstr "هر پروژه فرصتی برای بهبود مهارت‌های فنی و کسب تجربه ارزشمند است."
+#~ msgid "Semantic HTML"
+#~ msgstr "HTML معنایی"
 
-msgid "Semantic HTML"
-msgstr "HTML معنایی"
+#~ msgid ""
+#~ "Learned how to build accessible and well-structured web pages using "
+#~ "semantic HTML elements."
+#~ msgstr ""
+#~ "یاد گرفتم چگونه با استفاده از عناصر معنایی HTML صفحات وب قابل‌دسترس و "
+#~ "دارای ساختار مناسب ایجاد کنم."
 
-msgid "Learned how to build accessible and well-structured web pages using semantic HTML elements."
-msgstr "یاد گرفتم چگونه با استفاده از عناصر معنایی HTML صفحات وب قابل‌دسترس و دارای ساختار مناسب ایجاد کنم."
+#~ msgid "CSS Architecture"
+#~ msgstr "معماری CSS"
 
-msgid "CSS Architecture"
-msgstr "معماری CSS"
+#~ msgid ""
+#~ "Organized styles into reusable components, variables, utilities, layouts, "
+#~ "and responsive files."
+#~ msgstr ""
+#~ "استایل‌ها را در قالب کامپوننت‌های قابل‌استفاده مجدد، متغیرها، ابزارهای کمکی، "
+#~ "چیدمان‌ها و فایل‌های واکنش‌گرا سازمان‌دهی کردم."
 
-msgid "Organized styles into reusable components, variables, utilities, layouts, and responsive files."
-msgstr "استایل‌ها را در قالب کامپوننت‌های قابل‌استفاده مجدد، متغیرها، ابزارهای کمکی، چیدمان‌ها و فایل‌های واکنش‌گرا سازمان‌دهی کردم."
+#~ msgid ""
+#~ "Improved my ability to create layouts that work seamlessly across all "
+#~ "screen sizes."
+#~ msgstr ""
+#~ "توانایی خود را در ایجاد چیدمان‌هایی که در تمام اندازه‌های صفحه‌نمایش به‌صورت "
+#~ "یکپارچه کار می‌کنند، بهبود دادم."
 
-msgid "Improved my ability to create layouts that work seamlessly across all screen sizes."
-msgstr "توانایی خود را در ایجاد چیدمان‌هایی که در تمام اندازه‌های صفحه‌نمایش به‌صورت یکپارچه کار می‌کنند، بهبود دادم."
+#~ msgid "Project Organization"
+#~ msgstr "سازمان‌دهی پروژه"
 
-msgid "Project Organization"
-msgstr "سازمان‌دهی پروژه"
+#~ msgid ""
+#~ "Built a scalable folder structure for HTML, CSS, JavaScript, images, "
+#~ "fonts, videos, and future development."
+#~ msgstr ""
+#~ "یک ساختار پوشه‌ای قابل توسعه برای HTML، CSS، JavaScript، تصاویر، فونت‌ها، "
+#~ "ویدیوها و توسعه آینده ایجاد کردم."
 
-msgid "Built a scalable folder structure for HTML, CSS, JavaScript, images, fonts, videos, and future development."
-msgstr "یک ساختار پوشه‌ای قابل توسعه برای HTML، CSS، JavaScript، تصاویر، فونت‌ها، ویدیوها و توسعه آینده ایجاد کردم."
+#~ msgid "Git & GitHub"
+#~ msgstr "Git و GitHub"
 
-msgid "Git & GitHub"
-msgstr "Git و GitHub"
+#~ msgid ""
+#~ "Practiced version control, repository management, and publishing projects "
+#~ "with GitHub Pages."
+#~ msgstr ""
+#~ "کنترل نسخه، مدیریت مخزن و انتشار پروژه‌ها با GitHub Pages را تمرین کردم."
 
-msgid "Practiced version control, repository management, and publishing projects with GitHub Pages."
-msgstr "کنترل نسخه، مدیریت مخزن و انتشار پروژه‌ها با GitHub Pages را تمرین کردم."
-
-msgid "UI Design"
-msgstr "طراحی رابط کاربری"
-
-msgid "Learned how to design clean, modern, and reusable user interface components."
-msgstr "یاد گرفتم چگونه کامپوننت‌های رابط کاربری ساده، مدرن و قابل‌استفاده مجدد طراحی کنم."
-
+#~ msgid ""
+#~ "Learned how to design clean, modern, and reusable user interface "
+#~ "components."
+#~ msgstr ""
+#~ "یاد گرفتم چگونه کامپوننت‌های رابط کاربری ساده، مدرن و قابل‌استفاده مجدد "
+#~ "طراحی کنم."
 
 # =========================================================
 # FUTURE IMPROVEMENTS
 # =========================================================
 
-msgid "Future Improvements"
-msgstr "بهبودهای آینده"
+#~ msgid ""
+#~ "This project will continue to evolve as I improve my skills and explore "
+#~ "new technologies."
+#~ msgstr ""
+#~ "این پروژه با بهبود مهارت‌هایم و آشنایی با فناوری‌های جدید، همچنان توسعه "
+#~ "خواهد یافت."
 
-msgid "This project will continue to evolve as I improve my skills and explore new technologies."
-msgstr "این پروژه با بهبود مهارت‌هایم و آشنایی با فناوری‌های جدید، همچنان توسعه خواهد یافت."
+#~ msgid "Add JavaScript Interactivity"
+#~ msgstr "افزودن تعاملات JavaScript"
 
-msgid "Add JavaScript Interactivity"
-msgstr "افزودن تعاملات JavaScript"
+#~ msgid "Multi-language Support"
+#~ msgstr "پشتیبانی چندزبانه"
 
-msgid "Convert to Django"
-msgstr "تبدیل به Django"
+#~ msgid "AI Assistant Integration"
+#~ msgstr "ادغام دستیار هوش مصنوعی"
 
-msgid "Connect to Database"
-msgstr "اتصال به پایگاه داده"
+#~ msgid "Admin Dashboard"
+#~ msgstr "داشبورد مدیریت"
 
-msgid "Multi-language Support"
-msgstr "پشتیبانی چندزبانه"
+#~ msgid "User Authentication"
+#~ msgstr "احراز هویت کاربران"
 
-msgid "AI Assistant Integration"
-msgstr "ادغام دستیار هوش مصنوعی"
-
-msgid "Admin Dashboard"
-msgstr "داشبورد مدیریت"
-
-msgid "User Authentication"
-msgstr "احراز هویت کاربران"
-
-msgid "Cloud Deployment"
-msgstr "استقرار روی فضای ابری"
-
+#~ msgid "Cloud Deployment"
+#~ msgstr "استقرار روی فضای ابری"
 
 # =========================================================
 # PROJECT RESOURCES
 # =========================================================
+#~ msgid "Project Resources"
+#~ msgstr "منابع پروژه"
 
-msgid "Project Resources"
-msgstr "منابع پروژه"
+#~ msgid "Explore the project source code, live website, and documentation."
+#~ msgstr "کد منبع پروژه، وب‌سایت آنلاین و مستندات را مشاهده کنید."
 
-msgid "Explore the project source code, live website, and documentation."
-msgstr "کد منبع پروژه، وب‌سایت آنلاین و مستندات را مشاهده کنید."
+#~ msgid "GitHub Repository"
+#~ msgstr "مخزن GitHub"
 
-msgid "GitHub Repository"
-msgstr "مخزن GitHub"
-
-msgid "Documentation"
-msgstr "مستندات"
-
-
-# =========================================================
-# CTA
-# =========================================================
-
-msgid "Contact Me"
-msgstr "تماس با من"
-
-
-# =========================================================
-# BOOKS - PUBLISHED BOOKS
-# =========================================================
-
-msgid "Books &amp; Publications"
-msgstr "کتاب‌ها و انتشارات"
-
-msgid "Explore my published books, ongoing writing projects, favorite programming books, and resources that have shaped my learning journey."
-msgstr "کتاب‌های منتشرشده، پروژه‌های نوشتاری در حال انجام، کتاب‌های برنامه‌نویسی موردعلاقه و منابعی را که مسیر یادگیری من را شکل داده‌اند، بررسی کنید."
-
-msgid "Published Books"
-msgstr "کتاب‌های منتشرشده"
-
-msgid "Books I have written and published."
-msgstr "کتاب‌هایی که نوشته و منتشر کرده‌ام."
-
-msgid "By"
-msgstr "نویسنده:"
-
-msgid "Free"
-msgstr "رایگان"
-
-msgid "Read Online"
-msgstr "مطالعه آنلاین"
-
-msgid "Download PDF"
-msgstr "دانلود PDF"
-
-msgid "No published books available yet."
-msgstr "هنوز کتاب منتشرشده‌ای در دسترس نیست."
-
-# =========================================================
-# BOOKS - READING / FAVORITE / PLANNED / COMING SOON
-# =========================================================
-
-msgid "Reading List"
-msgstr "فهرست مطالعه"
-
-msgid "Books that inspire my programming journey."
-msgstr "کتاب‌هایی که الهام‌بخش مسیر برنامه‌نویسی من هستند."
-
-msgid "No books in the reading list yet."
-msgstr "هنوز کتابی در فهرست مطالعه وجود ندارد."
-
-msgid "Favorite Books"
-msgstr "کتاب‌های موردعلاقه"
-
-msgid "Books that inspire my thinking, creativity, and personal growth."
-msgstr "کتاب‌هایی که الهام‌بخش تفکر، خلاقیت و رشد شخصی من هستند."
-
-msgid "Favorite"
-msgstr "موردعلاقه"
-
-msgid "No favorite books added yet."
-msgstr "هنوز کتاب موردعلاقه‌ای اضافه نشده است."
-
-msgid "Planned Books"
-msgstr "کتاب‌های برنامه‌ریزی‌شده"
-
-msgid "Books I plan to write in the future."
-msgstr "کتاب‌هایی که قصد دارم در آینده بنویسم."
-
-msgid "No planned books yet."
-msgstr "هنوز کتابی برای آینده برنامه‌ریزی نشده است."
-
-msgid "Coming Soon"
-msgstr "به‌زودی"
-
-msgid "Upcoming books and publications."
-msgstr "کتاب‌ها و انتشاراتی که به‌زودی منتشر خواهند شد."
-
-msgid "No upcoming books yet."
-msgstr "هنوز کتابی برای انتشار در آینده وجود ندارد."
-
-msgid "Books in Progress"
-msgstr "کتاب‌های در حال مطالعه"
-
-msgid "Books Planned"
-msgstr "کتاب‌های برنامه‌ریزی‌شده"
+#~ msgid ""
+#~ "Explore my published books, ongoing writing projects, favorite "
+#~ "programming books, and resources that have shaped my learning journey."
+#~ msgstr ""
+#~ "کتاب‌های منتشرشده، پروژه‌های نوشتاری در حال انجام، کتاب‌های برنامه‌نویسی "
+#~ "موردعلاقه و منابعی را که مسیر یادگیری من را شکل داده‌اند، بررسی کنید."
 
 # =========================================================
 # ARTICLES
 # =========================================================
+#~ msgid "Knowledge Hub"
+#~ msgstr "مرکز دانش"
 
-msgid "Knowledge Hub"
-msgstr "مرکز دانش"
+#~ msgid ""
+#~ "Sharing knowledge, programming tutorials, AI insights, software "
+#~ "engineering experiences, and technology articles."
+#~ msgstr ""
+#~ "اشتراک‌گذاری دانش، آموزش‌های برنامه‌نویسی، دیدگاه‌های هوش مصنوعی، تجربه‌های "
+#~ "مهندسی نرم‌افزار و مقالات فناوری."
 
-msgid "Sharing knowledge, programming tutorials, AI insights, software engineering experiences, and technology articles."
-msgstr "اشتراک‌گذاری دانش، آموزش‌های برنامه‌نویسی، دیدگاه‌های هوش مصنوعی، تجربه‌های مهندسی نرم‌افزار و مقالات فناوری."
+#~ msgid "Featured Articles"
+#~ msgstr "مقالات منتخب"
 
-msgid "Featured Articles"
-msgstr "مقالات منتخب"
+#~ msgid "Some of my most valuable articles and tutorials."
+#~ msgstr "برخی از ارزشمندترین مقالات و آموزش‌های من."
 
-msgid "Some of my most valuable articles and tutorials."
-msgstr "برخی از ارزشمندترین مقالات و آموزش‌های من."
+#~ msgid "No articles available yet."
+#~ msgstr "هنوز مقاله‌ای در دسترس نیست."
 
-msgid "Read Article"
-msgstr "مطالعه مقاله"
+#~ msgid "Browse articles by topic."
+#~ msgstr "مقالات را بر اساس موضوع بررسی کنید."
 
-msgid "No articles available yet."
-msgstr "هنوز مقاله‌ای در دسترس نیست."
+#~ msgid "Popular Topics"
+#~ msgstr "موضوعات محبوب"
 
-msgid "Categories"
-msgstr "دسته‌بندی‌ها"
+#~ msgid "Stay Updated"
+#~ msgstr "باخبر بمانید"
 
-msgid "Browse articles by topic."
-msgstr "مقالات را بر اساس موضوع بررسی کنید."
+#~ msgid "Subscribe to receive my latest articles and tutorials."
+#~ msgstr "برای دریافت جدیدترین مقالات و آموزش‌های من مشترک شوید."
 
-msgid "Popular Topics"
-msgstr "موضوعات محبوب"
-
-msgid "Stay Updated"
-msgstr "باخبر بمانید"
-
-msgid "Subscribe to receive my latest articles and tutorials."
-msgstr "برای دریافت جدیدترین مقالات و آموزش‌های من مشترک شوید."
-
-msgid "Your Email"
-msgstr "ایمیل شما"
-
-msgid "Subscribe"
-msgstr "عضویت"
+#~ msgid "Subscribe"
+#~ msgstr "عضویت"
 
 # =========================================================
 # GALLERY
 # =========================================================
+#~ msgid "My Journey in Pictures"
+#~ msgstr "مسیر من در تصاویر"
 
-msgid "My Journey in Pictures"
-msgstr "مسیر من در تصاویر"
+#~ msgid ""
+#~ "A collection of moments from my projects, learning journey, events, and "
+#~ "technology work."
+#~ msgstr ""
+#~ "مجموعه‌ای از لحظات پروژه‌ها، مسیر یادگیری، رویدادها و فعالیت‌های فناوری من."
 
-msgid "A visual collection of my projects, certificates, coding journey, events, achievements, and future milestones."
-msgstr "مجموعه‌ای تصویری از پروژه‌ها، گواهی‌نامه‌ها، مسیر برنامه‌نویسی، رویدادها، دستاوردها و اهداف آینده من."
+#~ msgid "No gallery images available yet."
+#~ msgstr "هنوز تصویری در گالری موجود نیست."
 
-msgid "Education"
-msgstr "آموزش"
+#~ msgid "A collection of development and portfolio videos."
+#~ msgstr "مجموعه‌ای از ویدیوهای توسعه و نمونه‌کار."
 
-msgid "A collection of moments from my projects, learning journey, events, and technology work."
-msgstr "مجموعه‌ای از لحظات پروژه‌ها، مسیر یادگیری، رویدادها و فعالیت‌های فناوری من."
+#~ msgid "No videos available yet."
+#~ msgstr "هنوز ویدیویی موجود نیست."
 
-msgid "No gallery images available yet."
-msgstr "هنوز تصویری در گالری موجود نیست."
+#~ msgid "Certificates and achievements from my learning journey."
+#~ msgstr "گواهی‌نامه‌ها و دستاوردهای مسیر یادگیری من."
 
-msgid "A collection of development and portfolio videos."
-msgstr "مجموعه‌ای از ویدیوهای توسعه و نمونه‌کار."
+#~ msgid "Frontend Certificate"
+#~ msgstr "گواهی‌نامه فرانت‌اند"
 
-msgid "No videos available yet."
-msgstr "هنوز ویدیویی موجود نیست."
+#~ msgid ""
+#~ "Photos from coding sessions, workspaces, learning, books, and my "
+#~ "development process."
+#~ msgstr ""
+#~ "تصاویر جلسات برنامه‌نویسی، محیط‌های کاری، یادگیری، کتاب‌ها و روند توسعه من."
 
-msgid "Certificates and achievements from my learning journey."
-msgstr "گواهی‌نامه‌ها و دستاوردهای مسیر یادگیری من."
+#~ msgid "Coding Workspace"
+#~ msgstr "محیط برنامه‌نویسی"
 
-msgid "Frontend Certificate"
-msgstr "گواهی‌نامه فرانت‌اند"
+#~ msgid "Behind the scenes"
+#~ msgstr "پشت صحنه"
 
-msgid "Behind the Scenes"
-msgstr "پشت صحنه"
+#~ msgid ""
+#~ "I'm always open to discussing new ideas, software projects, freelance "
+#~ "opportunities, or simply connecting with other developers."
+#~ msgstr ""
+#~ "همیشه آماده گفت‌وگو درباره ایده‌های جدید، پروژه‌های نرم‌افزاری، فرصت‌های "
+#~ "فریلنسری یا صرفاً ارتباط با دیگر توسعه‌دهندگان هستم."
 
-msgid "Photos from coding sessions, workspaces, learning, books, and my development process."
-msgstr "تصاویر جلسات برنامه‌نویسی، محیط‌های کاری، یادگیری، کتاب‌ها و روند توسعه من."
+#~ msgid "GitHub"
+#~ msgstr "گیت‌هاب"
 
-msgid "Coding Workspace"
-msgstr "محیط برنامه‌نویسی"
+#~ msgid "View Profile"
+#~ msgstr "مشاهده پروفایل"
 
-msgid "Behind the scenes"
-msgstr "پشت صحنه"
+#~ msgid "LinkedIn"
+#~ msgstr "لینکدین"
 
+#~ msgid "View Channel"
+#~ msgstr "مشاهده کانال"
 
+#~ msgid "twitter"
+#~ msgstr "توییتر"
 
+#~ msgid "instagram"
+#~ msgstr "اینستاگرام"
 
+#~ msgid "Send Me a Message"
+#~ msgstr "برای من پیام بفرستید"
 
+#~ msgid ""
+#~ "Fill out the form below and I'll get back to you as soon as possible."
+#~ msgstr "فرم زیر را تکمیل کنید و در اولین فرصت با شما تماس خواهم گرفت."
 
-msgid "Programming"
-msgstr "برنامه‌نویسی"
+#~ msgid "Write your message here..."
+#~ msgstr "پیام خود را اینجا بنویسید..."
 
-msgid "Technology"
-msgstr "فناوری"
+#~ msgid "Current Availability"
+#~ msgstr "وضعیت همکاری فعلی"
 
-msgid "Events"
-msgstr "رویدادها"
 
-msgid "Videos"
-msgstr "ویدیوها"
+# =========================================================
+# ACCOUNT / ADDITIONAL ABOUT AND BOOKS LABELS
+# =========================================================
+msgid "My Account"
+msgstr "حساب کاربری"
 
-msgid "Certificates"
-msgstr "گواهی‌نامه‌ها"
+msgid "Login"
+msgstr "ورود"
 
-msgid "Gallery image"
-msgstr "تصویر گالری"
+msgid "Create Account"
+msgstr "ایجاد حساب کاربری"
 
-msgid "Professional Resume"
-msgstr "رزومه حرفه‌ای"
+msgid "Is Just Beginning."
+msgstr "تازه آغاز شده است."
 
-msgid "Explore my education, professional experience, technical skills, certifications, and career journey as a future Full Stack Developer and AI Engineer."
-msgstr "تحصیلات، تجربه حرفه‌ای، مهارت‌های فنی، گواهینامه‌ها و مسیر شغلی من را به‌عنوان یک توسعه‌دهنده فول‌استک و مهندس هوش مصنوعی آینده بررسی کنید."
+msgid "What I Learned"
+msgstr "آنچه آموخته‌ام"
 
-msgid "Professional Summary"
-msgstr "خلاصه حرفه‌ای"
+msgid "Future Improvements"
+msgstr "بهبودهای آینده"
 
-msgid "Passionate Full Stack Developer with a strong interest in Python, Web Development, Artificial Intelligence, and building real-world software solutions. Dedicated to continuous learning, solving complex problems, and creating technology that makes a positive impact."
-msgstr "توسعه‌دهنده فول‌استک با علاقه جدی به Python، توسعه وب، هوش مصنوعی و ساخت راهکارهای نرم‌افزاری واقعی. متعهد به یادگیری مداوم، حل مسائل پیچیده و ایجاد فناوری‌هایی که تأثیر مثبتی دارند."
 
-msgid "REST API"
-msgstr "REST API"
 
+msgid "Always Building Something New"
+msgstr "همیشه در حال ساختن چیزی تازه"
 
 
-msgid "Bachelor of Logistics"
-msgstr "لیسانس لجستیک"
 
-msgid "University of Kabul"
-msgstr "دانشگاه کابل"
 
-msgid "Experience"
-msgstr "تجربه کاری"
+msgid "BUILDING THE FUTURE"
+msgstr "ساختن آینده"
 
-msgid "Communication & Computer Officer"
-msgstr "مسئول ارتباطات و کامپیوتر"
 
-msgid "Managed communication systems, computer maintenance, technical support, and IT operations."
-msgstr "مدیریت سیستم‌های ارتباطی، نگهداری کامپیوترها، پشتیبانی فنی و عملیات فناوری اطلاعات."
+msgid "FIND YOUR NEXT READ"
+msgstr "کتاب بعدی خود را پیدا کنید"
 
-msgid "Favorite Programming Books"
-msgstr "کتاب‌های برنامه‌نویسی مورد علاقه"
+msgid "Explore the Library"
+msgstr "کتابخانه را کاوش کنید"
 
-msgid "Books that helped shape my programming journey and the books I plan to study next."
-msgstr "کتاب‌هایی که در شکل‌گیری مسیر برنامه‌نویسی من نقش داشته‌اند و کتاب‌هایی که قصد دارم در ادامه مطالعه کنم."
+msgid "Search across all collections or narrow books by category."
+msgstr "در میان همه مجموعه‌ها جستجو کنید یا کتاب‌ها را بر اساس دسته‌بندی محدود کنید."
 
-msgid "Learning"
-msgstr "در حال یادگیری"
 
-msgid "Professional Certifications"
-msgstr "گواهینامه‌های حرفه‌ای"
 
-msgid "Professional certifications earned through internationally recognized universities, technology companies, and online learning platforms, demonstrating continuous learning and technical growth."
-msgstr "گواهینامه‌های حرفه‌ای کسب‌شده از دانشگاه‌های معتبر بین‌المللی، شرکت‌های فناوری و پلتفرم‌های آموزش آنلاین که نشان‌دهنده یادگیری مداوم و رشد فنی من هستند."
+msgid "Full Stack Development"
+msgstr "توسعه فول‌استک"
 
-msgid "Organization:"
-msgstr "سازمان:"
+msgid "Let's Connect"
+msgstr "بیایید در ارتباط باشیم"
 
-msgid "Platform:"
-msgstr "پلتفرم:"
+msgid "Explore My Resume"
+msgstr "مشاهده رزومه من"
 
-msgid "Issued:"
-msgstr "تاریخ صدور:"
+msgid "CREATIVE MIND"
+msgstr "ذهن خلاق"
 
-msgid "View PDF"
-msgstr "مشاهده PDF"
+msgid "FULL STACK DEVELOPER"
+msgstr "توسعه‌دهنده فول‌استک"
 
-msgid "Verify Credential"
-msgstr "تأیید گواهینامه"
+msgid "INNOVATION & TECHNOLOGY"
+msgstr "نوآوری و فناوری"
 
-msgid "No certifications available at the moment."
-msgstr "در حال حاضر گواهینامه‌ای موجود نیست."
+msgid "Ideas Become Powerful When We Share Them."
+msgstr "ایده‌ها زمانی قدرتمند می‌شوند که آن‌ها را با یکدیگر به اشتراک بگذاریم."
 
-msgid "Achievements & Highlights"
-msgstr "دستاوردها و نکات برجسته"
+msgid "The Library in Numbers"
+msgstr "کتابخانه به روایت آمار"
 
-msgid "Important milestones throughout my software development journey."
-msgstr "مهم‌ترین دستاوردها و مراحل مسیر توسعه نرم‌افزار من."
+msgid "A brief introduction to my professional direction and technical interests."
+msgstr "نگاهی کوتاه به مسیر حرفه‌ای و علاقه‌مندی‌های فنی من."
 
-msgid "Front-End Projects Completed"
-msgstr "پروژه‌های فرانت‌اند تکمیل‌شده"
-
-msgid "Completed Professional Training"
-msgstr "دوره آموزشی حرفه‌ای تکمیل‌شده"
-
-msgid "Book"
-msgstr "کتاب"
-
-msgid "Programming Book In Progress"
-msgstr "کتاب برنامه‌نویسی در حال تکمیل"
-
-msgid "Personal Website Published"
-msgstr "وب‌سایت شخصی منتشرشده"
-
-msgid "Future Goal"
-msgstr "هدف آینده"
-
-msgid "AI & Software Company"
-msgstr "شرکت هوش مصنوعی و نرم‌افزار"
-
-msgid "Active Project Portfolio"
-msgstr "نمونه‌کار فعال پروژه‌ها"
-
-msgid "Languages I use for communication and professional work."
-msgstr "زبان‌هایی که برای ارتباط و کار حرفه‌ای استفاده می‌کنم."
-
-msgid "Persian (Dari)"
-msgstr "فارسی (دری)"
-
-msgid "Native Proficiency"
-msgstr "تسلط در حد زبان مادری"
-
-msgid "Pashto"
-msgstr "پشتو"
-
-msgid "English"
-msgstr "انگلیسی"
-
-msgid "Upper Intermediate (B2)"
-msgstr "متوسط رو به بالا (B2)"
-
-msgid "Let's Work Together"
-msgstr "بیایید با هم همکاری کنیم."
-
-msgid "I'm always open to discussing new ideas, software projects, freelance opportunities, or simply connecting with other developers."
-msgstr "همیشه آماده گفت‌وگو درباره ایده‌های جدید، پروژه‌های نرم‌افزاری، فرصت‌های فریلنسری یا صرفاً ارتباط با دیگر توسعه‌دهندگان هستم."
-
-msgid "GitHub"
-msgstr "گیت‌هاب"
-
-msgid "View Profile"
-msgstr "مشاهده پروفایل"
-
-msgid "LinkedIn"
-msgstr "لینکدین"
-
-msgid "Facebook"
-msgstr "فیسبوک"
-
-msgid "YouTube"
-msgstr "یوتیوب"
-
-msgid "View Channel"
-msgstr "مشاهده کانال"
-
-msgid "twitter"
-msgstr "توییتر"
-
-msgid "instagram"
-msgstr "اینستاگرام"
-
-msgid "Send Me a Message"
-msgstr "برای من پیام بفرستید"
-
-msgid "Fill out the form below and I'll get back to you as soon as possible."
-msgstr "فرم زیر را تکمیل کنید و در اولین فرصت با شما تماس خواهم گرفت."
-
-msgid "Your Name"
-msgstr "نام شما"
-
-msgid "Enter your name"
-msgstr "نام خود را وارد کنید"
-
-
-
-msgid "Enter your email"
-msgstr "ایمیل خود را وارد کنید"
-
-msgid "Subject"
-msgstr "موضوع"
-
-msgid "Enter message subject"
-msgstr "موضوع پیام را وارد کنید"
-
-msgid "Your Message"
-msgstr "پیام شما"
-
-msgid "Write your message here..."
-msgstr "پیام خود را اینجا بنویسید..."
-
-msgid "Attachment"
-msgstr "پیوست"
-
-msgid "Optional"
-msgstr "اختیاری"
-
-msgid "PDF, JPG, JPEG or PNG — Maximum 5MB"
-msgstr "PDF، JPG، JPEG یا PNG — حداکثر ۵ مگابایت"
-
-msgid "Send Message"
-msgstr "ارسال پیام"
-
-msgid "Current Availability"
-msgstr "وضعیت همکاری فعلی"
-
-msgid "Open Source Contributions"
-msgstr "مشارکت در پروژه‌های متن‌باز"
-
-msgid "Frequently Asked Questions"
-msgstr "سؤالات متداول"
-
-msgid "What technologies do you work with?"
-msgstr "با چه فناوری‌هایی کار می‌کنید؟"
-
-msgid "Python, HTML, CSS, JavaScript, Django, and Full Stack Development."
-msgstr "Python، HTML، CSS، JavaScript، Django و توسعه فول‌استک."
-
-msgid "Are you available for freelance work?"
-msgstr "آیا برای کار فریلنسری در دسترس هستید؟"
-
-msgid "Yes, I'm available for freelance and collaborative projects."
-msgstr "بله، برای پروژه‌های فریلنسری و همکاری مشترک در دسترس هستم."
+msgid "My academic background and educational journey."
+msgstr "پیشینه تحصیلی و مسیر آموزشی من."

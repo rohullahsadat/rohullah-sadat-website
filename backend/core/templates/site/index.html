@@ -2,456 +2,431 @@
 {% extends "site/base.html" %}
 {% load static %}
 {% load i18n %}
+
 {% block title %}
-Rohullah Sadat | Personal Website
+{% if homepage_content and homepage_content.display_seo_title %}
+    {{ homepage_content.display_seo_title }}
+{% else %}
+    {% trans "Rohullah Sadat | Personal Website" %}
+{% endif %}
 {% endblock %}
+
 {% block meta_description %}
-Official website of Rohullah Sadat — Full Stack Developer, Python developer, author, and aspiring AI entrepreneur. Explore his projects, books, articles, skills, and professional journey.
+{% if homepage_content and homepage_content.display_seo_description %}
+    {{ homepage_content.display_seo_description }}
+{% else %}
+    {% trans "Official website of Rohullah Sadat — Full Stack Developer, Python developer, author, and aspiring AI entrepreneur." %}
+{% endif %}
 {% endblock %}
 
 {% block og_title %}
-Rohullah Sadat | Full Stack Developer, Python Developer & Author
+{% if homepage_content and homepage_content.display_og_title %}
+    {{ homepage_content.display_og_title }}
+{% else %}
+    {% trans "Rohullah Sadat | Full Stack Developer, Python Developer & Author" %}
+{% endif %}
 {% endblock %}
 
 {% block og_description %}
-Explore the official website of Rohullah Sadat — Full Stack Developer, Python developer, author, and aspiring AI entrepreneur.
+{% if homepage_content and homepage_content.display_og_description %}
+    {{ homepage_content.display_og_description }}
+{% else %}
+    {% trans "Explore the official website of Rohullah Sadat." %}
+{% endif %}
 {% endblock %}
+
 
 {% block content %}
 
-<!-- =========================
-     Page Loader
-========================= -->
-<div id="loader">
-    <div class="loader-spinner"></div>
-    <p>Loading...</p>
-</div>
-
-
-<!-- =========================
-     Header
-========================= -->
-<header class="header">
-
-    <div class="container">
-
-        <a href="{% url 'home' %}" class="logo">
-            Rohullah Sadat
-        </a>
-
-        <nav class="navbar">
-            <ul class="nav-list">
-
-                <li>
-    <a href="{% url 'home' %}">
-        {% trans "Home" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'about' %}">
-        {% trans "About" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'projects' %}">
-        {% trans "Projects" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'books' %}">
-        {% trans "Books" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'articles' %}">
-        {% trans "Articles" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'gallery' %}">
-        {% trans "Gallery" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'resume' %}">
-        {% trans "Resume" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'contact' %}">
-        {% trans "Contact" %}
-    </a>
-</li>
-            </ul>
-        </nav>
-        {% include "site/partials/language_switcher.html" %}
-
-        <button
-            class="menu-toggle"
-            aria-label="Open Menu"
-            type="button"
-        >
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Toggle Theme"
-        >
-            🌙
-        </button>
-
-    </div>
-
-</header>
-
-
-<!-- =========================
-     Main Content
-========================= -->
 <main>
 
+<!-- ==========================================
+     CINEMATIC MULTI-SLIDE HERO
+========================================== -->
 
-    <!-- =========================
-         Hero Section
-    ========================= -->
-    <section class="hero ">
+<section class="hero-slider" id="hero-slider">
 
-        <div class="container hero-container">
+    <div class="hero-slider__background"></div>
 
-            <div class="hero-content">
+    <div class="hero-slider__slides">
 
-                <p class="hero-greeting">
-                      👋 {% trans "Hello, I'm" %}
+        {% for slide in home_slides %}
+
+        <article class="hero-slide {% if forloop.first %}is-active{% endif %}"
+                 data-slide="{{ forloop.counter0 }}">
+
+            {% if slide.image %}
+            <img class="hero-slide__image"
+                 src="{{ slide.image.url }}"
+                 alt="{{ slide.display_title }}"
+                 {% if forloop.first %}
+                 fetchpriority="high"
+                 {% else %}
+                 loading="lazy"
+                 {% endif %}>
+            {% endif %}
+
+            <div class="hero-slide__overlay"></div>
+
+            <div class="hero-slide__content">
+
+                {% if slide.display_eyebrow %}
+                <span class="hero-slide__eyebrow">
+                    <span class="hero-slide__dot"></span>
+                    {{ slide.display_eyebrow }}
+                </span>
+                {% endif %}
+
+                {% if forloop.first %}
+                    {% if slide.display_subtitle %}
+                    <p class="hero-slide__greeting">
+                        {{ slide.display_subtitle }}
+                    </p>
+                    {% endif %}
+
+                    <h1 class="hero-slide__title">
+                        {{ slide.display_title }}
+                    </h1>
+                {% else %}
+                    <h2 class="hero-slide__title">
+                        {{ slide.display_title }}
+                    </h2>
+
+                    {% if slide.display_subtitle %}
+                    <h3 class="hero-slide__subtitle">
+                        {{ slide.display_subtitle }}
+                    </h3>
+                    {% endif %}
+                {% endif %}
+
+                {% if slide.display_description %}
+                <p class="hero-slide__description">
+                    {{ slide.display_description }}
                 </p>
+                {% endif %}
 
-                <h1 class="hero-title">
-                    Rohullah Sadat
-                </h1>
+                <div class="hero-slide__actions">
 
-                <h2 class="hero-subtitle">
-
-                    <span id="typing-text">
-                       {% trans "Full Stack Developer" %}
-                    </span>
-
-                </h2>
-
-                <p class="hero-description">
-                    {% trans "Building technology that creates opportunities through software development, education and innovation." %}
-                </p>
-
-
-                <div class="hero-buttons">
-
-                    <a
-                        href="{% url 'projects' %}"
-                        class="btn btn-primary"
-                    >
-                          {% trans "View Projects" %}
+                    {% if slide.display_button_primary_text and slide.button_primary_url %}
+                    <a href="{{ slide.button_primary_url }}"
+                       class="hero-btn hero-btn--primary">
+                        {{ slide.display_button_primary_text }}
+                        <i class="fas fa-arrow-right"></i>
                     </a>
+                    {% endif %}
 
-                    <a
-                        href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-                        class="btn btn-secondary"
-                        download
-                    >
-                        {% trans "Download CV" %}
+                    {% if slide.display_button_secondary_text and slide.button_secondary_url %}
+                    <a href="{{ slide.button_secondary_url }}"
+                       class="hero-btn hero-btn--outline">
+                        {{ slide.display_button_secondary_text }}
                     </a>
-
-                    <a
-                        href="{% url 'contact' %}"
-                        class="btn btn-outline"
-                    >
-                          {% trans "Contact Me" %}
-                    </a>
-
-                </div>
-
-
-                <!-- Social Links -->
-                <div class="social-links">
-
-                    <a
-                        href="https://github.com/rohullahsadat1997"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub"
-                    >
-                        <i class="fab fa-github"></i>
-                    </a>
-
-                    <a
-                        href="https://www.linkedin.com/in/rohullah-sadat-524424236"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                    >
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-
-                    <a
-                        href="https://www.facebook.com/share/1HW17D2uUG/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Facebook"
-                    >
-                        <i class="fab fa-facebook"></i>
-                    </a>
-
-                    <a
-                        href="https://B2n.ir/rohulllahinst"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram"
-                    >
-                        <i class="fab fa-instagram"></i>
-                    </a>
-
-                    <a
-                        href="https://x.com/rohullah_dev"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Twitter"
-                    >
-                        <i class="fab fa-twitter"></i>
-                    </a>
-
-                    <a
-                        href="mailto:rohullahsadat1997@gmail.com"
-                        aria-label="Email"
-                    >
-                        <i class="fas fa-envelope"></i>
-                    </a>
+                    {% endif %}
 
                 </div>
 
             </div>
 
+        </article>
 
-            <!-- Hero Image -->
-            <div class="hero-image">
+        {% endfor %}
 
-                <img
-                    src="{% static 'site/images/prof.jpg' %}"
-                    alt="Portrait of Rohullah Sadat"
-                    loading="eager"
-                    decoding="async"
-                >
-
-            </div>
+    </div>
 
 
-            <!-- Floating Cards -->
-            <div class="floating-card card-one">
+    <!-- SLIDER CONTROLS -->
 
-                <h3
-                    class="counter"
-                    data-target="20"
-                    data-suffix="+"
-                >
-                    0
-                </h3>
+    {% if home_slides %}
 
-                <p>
-                    <p>
-    💻 {% trans "20+ Projects" %}
-</p>
-                </p>
+    <div class="hero-slider__controls">
 
-            </div>
+        <button type="button"
+                class="hero-slider__arrow"
+                id="hero-prev"
+                aria-label="{% trans 'Previous slide' %}">
+            <i class="fas fa-chevron-left"></i>
+        </button>
 
+        <div class="hero-slider__pagination"
+             id="hero-pagination">
 
-            <div class="floating-card card-two">
-    📚 {% trans "Author" %}
-</div>
-
-           <div class="floating-card card-three">
-    🤖 {% trans "AI Journey" %}
-</div>
+            {% for slide in home_slides %}
+            <button class="hero-slider__dot {% if forloop.first %}is-active{% endif %}"
+                    type="button"
+                    data-go-to="{{ forloop.counter0 }}"
+                    aria-label="{% trans 'Slide' %} {{ forloop.counter }}">
+            </button>
+            {% endfor %}
 
         </div>
 
-    </section>
+        <button type="button"
+                class="hero-slider__arrow"
+                id="hero-next"
+                aria-label="{% trans 'Next slide' %}">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
 
 
-    <!-- =========================
-         Skills Section
-    ========================= -->
-    <section class="skills ">
+    <!-- SLIDE COUNTER -->
 
-        <div class="container">
-
-            <div class="section-header">
-
-                <h2>
-    {% trans "Technical Skills" %}
-</h2>
-
-               <p>
-    {% trans "Technologies and tools I use to build modern software." %}
-</p>
-
-</div>
+    <div class="hero-slider__counter">
+        <span id="hero-current">01</span>
+        <span class="hero-slider__counter-line"></span>
+        <span>{{ home_slides|length|stringformat:"02d" }}</span>
+    </div>
 
 
-<div class="skills-grid">
+    <!-- PROGRESS BAR -->
+
+    <div class="hero-slider__progress">
+        <span id="hero-progress"></span>
+    </div>
 
 
-    <!-- Front-End -->
-    <article class="skill-card">
-
-        <div class="skill-icon">
-            🌐
-        </div>
-
-        <h3>
-            {% trans "Front-End" %}
-        </h3>
-
-        <ul class="skill-list">
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>JavaScript</li>
-            <li>{% trans "Responsive Design" %}</li>
-        </ul>
-
-    </article>
+    {% endif %}
 
 
-    <!-- Back-End -->
-    <article class="skill-card">
+    <!-- SCROLL INDICATOR -->
 
-        <div class="skill-icon">
-            ⚙️
-        </div>
-
-        <h3>
-            {% trans "Back-End" %}
-        </h3>
-
-        <ul class="skill-list">
-            <li>Python</li>
-            <li>Django</li>
-            <li>REST API</li>
-        </ul>
-
-    </article>
-
-
-    <!-- Database -->
-    <article class="skill-card">
-
-        <div class="skill-icon">
-            🗄
-        </div>
-
-        <h3>
-            {% trans "Database" %}
-        </h3>
-
-        <ul class="skill-list">
-            <li>MYSQL</li>
-            <li>PostgreSQL</li>
-        </ul>
-
-    </article>
-
-
-    <!-- Tools -->
-    <article class="skill-card">
-
-        <div class="skill-icon">
-            🛠
-        </div>
-
-        <h3>
-            {% trans "Tools" %}
-        </h3>
-
-        <ul class="skill-list">
-            <li>Git</li>
-            <li>GitHub</li>
-            <li>VS Code</li>
-        </ul>
-
-    </article>
-
-
-</div>
-
-</div>
+    <a href="#skills" class="hero-slider__scroll">
+        <span>{% trans "SCROLL TO EXPLORE" %}</span>
+        <i class="fas fa-chevron-down"></i>
+    </a>
 
 </section>
+
+
 <!-- =========================
-     Projects Section
+     PREMIUM SKILLS SECTION
 ========================= -->
-<section class="projects">
+
+<section class="skills-section" id="skills">
 
     <div class="container">
 
-        <div class="section-header">
+        <div class="skills-heading">
+
+            <span class="skills-eyebrow">
+                <span class="eyebrow-line"></span>
+                {% trans "WHAT I WORK WITH" %}
+            </span>
 
             <h2>
-                {% trans "Featured Projects" %}
+                {% if homepage_content and homepage_content.display_skills_heading %}
+                    {{ homepage_content.display_skills_heading }}
+                {% else %}
+                    {% trans "Technical Skills & Technologies" %}
+                {% endif %}
             </h2>
 
+            {% if homepage_content and homepage_content.display_skills_subheading %}
             <p>
-                {% trans "Explore my software development projects across multiple technologies and skill levels." %}
+                {{ homepage_content.display_skills_subheading }}
             </p>
+            {% else %}
+            <p>
+                {% trans "Technologies and tools I use to build modern software." %}
+            </p>
+            {% endif %}
 
         </div>
 
 
-        <div class="project-filter">
+        <div class="skills-grid">
 
-            <button
-                class="filter-btn active"
-                data-filter="all"
-                type="button"
-            >
-                {% trans "All" %}
-            </button>
+            {% for skill in home_skills %}
 
-            <button
-                class="filter-btn"
-                data-filter="web"
-                type="button"
-            >
-                {% trans "Web" %}
-            </button>
+            <article class="skill-card">
 
-            <button
-                class="filter-btn"
-                data-filter="python"
-                type="button"
-            >
-                {% trans "Python" %}
-            </button>
+                <div class="skill-card-top">
+                    <span class="skill-number">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
 
-            <button
-                class="filter-btn"
-                data-filter="fullstack"
-                type="button"
-            >
-                {% trans "Full Stack" %}
-            </button>
+                    <span class="skill-category">
+                        {% trans "DEVELOPMENT" %}
+                    </span>
+                </div>
 
-            <button
-                class="filter-btn"
-                data-filter="ai"
-                type="button"
-            >
-                {% trans "AI" %}
-            </button>
+                <div class="skill-icon-wrapper">
+                    {% if skill.icon %}
+                    <i class="{{ skill.icon }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-code"></i>
+                    {% endif %}
+                </div>
+
+                <h3>{{ skill.display_title }}</h3>
+
+                {% if skill.display_description %}
+                <p class="skill-description">
+                    {{ skill.display_description }}
+                </p>
+                {% endif %}
+
+                {% if skill.display_technology_list %}
+                <div class="skill-tags">
+                    {% for technology in skill.display_technology_list %}
+                    <span>{{ technology }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="skill-card-glow"></div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="skills-footer">
+            <span class="skills-footer-line"></span>
+            <span>{% trans "Always learning. Always building." %}</span>
+            <span class="skills-footer-line"></span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURED PROJECTS
+========================= -->
+
+<section class="featured-projects" id="projects">
+
+    <div class="container">
+
+        <div class="projects-heading">
+
+            <div class="projects-heading-text">
+
+                <span class="projects-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    {% trans "MY CREATIVE WORK" %}
+                </span>
+
+                <h2>
+                    {% if homepage_content and homepage_content.display_projects_heading %}
+                        {{ homepage_content.display_projects_heading }}
+                    {% else %}
+                        {% trans "Featured Projects" %}
+                    {% endif %}
+                </h2>
+
+                {% if homepage_content and homepage_content.display_projects_subheading %}
+                <p>
+                    {{ homepage_content.display_projects_subheading }}
+                </p>
+                {% else %}
+                <p>
+                    {% trans "A selection of projects where creativity meets technology and ideas become reality." %}
+                </p>
+                {% endif %}
+
+            </div>
+
+            <div class="projects-heading-number">
+                <span>01</span>
+                <span class="heading-number-line"></span>
+                <span>{{ home_featured_projects|length|stringformat:"02d" }}</span>
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT CARDS -->
+
+        <div class="featured-projects-grid">
+
+            {% for project in home_featured_projects %}
+
+            <article class="featured-project-card {% if forloop.first %}project-card-large{% endif %}">
+
+                <div class="featured-project-image">
+
+                    {% if project.image %}
+                    <img
+                        src="{{ project.image.url }}"
+                        alt="{{ project.display_title }}"
+                        loading="lazy"
+                    >
+                    {% endif %}
+
+                    <span class="project-image-number">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+
+                    <div class="project-image-overlay"></div>
+
+                </div>
+
+                <div class="featured-project-content">
+
+                    <div class="featured-project-top">
+
+                        <span class="featured-project-category">
+                            {{ project.display_category }}
+                        </span>
+
+                    </div>
+
+                    <h3>{{ project.display_title }}</h3>
+
+                    {% if project.display_description %}
+                    <p>
+                        {{ project.display_description }}
+                    </p>
+                    {% endif %}
+
+                    {% if project.display_technology_list %}
+                    <div class="featured-project-tech">
+                        {% for technology in project.display_technology_list %}
+                        <span>{{ technology }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% if project.project_url %}
+                    <a href="{{ project.project_url }}"
+                       class="project-explore-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        {% if project.display_button_text %}
+                            {{ project.display_button_text }}
+                        {% else %}
+                            {% trans "Explore Project" %}
+                        {% endif %}
+
+                        <span>↗</span>
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- VIEW ALL -->
+
+        <div class="projects-view-all">
+
+            <p>{% trans "Want to explore more of my work?" %}</p>
+
+            <a href="{% url 'projects' %}" class="projects-view-all-btn">
+                {% trans "Explore All Projects" %}
+                <span>↗</span>
+            </a>
 
         </div>
 
@@ -461,237 +436,79 @@ Explore the official website of Rohullah Sadat — Full Stack Developer, Python 
 
 
 <!-- =========================
-     Projects CTA
+     PROJECTS CTA
 ========================= -->
+
 <section class="projects-cta">
 
     <div class="container">
 
-        <h2>
-            {% trans "Let's Build Something Great Together" %}
-        </h2>
+        <div class="projects-cta-inner">
 
-        <p>
-            {% trans "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software." %}
-        </p>
+            <span class="projects-eyebrow">
+                {% trans "HAVE AN IDEA?" %}
+            </span>
 
+            <h2>
+                {% if homepage_content and homepage_content.display_cta_heading %}
+                    {{ homepage_content.display_cta_heading }}
+                {% else %}
+                    {% trans "Let's Build Something Extraordinary." %}
+                {% endif %}
+            </h2>
 
-        <div class="cta-buttons">
+            {% if homepage_content and homepage_content.display_cta_description %}
+            <p>
+                {{ homepage_content.display_cta_description }}
+            </p>
+            {% else %}
+            <p>
+                {% trans "Have a project in mind? Let's turn your ideas into meaningful digital experiences." %}
+            </p>
+            {% endif %}
 
-            <a
-                href="{% url 'contact' %}"
-                class="btn btn-primary"
-            >
-                {% trans "Contact Me" %}
-            </a>
+            <div class="cta-buttons">
 
-            <a
-                href="{% url 'resume' %}"
-                class="btn btn-secondary"
-            >
-                {% trans "View Resume" %}
-            </a>
+                <a href="{% if homepage_content and homepage_content.cta_button_url %}{{ homepage_content.cta_button_url }}{% else %}{% url 'contact' %}{% endif %}"
+                   class="btn btn-primary">
+
+                    {% if homepage_content and homepage_content.display_cta_button_text %}
+                        {{ homepage_content.display_cta_button_text }}
+                    {% else %}
+                        {% trans "Start a Conversation" %}
+                    {% endif %}
+
+                </a>
+
+                <a href="{% if homepage_content and homepage_content.cta_secondary_button_url %}{{ homepage_content.cta_secondary_button_url }}{% else %}{% url 'resume' %}{% endif %}"
+                   class="btn btn-secondary">
+
+                    {% if homepage_content and homepage_content.display_cta_secondary_button_text %}
+                        {{ homepage_content.display_cta_secondary_button_text }}
+                    {% else %}
+                        {% trans "View Resume" %}
+                    {% endif %}
+
+                </a>
+
+            </div>
 
         </div>
 
     </div>
 
 </section>
+
 </main>
-
-<!-- =========================
-     Footer
-========================= -->
-<footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-grid">
-
-
-            <!-- About -->
-            <div class="footer-column">
-
-                <h3>
-                    Rohullah Sadat
-                </h3>
-
-                <p>
-                    {% trans "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products." %}
-                </p>
-
-            </div>
-
-
-            <!-- Quick Links -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Quick Links" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a href="{% url 'home' %}">
-                            {% trans "Home" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'about' %}">
-                            {% trans "About" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'projects' %}">
-                            {% trans "Projects" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'books' %}">
-                            {% trans "Books" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'articles' %}">
-                            {% trans "Articles" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'gallery' %}">
-                            {% trans "Gallery" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'resume' %}">
-                            {% trans "Resume" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'contact' %}">
-                            {% trans "Contact" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Resources -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Resources" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a
-                            href="https://github.com/rohullahsadat1997"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/rohullah-sadat-524424236"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="mailto:rohullahsadat1997@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            {% trans "Email" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-                            download
-                        >
-                            <i class="fas fa-file-pdf"></i>
-                            {% trans "Download Resume" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Contact -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Contact" %}
-                </h3>
-
-                <p>
-                    <a href="mailto:rohullahsadat1997@gmail.com">
-                        {% trans "Email Me" %}
-                    </a>
-                </p>
-
-                <p>
-                    {% trans "Available for Freelance" %}
-                </p>
-
-                <p>
-                    {% trans "Open to Collaboration" %}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 Rohullah Sadat.
-                {% trans "All Rights Reserved." %}
-            </p>
-
-            <p>
-                {% trans "Built with ❤️ using HTML, CSS &amp; JavaScript." %}
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
-<!-- =========================
-     Back To Top
-========================= -->
-<button
-    class="back-to-top"
-    type="button"
-    aria-label="{% trans 'Back to top' %}"
->
-    <i class="fas fa-arrow-up"></i>
-</button>
 
 {% endblock %}
 
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'site/css/index.css' %}">
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'site/js/hero-slider.js' %}" defer></script>
+{% endblock %}

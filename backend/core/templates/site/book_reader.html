@@ -1,9 +1,12 @@
+
 {% extends "site/base.html" %}
+{% load i18n %}
 {% load static %}
 
 {% block title %}
 {{ book.title }} | Rohullah Sadat
 {% endblock %}
+
 {% block meta_description %}
 {{ book.description|truncatewords:30 }}
 {% endblock %}
@@ -24,115 +27,132 @@
 {{ book.description|truncatewords:30 }}
 {% endblock %}
 
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'site/css/book-reader.css' %}">
+{% endblock %}
+
+
 {% block content %}
 
 <main class="book-reader-page">
 
-    <!-- ================= READER HEADER ================= -->
+    <!-- READER HERO -->
+    <section class="reader-hero">
 
-    <section class="reader-header">
+        <div class="reader-hero-glow"></div>
+        <div class="reader-hero-stars"></div>
 
         <div class="container">
 
-            <div class="reader-top">
+            <div class="reader-navigation">
 
-                <a
-                    href="{% url 'books' %}"
-                    class="reader-back"
-                >
-                    ← Back to Books
+                <a href="{% url 'books' %}" class="reader-back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>{% trans "Back to Library" %}</span>
                 </a>
 
-                <div class="reader-actions">
-
-                    {% if book.pdf_file %}
-
-                        <a
-                            href="{{ book.pdf_file.url }}"
-                            class="reader-download"
-                            download
-                        >
-                            📥 Download PDF
-                        </a>
-
-                    {% endif %}
-
+                <div class="reader-navigation-label">
+                    <i class="fas fa-book-open"></i>
+                    <span>{% trans "Digital Reading Space" %}</span>
                 </div>
 
             </div>
 
+            <div class="reader-hero-content">
 
-            <div class="reader-info">
+                <div class="reader-cover-column">
 
-                <div class="reader-cover">
+                    <div class="reader-cover-frame">
 
-                    {% if book.cover %}
+                        <div class="reader-cover-glow"></div>
 
-                        <img
-                            src="{{ book.cover.url }}"
-                            alt="{{ book.title }} book cover"
-                        >
+                        {% if book.cover %}
+                            <img
+                                src="{{ book.cover.url }}"
+                                alt="{{ book.display_title }} book cover"
+                                class="reader-cover-image"
+                            >
+                        {% else %}
+                            <div class="reader-cover-placeholder">
+                                <i class="fas fa-book-open"></i>
+                                <span>{% trans "BOOK COVER" %}</span>
+                            </div>
+                        {% endif %}
 
-                    {% else %}
+                    </div>
 
-                        <div class="reader-cover-placeholder">
-                            📖
-                        </div>
-
-                    {% endif %}
+                    <div class="reader-cover-caption">
+                        <i class="fas fa-bookmark"></i>
+                        <span>{% trans "Your Reading Space" %}</span>
+                    </div>
 
                 </div>
 
+                <div class="reader-information">
 
-                <div class="reader-details">
+                    <div class="reader-eyebrow">
+                        <span class="reader-eyebrow-line"></span>
+                        <span>{% trans "BOOK READER" %}</span>
+                    </div>
 
-                    <span class="section-tag">
-                        Book Reader
-                    </span>
-
-                    <h1>
-                        {{ book.title }}
+                    <h1 class="reader-title">
+                        {{ book.display_title }}
                     </h1>
 
-                    {% if book.author %}
-
+                    {% if book.display_author %}
                         <p class="reader-author">
-                            By {{ book.author }}
+                            <i class="fas fa-pen-nib"></i>
+                            <span>
+                                {% trans "Written by" %} {{ book.display_author }}
+                            </span>
                         </p>
-
                     {% endif %}
 
-
-                    {% if book.description %}
-
+                    {% if book.display_description %}
                         <p class="reader-description">
-                            {{ book.description }}
+                            {{ book.display_description }}
                         </p>
-
                     {% endif %}
 
+                    <div class="reader-badges">
 
-                    <div class="reader-meta">
-
-                        <span class="book-status {{ book.status }}">
+                        <span class="reader-status {{ book.status }}">
+                            <span class="status-dot"></span>
                             {{ book.get_status_display }}
                         </span>
 
                         {% if book.access_type == "free" %}
-
-                            <span class="book-access free">
-                                Free
+                            <span class="reader-access free">
+                                <i class="fas fa-unlock"></i>
+                                {% trans "Free Access" %}
                             </span>
-
                         {% elif book.access_type == "paid" %}
-
-                            <span class="book-access paid">
+                            <span class="reader-access paid">
+                                <i class="fas fa-tag"></i>
                                 {{ book.price }} {{ book.currency }}
                             </span>
-
                         {% endif %}
 
                     </div>
+
+                    {% if book.display_pdf_file %}
+                        <div class="reader-hero-actions">
+
+                            <a href="#book-pdf" class="reader-start-button">
+                                <i class="fas fa-book-reader"></i>
+                                {% trans "Start Reading" %}
+                            </a>
+<a
+    href="{% url 'download_book' book.id %}"
+    class="pdf-action-button pdf-download-action"
+>
+    <i class="fas fa-download"></i>
+    <span>{% trans "Download" %}</span>
+</a>
+
+                        </div>
+                    {% endif %}
 
                 </div>
 
@@ -143,78 +163,240 @@
     </section>
 
 
-    <!-- ================= PDF READER ================= -->
+    <!-- BOOK DETAILS -->
+    {% if book_detail %}
 
-    <section class="reader-content">
+        <section class="reader-book-details">
+            <div class="container">
+
+                {% if book_detail.display_introduction %}
+                    <div class="reader-detail-section">
+                        <span class="workspace-label">
+                            <i class="fas fa-book-open"></i>
+                            {% trans "ABOUT THIS BOOK" %}
+                        </span>
+
+                        <h2>{% trans "Introduction" %}</h2>
+
+                        <div class="reader-detail-content">
+                            {{ book_detail.display_introduction|linebreaks }}
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                {% if book_detail.display_table_of_contents %}
+                    <div class="reader-detail-section">
+                        <span class="workspace-label">
+                            <i class="fas fa-list"></i>
+                            {% trans "EXPLORE THE BOOK" %}
+                        </span>
+
+                        <h2>{% trans "Table of Contents" %}</h2>
+
+                        <div class="reader-detail-content">
+                            {{ book_detail.display_table_of_contents|linebreaks }}
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                {% if book_detail.display_key_lessons %}
+                    <div class="reader-detail-section">
+                        <span class="workspace-label">
+                            <i class="fas fa-lightbulb"></i>
+                            {% trans "WHAT YOU WILL LEARN" %}
+                        </span>
+
+                        <h2>{% trans "Key Lessons" %}</h2>
+
+                        <div class="reader-detail-content">
+                            {{ book_detail.display_key_lessons|linebreaks }}
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                {% if book_detail.display_about_author %}
+                    <div class="reader-detail-section">
+                        <span class="workspace-label">
+                            <i class="fas fa-user-edit"></i>
+                            {% trans "AUTHOR PROFILE" %}
+                        </span>
+
+                        <h2>{% trans "About the Author" %}</h2>
+
+                        <div class="reader-detail-content">
+                            {{ book_detail.display_about_author|linebreaks }}
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                {% if book_detail.publisher or book_detail.publication_year or book_detail.page_count %}
+                    <div class="reader-detail-section reader-publication-info">
+
+                        <h2>{% trans "Publication Information" %}</h2>
+
+                        <div class="reader-publication-grid">
+
+                            {% if book_detail.publisher %}
+                                <div>
+                                    <span>{% trans "Publisher" %}</span>
+                                    <strong>{{ book_detail.publisher }}</strong>
+                                </div>
+                            {% endif %}
+
+                            {% if book_detail.publication_year %}
+                                <div>
+                                    <span>{% trans "Publication Year" %}</span>
+                                    <strong>{{ book_detail.publication_year }}</strong>
+                                </div>
+                            {% endif %}
+
+                            {% if book_detail.page_count %}
+                                <div>
+                                    <span>{% trans "Pages" %}</span>
+                                    <strong>{{ book_detail.page_count }}</strong>
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                {% endif %}
+
+            </div>
+        </section>
+
+    {% endif %}
+
+
+    <!-- READING AREA -->
+    <section class="reader-workspace" id="book-pdf">
 
         <div class="container">
 
-            {% if book.pdf_file %}
+            {% if book.display_pdf_file %}
 
-                <div class="pdf-reader-wrapper">
+                <div class="workspace-heading">
+
+                    <div class="workspace-heading-text">
+
+                        <span class="workspace-label">
+                            <i class="fas fa-book-open"></i>
+                            {% trans "READING WORKSPACE" %}
+                        </span>
+
+                        <h2>{% trans "Enjoy Your Reading" %}</h2>
+
+                        <p>
+                            {% trans "Take your time, explore every page and enjoy the experience." %}
+                        </p>
+
+                    </div>
+
+                    <div class="workspace-decoration">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="pdf-reader-card">
 
                     <div class="pdf-reader-toolbar">
 
-                        <div>
-                            <strong>
-                                {{ book.title }}
-                            </strong>
+                        <div class="pdf-document-info">
+
+                            <div class="pdf-document-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+
+                            <div class="pdf-document-text">
+
+                                <strong>{{ book.display_title }}</strong>
+
+                                <span>{% trans "PDF DOCUMENT" %}</span>
+
+                            </div>
+
                         </div>
 
                         <div class="pdf-toolbar-actions">
 
                             <a
-                                href="{{ book.pdf_file.url }}"
+                                href="{{ book.display_pdf_file.url }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="pdf-toolbar-button"
+                                class="pdf-action-button"
+                                aria-label="{% trans 'Open PDF in a new tab' %}"
                             >
-                                ↗ Open Full Screen
+                                <i class="fas fa-expand"></i>
+                                <span>{% trans "Full Screen" %}</span>
                             </a>
 
-                            <a
-                                href="{{ book.pdf_file.url }}"
-                                download
-                                class="pdf-toolbar-button"
-                            >
-                                📥 Download
-                            </a>
-
+                            {% if book.download_enabled and book.display_pdf_file %}
+    <a
+        href="{% url 'download_book' book.id %}"
+        class="pdf-action-button pdf-download-action"
+    >
+        <i class="fas fa-download"></i>
+        <span>{% trans "Download" %}</span>
+    </a>
+{% endif %}
                         </div>
 
                     </div>
 
+                    <div class="pdf-viewer-container">
 
-                    <iframe
-                        src="{{ book.pdf_file.url }}"
-                        class="book-pdf-frame"
-                        title="{{ book.title }} PDF Reader"
-                    >
-                    </iframe>
+                        <iframe
+                            src="{{ book.display_pdf_file.url }}"
+                            class="book-pdf-frame"
+                            title="{{ book.display_title }} PDF Reader"
+                            loading="lazy"
+                        ></iframe>
+
+                    </div>
+
+                    <div class="pdf-reader-footer">
+
+                        <div class="pdf-footer-status">
+                            <span class="pdf-status-dot"></span>
+                            <span>{% trans "Document ready for reading" %}</span>
+                        </div>
+
+                        <a href="{% url 'books' %}" class="pdf-back-link">
+                            <i class="fas fa-arrow-left"></i>
+                            {% trans "Back to Library" %}
+                        </a>
+
+                    </div>
 
                 </div>
 
             {% else %}
 
-                <div class="pdf-unavailable">
+                <div class="reader-unavailable">
 
-                    <div class="pdf-unavailable-icon">
-                        📕
+                    <div class="unavailable-icon">
+                        <i class="fas fa-file-pdf"></i>
                     </div>
 
-                    <h2>
-                        PDF Not Available
-                    </h2>
+                    <span class="unavailable-label">
+                        {% trans "READING MATERIAL" %}
+                    </span>
+
+                    <h2>{% trans "PDF Not Available Yet" %}</h2>
 
                     <p>
-                        The PDF for this book has not been uploaded yet.
+                        {% trans "The digital version of this book has not been uploaded yet. Please check back later." %}
                     </p>
 
-                    <a
-                        href="{% url 'books' %}"
-                        class="btn btn-primary"
-                    >
-                        ← Back to Books
+                    <a href="{% url 'books' %}" class="unavailable-back-button">
+                        <i class="fas fa-arrow-left"></i>
+                        {% trans "Return to Library" %}
                     </a>
 
                 </div>
@@ -226,5 +408,6 @@
     </section>
 
 </main>
+
 
 {% endblock %}

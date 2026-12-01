@@ -1,0 +1,1200 @@
+
+:root {
+    color-scheme: dark;
+    --studio-bg: #101116;
+    --studio-surface: #171920;
+    --studio-panel: #1c1f29;
+    --studio-border: #2b2e3a;
+    --studio-text: #e8eaf2;
+    --studio-muted: #9298aa;
+    --studio-primary: #7c5cff;
+    --studio-cyan: #06b6d4;
+    --studio-green: #24c78b;
+    --studio-font: Inter, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body.studio-page {
+    overflow: hidden;
+    background: var(--studio-bg);
+    color: var(--studio-text);
+    font-family: var(--studio-font);
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.studio-app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    background: var(--studio-bg);
+}
+
+/* Top navigation */
+
+.studio-topbar {
+    height: 64px;
+    flex: 0 0 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 22px;
+    background: #15171e;
+    border-bottom: 1px solid var(--studio-border);
+}
+
+.studio-brand,
+.studio-top-actions,
+.studio-brand-info {
+    display: flex;
+    align-items: center;
+}
+
+.studio-brand {
+    gap: 12px;
+    min-width: 0;
+}
+
+.studio-back {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    color: var(--studio-muted);
+    border: 1px solid var(--studio-border);
+    border-radius: 8px;
+    transition: .2s ease;
+}
+
+.studio-back:hover {
+    color: white;
+    border-color: var(--studio-primary);
+    background: #252137;
+}
+
+.studio-brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.studio-brand-info {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.studio-brand-info strong {
+    font-size: 14px;
+    letter-spacing: .2px;
+}
+
+.studio-brand-info span {
+    color: var(--studio-muted);
+    font-size: 10px;
+}
+
+.studio-project-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #c8cada;
+    font-size: 12px;
+}
+
+.studio-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--studio-green);
+    box-shadow: 0 0 10px #24c78b70;
+}
+
+.studio-top-actions {
+    gap: 9px;
+}
+
+.studio-action-btn,
+.studio-run-btn {
+    height: 34px;
+    padding: 0 15px;
+    border-radius: 7px;
+    border: 1px solid var(--studio-border);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.studio-action-btn {
+    background: #20232d;
+}
+
+.studio-action-btn:hover {
+    border-color: #7770a5;
+}
+
+.studio-run-btn {
+    background: linear-gradient(110deg, #6548e8, #8159ed);
+    border-color: transparent;
+    color: white;
+}
+
+.studio-run-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+/* Main workspace */
+
+.studio-workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.studio-sidebar {
+    width: 230px;
+    flex: 0 0 230px;
+    display: flex;
+    flex-direction: column;
+    background: #171920;
+    border-inline-end: 1px solid var(--studio-border);
+}
+
+.studio-panel-heading {
+    height: 43px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--studio-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.studio-panel-heading button {
+    background: transparent;
+    border: 0;
+    color: var(--studio-muted);
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.studio-project-tree {
+    padding: 8px 10px;
+}
+
+.studio-folder-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 5px;
+    font-size: 10px;
+    color: #c5c8d5;
+    letter-spacing: .8px;
+}
+
+.studio-folder-heading span {
+    color: var(--studio-muted);
+    font-size: 14px;
+}
+
+.studio-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.studio-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #b7bac8;
+    text-align: start;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.studio-file:hover {
+    background: #252834;
+    color: white;
+}
+
+.studio-file.active {
+    color: white;
+    background: #302a4b;
+}
+
+.file-icon {
+    width: 19px;
+    height: 19px;
+    display: inline-grid;
+    flex: 0 0 19px;
+    place-items: center;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.html-icon {
+    color: #ff9566;
+    background: #ff956618;
+}
+
+.css-icon {
+    color: #60a5fa;
+    background: #60a5fa18;
+}
+
+.js-icon {
+    color: #facc15;
+    background: #facc1518;
+}
+
+.studio-sidebar-footer {
+    margin-top: auto;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--studio-muted);
+    border-top: 1px solid var(--studio-border);
+    font-size: 10px;
+}
+
+/* Editor */
+
+.studio-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--studio-bg);
+}
+
+.studio-editor-area {
+    flex: 1;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.studio-tabs {
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: stretch;
+    background: #171920;
+    border-bottom: 1px solid var(--studio-border);
+}
+
+.studio-tab {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 16px;
+    color: #d5d6e0;
+    background: #20232d;
+    border-top: 2px solid var(--studio-primary);
+    border-inline-end: 1px solid var(--studio-border);
+    font-size: 11px;
+}
+
+.studio-editor-container {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 20px;
+    color: #aeb5c8;
+    background:
+        radial-gradient(ellipse at 50% 0%, #222039 0%, transparent 60%),
+        #101116;
+}
+
+#code-editor {
+    width: 100%;
+    min-height: 100%;
+}
+
+/* Bottom panel */
+
+.studio-bottom-panel {
+    height: 36%;
+    min-height: 170px;
+    max-height: 390px;
+    display: flex;
+    flex-direction: column;
+    background: #171920;
+    border-top: 1px solid var(--studio-border);
+}
+
+.studio-panel-tabs {
+    height: 39px;
+    flex: 0 0 39px;
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    padding: 0 17px;
+    border-bottom: 1px solid var(--studio-border);
+}
+
+.panel-tab {
+    position: relative;
+    padding: 0 2px;
+    background: transparent;
+    border: 0;
+    color: var(--studio-muted);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.panel-tab.active {
+    color: white;
+}
+
+.panel-tab.active::after {
+    position: absolute;
+    content: "";
+    height: 2px;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    background: var(--studio-primary);
+}
+
+.studio-panel-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.studio-preview,
+.studio-console {
+    width: 100%;
+    height: 100%;
+    min-height: 130px;
+    background: #111319;
+}
+
+.studio-preview {
+    display: grid;
+    place-items: center;
+}
+
+.preview-placeholder,
+.console-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 20px;
+    color: var(--studio-muted);
+    text-align: center;
+}
+
+.preview-placeholder > span {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: #a99aff;
+    background: #7c5cff20;
+    font-size: 20px;
+}
+
+.preview-placeholder strong {
+    color: #d8d9e3;
+    font-size: 12px;
+}
+
+.preview-placeholder p {
+    margin: 0;
+    font-size: 11px;
+}
+
+.studio-console {
+    padding: 15px;
+    color: #aab4c8;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
+.console-placeholder {
+    align-items: flex-start;
+    padding: 0;
+    text-align: start;
+}
+
+/* Status bar */
+
+.studio-statusbar {
+    height: 25px;
+    flex: 0 0 25px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #292044;
+    color: #e0dcfa;
+    font-size: 10px;
+}
+
+.statusbar-left,
+.statusbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* RTL */
+
+html[dir="rtl"] .studio-brand-info,
+html[dir="rtl"] .studio-project-name,
+html[dir="rtl"] .studio-file {
+    direction: rtl;
+}
+
+html[dir="rtl"] .studio-back span {
+    transform: rotate(180deg);
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+    .studio-topbar {
+        height: 58px;
+        flex-basis: 58px;
+        padding: 0 11px;
+        gap: 8px;
+    }
+
+    .studio-brand {
+        gap: 7px;
+    }
+
+    .studio-brand-mark {
+        width: 31px;
+        height: 31px;
+    }
+
+    .studio-brand-info strong {
+        font-size: 12px;
+    }
+
+    .studio-brand-info span,
+    .studio-project-name {
+        display: none;
+    }
+
+    .studio-action-btn,
+    .studio-run-btn {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .studio-sidebar {
+        width: 175px;
+        flex-basis: 175px;
+    }
+
+    .studio-editor-container {
+        padding: 12px;
+    }
+
+    .studio-bottom-panel {
+        height: 35%;
+        min-height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .studio-sidebar {
+        width: 125px;
+        flex-basis: 125px;
+    }
+
+    .studio-panel-heading {
+        padding: 0 9px;
+        font-size: 9px;
+    }
+
+    .studio-project-tree {
+        padding: 5px;
+    }
+
+    .studio-file {
+        gap: 6px;
+        padding: 9px 5px;
+        font-size: 10px;
+    }
+
+    .file-icon {
+        width: 16px;
+        height: 16px;
+        flex-basis: 16px;
+        font-size: 8px;
+    }
+
+    .studio-tabs {
+        height: 37px;
+        flex-basis: 37px;
+    }
+
+    .studio-tab {
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    .studio-statusbar {
+        font-size: 9px;
+    }
+}
+
+@media (max-height: 560px) {
+    .studio-bottom-panel {
+        min-height: 120px;
+    }
+
+    .studio-editor-container {
+        padding: 10px;
+    }
+}
+
+
+/* =========================================================
+   PROJECT FILE TREE
+========================================================= */
+
+.studio-tree-root {
+    width: 100%;
+}
+
+.studio-tree-root-heading,
+.studio-tree-folder-heading {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    gap: 7px;
+    padding: 4px 8px;
+    color: #aeb8ca;
+    font-size: 12px;
+    user-select: none;
+}
+
+.studio-tree-root-heading {
+    justify-content: space-between;
+    color: #d6dbea;
+    letter-spacing: 0.7px;
+}
+
+.studio-tree-folder-heading {
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.studio-tree-folder-heading:hover,
+.studio-tree-folder-heading.selected {
+    background: rgba(255, 255, 255, 0.055);
+    color: #ffffff;
+}
+
+.studio-tree-folder-toggle {
+    width: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #8994a8;
+    cursor: pointer;
+}
+
+.studio-tree-folder-icon {
+    font-size: 14px;
+}
+
+.studio-tree-folder-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.studio-tree-children {
+    padding-left: 15px;
+    border-left: 1px solid rgba(148, 163, 184, 0.12);
+    margin-left: 15px;
+}
+
+.studio-tree-folder {
+    width: 100%;
+}
+
+.studio-tree-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.studio-tree-root-heading:hover .studio-tree-actions,
+.studio-tree-folder-heading:hover .studio-tree-actions {
+    opacity: 1;
+}
+
+.studio-tree-action {
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #9ca9bd;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.studio-tree-action:hover {
+    background: rgba(124, 140, 255, 0.16);
+    color: #ffffff;
+}
+
+.studio-tree-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.studio-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 29px;
+    padding: 4px 10px 4px 30px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #aeb8ca;
+    text-align: left;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.studio-file:hover {
+    background: rgba(255, 255, 255, 0.055);
+    color: #ffffff;
+}
+
+.studio-file.active {
+    background: rgba(91, 111, 255, 0.17);
+    color: #ffffff;
+}
+
+.studio-file .file-icon {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+[dir="rtl"] .studio-tree-children {
+    padding-left: 0;
+    padding-right: 15px;
+    border-left: 0;
+    border-right: 1px solid rgba(148, 163, 184, 0.12);
+    margin-left: 0;
+    margin-right: 15px;
+}
+
+[dir="rtl"] .studio-file {
+    padding: 4px 30px 4px 10px;
+    text-align: right;
+}
+
+[dir="rtl"] .studio-tree-actions {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+@media (max-width: 600px) {
+    .studio-tree-actions {
+        opacity: 1;
+    }
+
+    .studio-tree-action {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+
+
+
+/* =========================================================
+   MULTI PROJECT WORKSPACE
+========================================================= */
+
+.studio-project-selector {
+    max-width: 190px;
+    min-width: 120px;
+    padding: 7px 28px 7px 10px;
+    border: 1px solid var(--studio-border);
+    border-radius: 7px;
+    outline: none;
+    background: #20232d;
+    color: var(--studio-text);
+    font-family: var(--studio-font);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.studio-project-selector:focus {
+    border-color: var(--studio-primary);
+}
+
+.studio-project-selector option {
+    background: #20232d;
+    color: white;
+}
+
+.studio-project-add-btn {
+    white-space: nowrap;
+}
+
+.studio-project-delete-btn {
+    width: 34px;
+    padding: 0;
+    color: #ff8585;
+    font-size: 19px;
+}
+
+.studio-project-delete-btn:hover {
+    background: #44272d;
+    border-color: #d85b70;
+}
+
+.studio-tree-root-heading strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    .studio-topbar {
+        gap: 7px;
+    }
+
+    .studio-project-selector {
+        max-width: 125px;
+        min-width: 90px;
+        font-size: 10px;
+    }
+
+    .studio-project-add-btn {
+        font-size: 10px;
+        padding: 0 7px;
+    }
+
+    .studio-project-delete-btn {
+        width: 29px;
+    }
+}
+
+@media (max-width: 480px) {
+    .studio-project-selector {
+        max-width: 105px;
+        min-width: 75px;
+        padding: 6px 4px;
+    }
+
+    .studio-project-add-btn {
+        font-size: 0;
+        width: 30px;
+        padding: 0;
+    }
+
+    .studio-project-add-btn::first-letter {
+        font-size: 15px;
+    }
+
+    .studio-project-delete-btn {
+        width: 27px;
+    }
+}
+
+
+/* =========================================================
+   PROJECT MANAGER
+========================================================= */
+
+.studio-project-selector {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 11px;
+    margin-top: 7px;
+    border: 1px solid var(--border-color, #39334f);
+    border-radius: 8px;
+    background: var(--panel-bg, #211d30);
+    color: var(--text-color, #e8e4f5);
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.studio-project-selector:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15);
+}
+
+.studio-project-selector option {
+    background: #211d30;
+    color: #e8e4f5;
+}
+
+.studio-project-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.studio-project-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 5px;
+    border: 1px solid var(--border-color, #39334f);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-color, #e8e4f5);
+    font-size: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.studio-project-actions button:hover {
+    background: rgba(139, 92, 246, 0.14);
+    border-color: #8b5cf6;
+}
+
+#new-project {
+    background: rgba(124, 58, 237, 0.15);
+    border-color: rgba(139, 92, 246, 0.4);
+    color: #c4a7ff;
+}
+
+#new-project:hover {
+    background: rgba(124, 58, 237, 0.28);
+}
+
+#delete-project:hover {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: #ef4444;
+    color: #f87171;
+}
+
+.studio-project-name {
+    min-width: 0;
+}
+
+#active-project-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================
+   CONTEXT MENU
+========================================= */
+
+.studio-context-menu {
+    position: fixed;
+    z-index: 100000;
+    min-width: 190px;
+    padding: 5px;
+    background: #211d30;
+    border: 1px solid #39334f;
+    border-radius: 9px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    color: #e8e4f5;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.studio-context-menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 9px 11px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.studio-context-menu-item:hover {
+    background: rgba(139, 92, 246, 0.2);
+}
+
+.studio-context-menu-item.danger {
+    color: #f87171;
+}
+
+.studio-context-menu-item.danger:hover {
+    background: rgba(248, 113, 113, 0.12);
+}
+
+.studio-context-menu-separator {
+    height: 1px;
+    margin: 5px 4px;
+    background: #39334f;
+}
+
+/* HTML Entry Point Selector */
+.studio-entry-label {
+    color: var(--text-secondary, #9ca3af);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.studio-entry-selector {
+    max-width: 190px;
+    min-width: 120px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border-color, #374151);
+    border-radius: 7px;
+    background: var(--bg-secondary, #1f2937);
+    color: var(--text-primary, #ffffff);
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.studio-entry-selector:focus {
+    border-color: #3b82f6;
+}
+
+.studio-entry-selector:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .studio-entry-selector {
+        max-width: 125px;
+        min-width: 90px;
+    }
+}
+
+
+/* =========================================================
+   CODE STUDIO - LIGHT THEME
+========================================================= */
+
+.studio-app[data-theme="light"] {
+    color-scheme: light;
+
+    --studio-bg: #f4f6fb;
+    --studio-surface: #ffffff;
+    --studio-panel: #eef1f7;
+    --studio-border: #dce1eb;
+    --studio-text: #202637;
+    --studio-muted: #697386;
+    --studio-primary: #6952df;
+    --studio-cyan: #0891b2;
+    --studio-green: #059669;
+
+    color: var(--studio-text);
+    background: var(--studio-bg);
+}
+
+/* Main layout */
+.studio-app[data-theme="light"] .studio-topbar,
+.studio-app[data-theme="light"] .studio-sidebar,
+.studio-app[data-theme="light"] .studio-bottom-panel,
+.studio-app[data-theme="light"] .studio-tabs,
+.studio-app[data-theme="light"] .studio-editor-area {
+    background: var(--studio-surface);
+    color: var(--studio-text);
+    border-color: var(--studio-border);
+}
+
+/* Editor */
+.studio-app[data-theme="light"] .studio-editor-container {
+    background: #ffffff;
+}
+
+.studio-app[data-theme="light"] #code-editor {
+    background: #ffffff;
+    color: #202637;
+}
+
+/* Tabs */
+.studio-app[data-theme="light"] .studio-tab {
+    background: #f1f3f8;
+    color: #697386;
+    border-color: var(--studio-border);
+}
+
+.studio-app[data-theme="light"] .studio-tab.active {
+    background: #ffffff;
+    color: #202637;
+}
+
+/* Explorer */
+.studio-app[data-theme="light"] .studio-project-tree,
+.studio-app[data-theme="light"] .studio-project-manager {
+    color: var(--studio-text);
+}
+
+.studio-app[data-theme="light"] .studio-file {
+    color: #4b5568;
+}
+
+.studio-app[data-theme="light"] .studio-file:hover {
+    background: #edf0f8;
+}
+
+.studio-app[data-theme="light"] .studio-file.active {
+    background: #e9e5ff;
+    color: #5438c9;
+}
+
+/* Inputs and selectors */
+.studio-app[data-theme="light"] select,
+.studio-app[data-theme="light"] input,
+.studio-app[data-theme="light"] textarea {
+    background: #ffffff;
+    color: #202637;
+    border-color: #d5dbe7;
+}
+
+/* Preview and console */
+.studio-app[data-theme="light"] .studio-preview,
+.studio-app[data-theme="light"] .studio-console {
+    background: #ffffff;
+    color: #202637;
+}
+
+.studio-app[data-theme="light"] .preview-placeholder,
+.studio-app[data-theme="light"] .console-placeholder {
+    color: #697386;
+}
+
+/* Bottom panel */
+.studio-app[data-theme="light"] .studio-panel-tabs {
+    background: #f1f3f8;
+    border-color: var(--studio-border);
+}
+
+.studio-app[data-theme="light"] .panel-tab {
+    color: #697386;
+}
+
+.studio-app[data-theme="light"] .panel-tab.active {
+    color: #5438c9;
+    border-color: #6952df;
+}
+
+/* Status bar */
+.studio-app[data-theme="light"] .studio-statusbar {
+    background: #e8ebf3;
+    color: #4b5568;
+    border-color: var(--studio-border);
+}
+
+/* Context menus */
+.studio-app[data-theme="light"] .studio-context-menu {
+    background: #ffffff;
+    color: #202637;
+    border-color: #dce1eb;
+    box-shadow: 0 8px 25px rgba(25, 35, 60, 0.15);
+}
+
+.studio-app[data-theme="light"] .studio-context-menu button {
+    color: #202637;
+}
+
+.studio-app[data-theme="light"] .studio-context-menu button:hover {
+    background: #edf0f8;
+}
+
+/* Theme toggle */
+.studio-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.studio-app[data-theme="light"] .studio-theme-toggle {
+    background: #eeeaff;
+    color: #5438c9;
+    border-color: #d9d0ff;
+}
+
+/* Save button - Light Theme */
+.studio-app[data-theme="light"] #save-project {
+    background: #e9e5ff;
+    color: #5438c9;
+    border: 1px solid #d5ccff;
+}
+
+.studio-app[data-theme="light"] #save-project:hover {
+    background: #dcd5ff;
+    color: #4328b5;
+}

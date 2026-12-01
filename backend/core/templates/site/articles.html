@@ -26,527 +26,376 @@ Read Rohullah Sadat's articles about programming, technology, web development, l
 
 {% block content %}
 
-<!-- =========================
-     Header
-========================= -->
-<header class="header">
-
-    <div class="container">
-
-        <a href="{% url 'home' %}" class="logo">
-            Rohullah Sadat
-        </a>
-
-        <nav class="navbar">
-            <ul class="nav-list">
-
-                <li>
-                   <a href="{% url 'home' %}">
-        {% trans "Home" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'about' %}">
-        {% trans "About" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'projects' %}">
-        {% trans "Projects" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'books' %}">
-        {% trans "Books" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'articles' %}">
-        {% trans "Articles" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'gallery' %}">
-        {% trans "Gallery" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'resume' %}">
-        {% trans "Resume" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'contact' %}">
-        {% trans "Contact" %}
-    </a>
-
-            </ul>
-        </nav>
-{% include "site/partials/language_switcher.html" %}
-        <button
-            class="menu-toggle"
-            aria-label="Open Menu"
-            type="button"
-        >
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Toggle Theme"
-        >
-            🌙
-        </button>
-
-    </div>
-
-</header>
-
-<main>
 
 
 
-<section class="articles-hero">
-    <div class="container">
-        <p class="section-tag">
-            {% trans "Knowledge Hub" %}
-        </p>
+<main class="articles-page">
 
-        <h1>{% trans "Articles" %}</h1>
-
-        <p class="articles-hero-text">
-            {% trans "Sharing knowledge, programming tutorials, AI insights, software engineering experiences, and technology articles." %}
-        </p>
-    </div>
-</section>
-
-
-<section class="featured-articles">
-    <div class="container">
-
-        <div class="section-header">
-            <h2>{% trans "Featured Articles" %}</h2>
-
-            <p>
-                {% trans "Some of my most valuable articles and tutorials." %}
-            </p>
+    <!-- Articles Hero -->
+    <section class="articles-hero">
+        <div class="articles-hero-bg">
+            <span class="articles-orb articles-orb-one"></span>
+            <span class="articles-orb articles-orb-two"></span>
+            <span class="articles-grid-pattern"></span>
         </div>
 
-        <div class="articles-grid">
+        <div class="container articles-hero-inner">
+            <div class="articles-hero-content">
 
-    {% for article in articles %}
-
-        <article class="article-card">
-
-            <div class="article-cover">
-
-                {% if article.cover %}
-
-                    <img
-                        src="{{ article.cover.url }}"
-                        alt="{{ article.title }}"
-                        loading="lazy"
-                        decoding="async"
-                    >
-
-                {% else %}
-
-                    <div class="article-cover-placeholder">
-                        📝
-                    </div>
-
-                {% endif %}
-
-            </div>
-
-
-            <div class="article-content">
-
-                <span class="article-category">
-                    {{ article.get_category_display }}
+                <span class="articles-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        فضای دانش و اندیشه
+                    {% else %}
+                        PERSONAL KNOWLEDGE SPACE
+                    {% endif %}
                 </span>
 
+                <h1>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        ایده‌هایی که
+                        <span>تأثیر می‌آفرینند.</span>
+                    {% else %}
+                        Ideas That
+                        <span>Create Impact.</span>
+                    {% endif %}
+                </h1>
 
-                <h3>
-                    {{ article.title }}
-                </h3>
+                <p class="articles-hero-text">
+                    {% if LANGUAGE_CODE == "fa" %}
+                        مجموعه‌ای از اندیشه‌ها، تجربه‌ها، آموزش‌ها و یافته‌های من در زمینه فناوری، برنامه‌نویسی و هوش مصنوعی.
+                    {% else %}
+                        A collection of my thoughts, experiences, tutorials, and discoveries in technology, programming, and artificial intelligence.
+                    {% endif %}
+                </p>
+
+                <div class="articles-hero-bottom">
+                    <div class="articles-hero-indicator">
+                        <span class="indicator-dot"></span>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            دانش و اندیشه‌هایم را کاوش کنید
+                        {% else %}
+                            Explore my knowledge
+                        {% endif %}
+                    </div>
+
+                    <span class="articles-hero-index">
+                        01 / ARTICLES
+                    </span>
+                </div>
+            </div>
+
+            <div class="articles-hero-visual">
+                <div class="articles-visual-ring ring-one"></div>
+                <div class="articles-visual-ring ring-two"></div>
+
+                <div class="articles-visual-core">
+                    <span class="visual-symbol">✦</span>
+                    <span class="visual-caption">THINK · WRITE · SHARE</span>
+                </div>
+
+                <span class="visual-floating visual-floating-one">01</span>
+                <span class="visual-floating visual-floating-two">IDEAS</span>
+                <span class="visual-floating visual-floating-three">∞</span>
+            </div>
+        </div>
+
+        <div class="articles-hero-bottom-line"></div>
+    </section>
 
 
-                {% if article.excerpt %}
+    <!-- Personal Articles -->
+    <section class="personal-articles-section">
+        <div class="container">
+
+            <div class="articles-section-heading">
+                <div>
+                    <span class="articles-section-label">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            مجموعه دانش و آموخته‌های من
+                        {% else %}
+                            MY KNOWLEDGE COLLECTION
+                        {% endif %}
+                    </span>
+
+                    <h2>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            تازه‌ترین
+                            <span>مقالات</span>
+                        {% else %}
+                            Latest
+                            <span>Articles</span>
+                        {% endif %}
+                    </h2>
 
                     <p>
-                        {{ article.excerpt }}
+                        {% if LANGUAGE_CODE == "fa" %}
+                            اندیشه‌ها، درس‌ها و ایده‌هایی که در مسیر یادگیری و توسعه گردآوری کرده‌ام.
+                        {% else %}
+                            Thoughts, lessons, and ideas collected through my learning and development journey.
+                        {% endif %}
                     </p>
+                </div>
 
+                <div class="articles-heading-decoration">
+                    <span>✳</span>
+                    <span>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            نوشته‌های من
+                        {% else %}
+                            MY WRITINGS
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="articles-grid">
+
+                {% for article in articles %}
+
+                <article class="article-card">
+
+                    <div class="article-cover">
+                        {% if article.cover %}
+                            <img
+                                src="{{ article.cover.url }}"
+                                alt="{{ article.display_title }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        {% else %}
+                            <div class="article-cover-placeholder">
+                                <span>✦</span>
+                                <small>IDEA / {{ forloop.counter|stringformat:"02d" }}</small>
+                            </div>
+                        {% endif %}
+
+                        <div class="article-cover-overlay"></div>
+
+                        <span class="article-card-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+                    </div>
+
+                    <div class="article-content">
+
+                        <div class="article-card-top">
+                            <span class="article-category">
+                                {{ article.get_category_display }}
+                            </span>
+
+                            <span class="article-date">
+                                {% if article.published_at %}
+                                    {{ article.published_at|date:"Y" }}
+                                {% else %}
+                                    {{ article.created_at|date:"Y" }}
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <h3>{{ article.display_title }}</h3>
+
+                        {% if article.display_excerpt %}
+                            <p>{{ article.display_excerpt }}</p>
+                        {% endif %}
+
+                        <div class="article-card-footer">
+    <a href="{% url 'article_details' article.display_slug %}" class="article-action">
+        <span>
+            {% if LANGUAGE_CODE == "fa" %}مطالعه مقاله{% else %}Read Article{% endif %}
+        </span>
+        <span class="article-action-icon">↗</span>
+    </a>
+
+    {% if user.is_authenticated %}
+
+        {% if article.is_saved %}
+            <span class="article-save-button is-saved">
+                {% if LANGUAGE_CODE == "fa" %}
+                    ✓ ذخیره‌شده
+                {% else %}
+                    ✓ Saved
                 {% endif %}
+            </span>
+        {% else %}
+            <form method="post"
+                  action="{% url 'accounts:save_item' 'article' article.id %}"
+                  class="article-save-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
 
-
-                <div class="article-meta">
-
-                    {% if article.published_at %}
-
-                        <span>
-                            📅 {{ article.published_at|date:"Y" }}
-                        </span>
-
+                <button type="submit" class="article-save-button">
+                    {% if LANGUAGE_CODE == "fa" %}
+                        ♡ ذخیره
                     {% else %}
-
-                        <span>
-                            📅 {{ article.created_at|date:"Y" }}
-                        </span>
-
+                        ♡ Save
                     {% endif %}
+                </button>
+            </form>
+        {% endif %}
+
+    {% else %}
+        <a href="{% url 'accounts:login' %}" class="article-save-button">
+            {% if LANGUAGE_CODE == "fa" %}
+                ♡ ورود برای ذخیره
+            {% else %}
+                ♡ Sign in to save
+            {% endif %}
+        </a>
+    {% endif %}
+
+    <span class="article-footer-mark">RS.</span>
+</div>
+
+                    </div>
+                </article>
+
+                {% empty %}
+
+                <div class="articles-empty-state">
+                    <div class="empty-state-icon">✧</div>
+
+                    <h3>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            داستان از اینجا آغاز می‌شود
+                        {% else %}
+                            The Story Starts Here
+                        {% endif %}
+                    </h3>
+
+                    <p>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            هنوز مقاله‌ای منتشر نشده است. به‌زودی ایده‌ها و مطالب تازه در اینجا قرار خواهند گرفت.
+                        {% else %}
+                            No articles have been published yet. New ideas and knowledge will appear here soon.
+                        {% endif %}
+                    </p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Personal Writing Philosophy -->
+    <section class="articles-philosophy">
+        <div class="container">
+            <div class="articles-philosophy-inner">
+
+                <div class="philosophy-symbol">“</div>
+
+                <div class="philosophy-content">
+
+                    <span>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            فلسفه شخصی من
+                        {% else %}
+                            A PERSONAL PHILOSOPHY
+                        {% endif %}
+                    </span>
+
+                    <h2>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            دانش زمانی ارزشمندتر می‌شود که
+                            <em>آن را با دیگران به اشتراک بگذاریم.</em>
+                        {% else %}
+                            Knowledge becomes more valuable when
+                            <em>we share it.</em>
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            هر مقاله فرصتی است برای یادگیری چیزی تازه، ثبت یک تجربه و در دسترس قرار دادن دانش برای دیگران.
+                        {% else %}
+                            Every article is an opportunity to learn something new, document an experience, and make knowledge accessible to others.
+                        {% endif %}
+                    </p>
 
                 </div>
 
-
-                <a
-                    href="{% url 'article_details' article.slug %}"
-                    class="article-action"
-                >
-                    {% trans "Read Article" %} →
-                </a>
+                <div class="philosophy-decoration">✳</div>
 
             </div>
-
-        </article>
-
-    {% empty %}
-
-        <p class="no-articles">
-            {% trans "No articles available yet." %}
-        </p>
-
-    {% endfor %}
-
-</div>
         </div>
-    </div>
-</section>
+    </section>
 
 
-<section class="article-categories">
+    <!-- Future Community Preview -->
+    <section class="articles-community-preview">
+        <div class="container">
+            <div class="community-preview-inner">
 
-    <div class="container">
+                <div class="community-preview-content">
 
-        <div class="section-header">
-            <h2>{% trans "Categories" %}</h2>
+                    <span class="articles-section-label">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            فراتر از مجموعه شخصی من
+                        {% else %}
+                            BEYOND MY PERSONAL COLLECTION
+                        {% endif %}
+                    </span>
 
-            <p>
-                {% trans "Browse articles by topic." %}
-            </p>
+                    <h2>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            فضایی برای
+                            <span>اندیشه‌های همه</span>
+                        {% else %}
+                            A Space for
+                            <span>Everyone's Ideas.</span>
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            ایجاد یک فضای اجتماعی مستقل، بخشی از چشم‌انداز آینده این پلتفرم است؛ جایی که نویسندگان، توسعه‌دهندگان و علاقه‌مندان به یادگیری بتوانند پروفایل بسازند و دانش خود را با دیگران به اشتراک بگذارند.
+                        {% else %}
+                            A separate community space is part of the future vision of this platform — where writers, developers, and learners can create profiles and share their own knowledge.
+                        {% endif %}
+                    </p>
+
+                    <span class="community-preview-status">
+                        <span></span>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            فضای اجتماعی — در مرحله‌ای از توسعه آینده
+                        {% else %}
+                            Community space — coming in a future phase
+                        {% endif %}
+                    </span>
+
+                </div>
+
+                <div class="community-preview-visual">
+                    <div class="community-orbit orbit-a"></div>
+                    <div class="community-orbit orbit-b"></div>
+                    <div class="community-orbit-center">✦</div>
+                    <span class="community-node node-a">01</span>
+                    <span class="community-node node-b">02</span>
+                    <span class="community-node node-c">03</span>
+                </div>
+
+            </div>
         </div>
+    </section>
 
-        <div class="categories-grid">
-
-            <span><a href="#">Python</a></span>
-            <span><a href="#">HTML</a></span>
-            <span><a href="#">CSS</a></span>
-            <span><a href="#">JavaScript</a></span>
-            <span><a href="#">Git</a></span>
-            <span><a href="#">Django</a></span>
-            <span><a href="#">AI</a></span>
-            <span><a href="#">Programming</a></span>
-            <span><a href="#">Career</a></span>
-            <span><a href="#">Technology</a></span>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="popular-topics">
-
-    <div class="container">
-
-        <div class="section-header">
-            <h2>{% trans "Popular Topics" %}</h2>
-        </div>
-
-        <div class="topics">
-
-            <span><a href="#">Python</a></span>
-            <span><a href="#">HTML</a></span>
-            <span><a href="#">CSS</a></span>
-            <span><a href="#">JavaScript</a></span>
-            <span><a href="#">Git</a></span>
-            <span><a href="#">Django</a></span>
-            <span><a href="#">AI</a></span>
-            <span><a href="#">Programming</a></span>
-            <span><a href="#">Career</a></span>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="newsletter">
-
-    <div class="container">
-
-        <h2>{% trans "Stay Updated" %}</h2>
-
-        <p>
-            {% trans "Subscribe to receive my latest articles and tutorials." %}
-        </p>
-
-        <form>
-
-            <input
-                type="email"
-                placeholder="{% trans 'Your Email' %}"
-            >
-
-            <button class="btn btn-primary" type="submit">
-                {% trans "Subscribe" %}
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-
-<section class="projects-cta">
-
-    <div class="container">
-
-        <h2>
-            {% trans "Interested in Working Together?" %}
-        </h2>
-
-        <p>
-            {% trans "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software." %}
-        </p>
-
-        <div class="cta-buttons">
-
-            <a
-                href="{% url 'contact' %}"
-                class="btn btn-primary"
-            >
-                {% trans "Contact Me" %}
-            </a>
-
-            <a
-                href="{% url 'resume' %}"
-                class="btn btn-secondary"
-            >
-                {% trans "View Resume" %}
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
 </main>
-<!-- =========================
-     Footer
-========================= -->
-<footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-grid">
 
 
-            <!-- About -->
-            <div class="footer-column">
+<link rel="stylesheet" href="{% static 'site/css/articles.css' %}">
 
-                <h3>
-                    Rohullah Sadat
-                </h3>
-
-                <p>
-                    {% trans "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products." %}
-                </p>
-
-            </div>
-
-
-            <!-- Quick Links -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Quick Links" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a href="{% url 'home' %}">
-                            {% trans "Home" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'about' %}">
-                            {% trans "About" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'projects' %}">
-                            {% trans "Projects" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'books' %}">
-                            {% trans "Books" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'articles' %}">
-                            {% trans "Articles" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'gallery' %}">
-                            {% trans "Gallery" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'resume' %}">
-                            {% trans "Resume" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'contact' %}">
-                            {% trans "Contact" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Resources -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Resources" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a
-                            href="https://github.com/rohullahsadat1997"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/rohullah-sadat-524424236"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="mailto:rohullahsadat1997@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            {% trans "Email" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-                            download
-                        >
-                            <i class="fas fa-file-pdf"></i>
-                            {% trans "Download Resume" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Contact -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Contact" %}
-                </h3>
-
-                <p>
-                    <a href="mailto:rohullahsadat1997@gmail.com">
-                        {% trans "Email Me" %}
-                    </a>
-                </p>
-
-                <p>
-                    {% trans "Available for Freelance" %}
-                </p>
-
-                <p>
-                    {% trans "Open to Collaboration" %}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 Rohullah Sadat.
-                {% trans "All Rights Reserved." %}
-            </p>
-
-            <p>
-                {% trans "Built with ❤️ using HTML, CSS &amp; JavaScript." %}
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
-<!-- =========================
-     Back To Top
-========================= -->
+<!-- Back To Top -->
 <button
     class="back-to-top"
     type="button"
-    aria-label="{% trans 'Back to top' %}"
+    aria-label="{% if LANGUAGE_CODE == 'fa' %}بازگشت به بالا{% else %}Back to top{% endif %}"
 >
     <i class="fas fa-arrow-up"></i>
 </button>
 
 {% endblock %}
+
+
+
 

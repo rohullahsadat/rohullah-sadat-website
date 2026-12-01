@@ -1,7 +1,18 @@
+
 .env
 venv/
 __pycache__/
 *.pyc
+
 db.sqlite3
-staticfiles/
+db.sqlite3.backup*
+*.sqlite3.backup*
 data_backup.json
+
+staticfiles/
+
+# Private account uploads
+media/accounts/
+
+# Local backup folders
+backup-before-accounts-2026-11-16/

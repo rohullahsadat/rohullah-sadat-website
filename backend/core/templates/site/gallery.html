@@ -31,545 +31,661 @@ Explore the professional gallery of Rohullah Sadat, featuring projects, technolo
     <div id="scroll-progress"></div>
 
 
+
+
+<main class="cinema-gallery">
+
     <!-- =========================
-         HEADER
+         PART 01 — CINEMATIC HERO
     ========================== -->
 
-    <header class="header">
+    <section class="cinema-hero">
+
+        <div class="cinema-hero-background">
+            <div class="cinema-hero-orb"></div>
+            <div class="cinema-hero-grid"></div>
+            <div class="cinema-hero-noise"></div>
+        </div>
+
+        <div class="container cinema-hero-container">
+
+            <div class="cinema-hero-content">
+
+                <span class="cinema-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        سفری در قاب تصاویر
+                    {% else %}
+                        THE VISUAL JOURNEY
+                    {% endif %}
+                </span>
+
+                <h1>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        زندگی از دریچه
+                        <span>نگاه من.</span>
+                    {% else %}
+                        Life Through
+                        <span>My Lens.</span>
+                    {% endif %}
+                </h1>
+
+                <p class="cinema-hero-description">
+                    {% if LANGUAGE_CODE == "fa" %}
+                        مجموعه‌ای تصویری و سینمایی از لحظه‌ها، ایده‌ها، خلاقیت‌ها، فناوری، دستاوردها و خاطرات من.
+                    {% else %}
+                        A cinematic collection of moments, ideas, creativity, technology, achievements and memories.
+                    {% endif %}
+                </p>
+
+                <div class="cinema-hero-actions">
+
+                    <a href="#cinema-collection" class="cinema-primary-button">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            گشت‌وگذار در گالری
+                        {% else %}
+                            Explore Gallery
+                        {% endif %}
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+
+                    <span class="cinema-hero-caption">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            هر قاب، روایت یک داستان
+                        {% else %}
+                            A STORY IN EVERY FRAME
+                        {% endif %}
+                    </span>
+
+                </div>
+
+                <div class="cinema-hero-stats">
+
+                    <div class="cinema-stat">
+                        <strong data-gallery-count>
+                            {{ gallery_images|length }}
+                        </strong>
+                        <span>
+                            {% if LANGUAGE_CODE == "fa" %}
+                                تصاویر
+                            {% else %}
+                                Photographs
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="cinema-stat-divider"></div>
+
+                    <div class="cinema-stat">
+                        <strong>{{ gallery_videos|length }}</strong>
+                        <span>
+                            {% if LANGUAGE_CODE == "fa" %}
+                                ویدیوها
+                            {% else %}
+                                Videos
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="cinema-stat-divider"></div>
+
+                    <div class="cinema-stat">
+                        <strong>∞</strong>
+                        <span>
+                            {% if LANGUAGE_CODE == "fa" %}
+                                خاطرات
+                            {% else %}
+                                Memories
+                            {% endif %}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="cinema-hero-visual">
+
+                <div class="cinema-hero-frame cinema-frame-back"></div>
+
+                <div class="cinema-hero-frame cinema-frame-main">
+
+                    <div class="cinema-hero-placeholder">
+                        <i class="fas fa-camera-retro"></i>
+                        <span>
+                            {% if LANGUAGE_CODE == "fa" %}
+                                روایت‌های تصویری
+                            {% else %}
+                                VISUAL STORIES
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="cinema-frame-overlay">
+                        <span>ROHULLAH SADAT</span>
+                        <span>01 / 01</span>
+                    </div>
+
+                </div>
+
+                <div class="cinema-floating-label">
+                    <i class="fas fa-sparkles"></i>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        خلاقیت در حرکت
+                    {% else %}
+                        CREATIVITY IN MOTION
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="cinema-scroll-indicator">
+            <span>
+                {% if LANGUAGE_CODE == "fa" %}
+                    برای کاوش، به پایین بروید
+                {% else %}
+                    SCROLL TO EXPLORE
+                {% endif %}
+            </span>
+            <i class="fas fa-arrow-down"></i>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PART 02 — COLLECTION FILTER
+    ========================== -->
+
+    <section class="cinema-navigation" id="cinema-collection">
 
         <div class="container">
 
-            <a href="{% url 'home' %}" class="logo">
-                Rohullah Sadat
-            </a>
+            <div class="cinema-section-intro">
 
-
-            <nav class="navbar">
-
-                <ul class="nav-list">
-
-                    <li>
-                        <a href="{% url 'home' %}">
-                            Home
-                        </a>
-                    </li>
-
-                    <li>
-                      <a href="{% url 'home' %}">
-        {% trans "Home" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'about' %}">
-        {% trans "About" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'projects' %}">
-        {% trans "Projects" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'books' %}">
-        {% trans "Books" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'articles' %}">
-        {% trans "Articles" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'gallery' %}">
-        {% trans "Gallery" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'resume' %}">
-        {% trans "Resume" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'contact' %}">
-        {% trans "Contact" %}
-    </a>
-                    </li>
-
-                </ul>
-
-            </nav>
-
-            {% include "site/partials/language_switcher.html" %}
-            <!-- Mobile Menu -->
-            <button
-                class="menu-toggle"
-                aria-label="Open Menu"
-                type="button"
-            >
-                <i class="fas fa-bars"></i>
-            </button>
-
-
-            <!-- Theme Toggle -->
-            <button
-                class="theme-toggle"
-                type="button"
-                aria-label="Toggle dark mode"
-            >
-                🌙
-            </button>
-
-        </div>
-
-    </header>
-
-
-
-    <main>
-
-<!-- ========================= 
-     HERO 
-========================== -->
-
-<section class="gallery-hero">
-
-    <div class="container">
-
-        <p class="section-tag">
-            {% trans "Gallery" %}
-        </p>
-
-        <h1>
-            {% trans "My Journey in Pictures" %}
-        </h1>
-
-        <p class="gallery-hero-text">
-            {% trans "A visual collection of my projects, certificates, coding journey, events, achievements, and future milestones." %}
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- ========================= 
-     GALLERY FILTER 
-========================== -->
-
-<section class="gallery-filter">
-
-    <div class="container">
-
-        <button 
-            class="gallery-btn active" 
-            data-filter="all" 
-            type="button" 
-        > 
-            {% trans "All" %}
-        </button> 
-
-        <button 
-            class="gallery-btn" 
-            data-filter="projects" 
-            type="button" 
-        > 
-            {% trans "Projects" %}
-        </button> 
-
-        <button 
-            class="gallery-btn" 
-            data-filter="programming" 
-            type="button" 
-        > 
-            {% trans "Programming" %}
-        </button> 
-
-        <button 
-            class="gallery-btn" 
-            data-filter="education" 
-            type="button" 
-        > 
-            {% trans "Education" %}
-        </button> 
-
-        <button 
-            class="gallery-btn" 
-            data-filter="technology" 
-            type="button" 
-        > 
-            {% trans "Technology" %}
-        </button> 
-
-        <button 
-            class="gallery-btn" 
-            data-filter="events" 
-            type="button" 
-        > 
-            {% trans "Events" %}
-        </button> 
-
-        <button 
-            class="gallery-btn" 
-            data-filter="videos" 
-            type="button" 
-        > 
-            {% trans "Videos" %}
-        </button> 
-
-        <button 
-            class="gallery-btn" 
-            data-filter="certificates" 
-            type="button" 
-        > 
-            {% trans "Certificates" %}
-        </button> 
-
-    </div>
-
-</section>
-
-
-<!-- ========================= 
-     GALLERY 
-========================== -->
-
-<section class="gallery-grid-section">
-
-    <div class="container">
-
-        <div class="section-header"> 
-            <h2>{% trans "Gallery" %}</h2> 
-
-            <p> 
-                {% trans "A collection of moments from my projects, learning journey, events, and technology work." %}
-            </p> 
-        </div>
-
-
-        <div class="gallery-grid">
-
-            {% for gallery_image in gallery_images %}
-
-                <article 
-                    class="gallery-card" 
-                    data-category="{{ gallery_image.category }}" 
-                >
-
-                    <div class="gallery-image">
-
-                        <img 
-                            src="{{ gallery_image.image.url }}" 
-                            alt="{{ gallery_image.title|default:'Gallery image' }}" 
-                            loading="lazy" 
-                            decoding="async" 
-                        >
-
-                    </div>
-
-
-                    <div class="gallery-overlay">
-
-                        {% if gallery_image.title %}
-
-                            <h3>
-                                {{ gallery_image.title }}
-                            </h3>
-
+                <div>
+                    <span class="cinema-section-kicker">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            لحظه‌های برگزیده
+                        {% else %}
+                            CURATED MOMENTS
                         {% endif %}
+                    </span>
 
-
-                        <span class="gallery-category">
-                            {{ gallery_image.get_category_display }}
-                        </span>
-
-
-                        {% if gallery_image.description %}
-
-                            <p>
-                                {{ gallery_image.description }}
-                            </p>
-
+                    <h2>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            مجموعه را کاوش کنید
+                        {% else %}
+                            Explore the Collection
                         {% endif %}
+                    </h2>
+                </div>
 
-                    </div>
+                <p>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        هر تصویر، داستان متفاوتی را روایت می‌کند.
+                    {% else %}
+                        Every picture tells a different story.
+                    {% endif %}
+                </p>
 
-                </article>
+            </div>
 
+            <div class="cinema-filter-wrapper">
 
-            {% empty %}
+                <div class="cinema-filter-list"
+                     role="group"
+                     aria-label="{% if LANGUAGE_CODE == 'fa' %}دسته‌بندی‌های گالری{% else %}Gallery categories{% endif %}">
 
-                <div class="empty-gallery">
+                    <button type="button"
+                            class="cinema-filter active"
+                            data-gallery-filter="all"
+                            aria-pressed="true">
+                        {% if LANGUAGE_CODE == "fa" %}همه تصاویر{% else %}All Moments{% endif %}
+                    </button>
 
-                    <p>
-                        {% trans "No gallery images available yet." %}
-                    </p>
+                    <button type="button"
+                            class="cinema-filter"
+                            data-gallery-filter="projects"
+                            aria-pressed="false">
+                        {% if LANGUAGE_CODE == "fa" %}پروژه‌ها{% else %}Projects{% endif %}
+                    </button>
+
+                    <button type="button"
+                            class="cinema-filter"
+                            data-gallery-filter="programming"
+                            aria-pressed="false">
+                        {% if LANGUAGE_CODE == "fa" %}برنامه‌نویسی{% else %}Programming{% endif %}
+                    </button>
+
+                    <button type="button"
+                            class="cinema-filter"
+                            data-gallery-filter="education"
+                            aria-pressed="false">
+                        {% if LANGUAGE_CODE == "fa" %}آموزش{% else %}Education{% endif %}
+                    </button>
+
+                    <button type="button"
+                            class="cinema-filter"
+                            data-gallery-filter="technology"
+                            aria-pressed="false">
+                        {% if LANGUAGE_CODE == "fa" %}فناوری{% else %}Technology{% endif %}
+                    </button>
+
+                    <button type="button"
+                            class="cinema-filter"
+                            data-gallery-filter="events"
+                            aria-pressed="false">
+                        {% if LANGUAGE_CODE == "fa" %}رویدادها{% else %}Events{% endif %}
+                    </button>
+
+                    <button type="button"
+                            class="cinema-filter"
+                            data-gallery-filter="videos"
+                            aria-pressed="false">
+                        {% if LANGUAGE_CODE == "fa" %}ویدیوها{% else %}Videos{% endif %}
+                    </button>
+
+                    <button type="button"
+                            class="cinema-filter"
+                            data-gallery-filter="certificates"
+                            aria-pressed="false">
+                        {% if LANGUAGE_CODE == "fa" %}گواهینامه‌ها{% else %}Certificates{% endif %}
+                    </button>
 
                 </div>
 
-            {% endfor %}
+                <div class="cinema-filter-result">
+                    <span>
+                        {% if LANGUAGE_CODE == "fa" %}نمایش{% else %}SHOWING{% endif %}
+                    </span>
+
+                    <strong data-gallery-visible-count>
+                        {{ gallery_images|length|add:gallery_videos|length }}
+                    </strong>
+
+                    <span>
+                        {% if LANGUAGE_CODE == "fa" %}مورد{% else %}ITEMS{% endif %}
+                    </span>
+                </div>
+
+            </div>
 
         </div>
 
-    </div>
-
-</section>
+    </section>
 
 
-<!-- ========================= 
-     VIDEOS 
-========================== -->
 
-<section 
-    class="video-gallery " 
-    data-category="videos" 
->
+    <!-- =========================
+         PART 03 — PHOTO GALLERY
+    ========================== -->
 
-    <div class="container">
+    <section class="cinema-photos">
 
-        <div class="section-header">
+        <div class="container">
 
-            <h2>
-                {% trans "Videos" %}
-            </h2>
+            <div class="cinema-section-heading">
 
-            <p>
-                {% trans "A collection of development and portfolio videos." %}
-            </p>
+                <div>
+                    <span class="cinema-section-kicker">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            هنر عکاسی
+                        {% else %}
+                            THE PHOTOGRAPHY
+                        {% endif %}
+                    </span>
 
-        </div>
+                    <h2>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            لحظه‌های ثبت‌شده
+                        {% else %}
+                            Captured Moments
+                        {% endif %}
+                    </h2>
+                </div>
 
+                <p>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        آرشیوی تصویری از مسیر زندگی، فعالیت‌ها و الهام‌های من.
+                    {% else %}
+                        A visual archive of my journey, work and inspiration.
+                    {% endif %}
+                </p>
 
-        <div class="video-grid">
+            </div>
 
-    {% for gallery_video in gallery_videos %}
+            <div class="cinema-photo-grid" data-gallery-grid>
 
-        <article 
-            class="video-card" 
-            data-category="videos" 
-        >
+                {% for gallery_image in gallery_images %}
 
-            <video 
-                controls 
-                preload="metadata" 
-            >
+                    <article class="cinema-photo-card"
+                             data-gallery-item
+                             data-category="{{ gallery_image.category|lower }}">
 
-                <source 
-                    src="{{ gallery_video.video.url }}" 
-                >
+                        <button type="button"
+                                class="cinema-photo-open"
+                                data-lightbox-open
+                                data-image="{{ gallery_image.image.url }}"
+                                data-title="{{ gallery_image.display_title|default:'' }}"
+                                data-description="{{ gallery_image.display_description|default:'' }}"
+                                aria-label="{% if LANGUAGE_CODE == 'fa' %}باز کردن تصویر{% else %}Open image{% endif %}">
 
-                {% trans "Your browser does not support the video element." %}
+                            <div class="cinema-photo-media">
 
-            </video>
+                                <img
+                                    src="{{ gallery_image.image.url }}"
+                                    alt="{{ gallery_image.display_title|default:'Gallery image' }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
 
+                                <span class="cinema-photo-number">
+                                    {{ forloop.counter|stringformat:"02d" }}
+                                </span>
 
-            {% if gallery_video.title or gallery_video.description %}
+                                <span class="cinema-photo-zoom">
+                                    <i class="fas fa-expand"></i>
+                                </span>
 
-                <div class="video-content">
+                                <span class="cinema-photo-gradient"></span>
 
-                    {% if gallery_video.title %}
+                            </div>
+
+                            <div class="cinema-photo-info">
+
+                                <div>
+                                    {% if gallery_image.display_title %}
+                                        <h3>{{ gallery_image.display_title }}</h3>
+                                    {% endif %}
+
+                                    <span class="cinema-photo-category">
+                                        {{ gallery_image.get_category_display }}
+                                    </span>
+                                </div>
+
+                                <span class="cinema-photo-arrow">
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </span>
+
+                            </div>
+
+                        </button>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="cinema-empty-state">
+                        <i class="fas fa-images"></i>
+
                         <h3>
-                            {{ gallery_video.title }}
+                            {% if LANGUAGE_CODE == "fa" %}
+                                گالری در انتظار روایت‌های تازه است.
+                            {% else %}
+                                The gallery is waiting for stories.
+                            {% endif %}
                         </h3>
-                    {% endif %}
 
-
-                    {% if gallery_video.description %}
                         <p>
-                            {{ gallery_video.description }}
+                            {% if LANGUAGE_CODE == "fa" %}
+                                تصاویر تازه به‌زودی در اینجا قرار خواهند گرفت.
+                            {% else %}
+                                New photographs will appear here soon.
+                            {% endif %}
                         </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="cinema-no-results" data-gallery-no-results hidden>
+                <i class="fas fa-search"></i>
+
+                <p>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        موردی در این دسته‌بندی پیدا نشد.
+                    {% else %}
+                        No items found in this category.
                     {% endif %}
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PART 04 — VIDEO CINEMA
+    ========================== -->
+
+    <section class="cinema-videos" data-gallery-video-section>
+
+        <div class="container">
+
+            <div class="cinema-section-heading">
+
+                <div>
+                    <span class="cinema-section-kicker">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            حرکت و روایت‌ها
+                        {% else %}
+                            MOTION & STORIES
+                        {% endif %}
+                    </span>
+
+                    <h2>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            فراتر از قاب تصویر
+                        {% else %}
+                            Beyond the Frame
+                        {% endif %}
+                    </h2>
+                </div>
+
+                <p>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        بعضی لحظه‌ها شایسته حرکت‌اند، نه فقط دیده شدن.
+                    {% else %}
+                        Some moments deserve to move, not just be seen.
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <div class="cinema-video-grid">
+
+                {% for gallery_video in gallery_videos %}
+
+                    <article class="cinema-video-card"
+                             data-gallery-item
+                             data-category="videos">
+
+                        <div class="cinema-video-screen">
+
+                            <video controls preload="metadata">
+                                <source src="{{ gallery_video.video.url }}">
+                                {% if LANGUAGE_CODE == "fa" %}
+                                    مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+                                {% else %}
+                                    Your browser does not support the video element.
+                                {% endif %}
+                            </video>
+
+                            <span class="cinema-video-label">
+                                <i class="fas fa-film"></i>
+                                {% if LANGUAGE_CODE == "fa" %}
+                                    ویدیوی سینمایی
+                                {% else %}
+                                    CINEMATIC VIDEO
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+                        {% if gallery_video.title or gallery_video.description %}
+
+                            <div class="cinema-video-info">
+
+                                {% if gallery_video.display_title %}
+                                    <h3>{{ gallery_video.display_title }}</h3>
+                                {% endif %}
+
+                                {% if gallery_video.display_description %}
+                                    <p>{{ gallery_video.display_description }}</p>
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="cinema-video-empty">
+                        <i class="fas fa-video"></i>
+
+                        <p>
+                            {% if LANGUAGE_CODE == "fa" %}
+                                روایت‌های تصویری تازه به‌زودی منتشر خواهند شد.
+                            {% else %}
+                                New visual stories are coming soon.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PART 07 — CINEMATIC CTA
+    ========================== -->
+
+    <section class="cinema-final-cta">
+
+        <div class="container">
+
+            <div class="cinema-cta-content">
+
+                <span class="cinema-section-kicker">
+                    {% if LANGUAGE_CODE == "fa" %}
+                        فصل بعدی
+                    {% else %}
+                        THE NEXT CHAPTER
+                    {% endif %}
+                </span>
+
+                <h2>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        هر داستان بزرگی
+                        <span>با یک ایده آغاز می‌شود.</span>
+                    {% else %}
+                        Every Great Story
+                        <span>Starts With an Idea.</span>
+                    {% endif %}
+                </h2>
+
+                <p>
+                    {% if LANGUAGE_CODE == "fa" %}
+                        بیایید با هم چیزی ارزشمند، ماندگار و فوق‌العاده خلق کنیم.
+                    {% else %}
+                        Let's create something meaningful, memorable and extraordinary together.
+                    {% endif %}
+                </p>
+
+                <div class="cinema-cta-actions">
+
+                    <a href="{% url 'contact' %}" class="cinema-primary-button">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            با من در ارتباط باشید
+                        {% else %}
+                            Let's Connect
+                        {% endif %}
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'resume' %}" class="cinema-secondary-button">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            مشاهده رزومه من
+                        {% else %}
+                            Explore My Resume
+                        {% endif %}
+                    </a>
 
                 </div>
 
-            {% endif %}
-
-        </article>
-
-    {% empty %}
-
-        <p class="empty-gallery">
-            {% trans "No videos available yet." %}
-        </p>
-
-    {% endfor %}
-
-</div>
-    </div>
-
-</section>
-
-
-<!-- ========================= 
-     CERTIFICATES 
-========================== -->
-
-<section class="gallery-certificates ">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Certificates" %}
-            </h2>
-
-            <p>
-                {% trans "Certificates and achievements from my learning journey." %}
-            </p>
+            </div>
 
         </div>
 
+    </section>
 
-        <div class="gallery-grid">
 
-            Add certificate cards here later.
-            Example:
+    <!-- =========================
+         CINEMATIC LIGHTBOX
+    ========================== -->
 
-            <article 
-                class="gallery-card" 
-                data-category="certificates" 
-            >
+    <div class="cinema-lightbox"
+         data-gallery-lightbox
+         aria-hidden="true"
+         role="dialog"
+         aria-modal="true"
+         aria-label="{% if LANGUAGE_CODE == 'fa' %}نمایشگر تصاویر{% else %}Image viewer{% endif %}">
 
-                <img 
-                    src="{% static 'site/images/frontend certificate.png' %}" 
-                    alt="{% trans 'Frontend Certificate' %}" 
-                    loading="lazy" 
-                    decoding="async" 
-                >
+        <button type="button"
+                class="cinema-lightbox-close"
+                data-lightbox-close
+                aria-label="{% if LANGUAGE_CODE == 'fa' %}بستن نمایشگر تصویر{% else %}Close image viewer{% endif %}">
+            <i class="fas fa-times"></i>
+        </button>
 
-                <div class="gallery-overlay">
+        <button type="button"
+                class="cinema-lightbox-prev"
+                data-lightbox-prev
+                aria-label="{% if LANGUAGE_CODE == 'fa' %}تصویر قبلی{% else %}Previous image{% endif %}">
+            <i class="fas fa-chevron-left"></i>
+        </button>
 
-                    <h3>
-                        {% trans "Frontend Certificate" %}
-                    </h3>
+        <div class="cinema-lightbox-content">
 
-                    <p>
-                        Meta Front-End Developer
-                    </p>
+            <img src=""
+                 alt=""
+                 data-lightbox-image>
 
-                </div>
-
-            </article>
+            <div class="cinema-lightbox-caption">
+                <h3 data-lightbox-title></h3>
+                <p data-lightbox-description></p>
+            </div>
 
         </div>
+
+        <button type="button"
+                class="cinema-lightbox-next"
+                data-lightbox-next
+                aria-label="{% if LANGUAGE_CODE == 'fa' %}تصویر بعدی{% else %}Next image{% endif %}">
+            <i class="fas fa-chevron-right"></i>
+        </button>
 
     </div>
 
-</section>
-
-
-<!-- ========================= 
-     BEHIND THE SCENES 
-========================== -->
-
-<!-- ========================= 
-     BEHIND THE SCENES 
-========================== -->
-
-<section class="behind-scenes">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Behind the Scenes" %}
-            </h2>
-
-            <p>
-                {% trans "Photos from coding sessions, workspaces, learning, books, and my development process." %}
-            </p>
-
-        </div>
-
-
-        <div class="gallery-grid">
-
-            <article 
-                class="gallery-card" 
-                data-category="events" 
-            >
-
-                <img 
-                   src="{% static 'site/images/personal-website(1).png' %}"
-                    alt="Rohullah Sadat coding workspace" 
-                    loading="lazy" 
-                    decoding="async" 
-                >
-
-                <div class="gallery-overlay">
-
-                    <h3>
-                        {% trans "Coding Workspace" %}
-                    </h3>
-
-                    <p>
-                        {% trans "Behind the scenes" %}
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-        
-<!-- =========================
-     Projects CTA
-========================= -->
-<section class="projects-cta">
-
-    <div class="container">
-
-        <h2>
-            {% trans "Let's Build Something Great Together" %}
-        </h2>
-
-        <p>
-            {% trans "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software." %}
-        </p>
-
-
-        <div class="cta-buttons">
-
-            <a
-                href="{% url 'contact' %}"
-                class="btn btn-primary"
-            >
-                {% trans "Contact Me" %}
-            </a>
-
-            <a
-                href="{% url 'resume' %}"
-                class="btn btn-secondary"
-            >
-                {% trans "View Resume" %}
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-    </main>
+</main>
 
 
 
-
-
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'site/css/gallery.css' %}">
+{% endblock %}
 
     <!-- Back To Top -->
 
@@ -633,7 +749,9 @@ Explore the professional gallery of Rohullah Sadat, featuring projects, technolo
     <!-- JavaScript -->
 
  
-
+{% block extra_js %}
+<script src="{% static 'site/js/gallery.js' %}" defer></script>
+{% endblock %}
 </body>
 </html>
 {% endblock %}

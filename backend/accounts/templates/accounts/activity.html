@@ -1,0 +1,92 @@
+
+{% extends "accounts/base_accounts.html" %}
+{% load static i18n %}
+
+{% block account_title %}{% trans "Account Activity" %}{% endblock %}
+
+{% block account_extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/activity.css' %}">
+{% endblock %}
+
+{% block account_content %}
+
+<div class="account-activity-page">
+
+    <header class="activity-header">
+        <div>
+            <span class="activity-eyebrow">{% trans "ACCOUNT SECURITY" %}</span>
+            <h1>{% trans "Account Activity" %}</h1>
+            <p>{% trans "Review the recent activity associated with your account." %}</p>
+        </div>
+
+        <a href="{% url 'accounts:dashboard' %}" class="activity-back-link">
+            {% trans "Back to Dashboard" %}
+        </a>
+    </header>
+
+    <section class="activity-summary">
+        <div>
+            <span>{% trans "Total Activities" %}</span>
+            <strong>{{ activities|length }}</strong>
+        </div>
+        <div>
+            <span>{% trans "Account" %}</span>
+            <strong>{{ user.username }}</strong>
+        </div>
+    </section>
+
+    <section class="activity-panel">
+
+        <div class="activity-panel-heading">
+            <h2>{% trans "Activity History" %}</h2>
+            <span>{% trans "Latest first" %}</span>
+        </div>
+
+        {% if activities %}
+
+            <div class="activity-timeline">
+
+                {% for activity in activities %}
+
+                    <article class="activity-record">
+
+                        <div class="activity-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="activity-record-content">
+
+                            <div class="activity-record-top">
+                                <h3>{{ activity.get_activity_type_display }}</h3>
+                                <time datetime="{{ activity.created_at|date:'c' }}">
+                                    {{ activity.created_at|date:"M d, Y · H:i" }}
+                                </time>
+                            </div>
+
+                            {% if activity.description %}
+                                <p>{{ activity.description }}</p>
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="activity-empty">
+                <span>◷</span>
+                <h3>{% trans "No activity yet" %}</h3>
+                <p>{% trans "Your account activities will appear here." %}</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

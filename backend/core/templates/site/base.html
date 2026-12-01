@@ -1,4 +1,4 @@
-{% load static %}
+
 {% load static i18n %}
 
 {% get_current_language as CURRENT_LANGUAGE %}
@@ -6,63 +6,43 @@
 
 <!DOCTYPE html>
 <html lang="{{ CURRENT_LANGUAGE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <!-- SEO -->
     <meta
         name="description"
-        content="{% block meta_description %}Official portfolio of Rohullah Sadat — Full Stack Developer, Author, and Future AI Entrepreneur.{% endblock %}"
+        content="{% block meta_description %}{% trans 'Official portfolio of Rohullah Sadat — Full Stack Developer, Author, and Future AI Entrepreneur.' %}{% endblock %}"
     >
 
     <meta name="author" content="Rohullah Sadat">
-    <meta name="theme-color" content="#2563eb">
-    <!-- SEO -->
-<link
-    rel="canonical"
-    href="{{ SITE_URL }}{{ request.path }}"
->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="robots" content="index, follow">
 
-<meta
-    name="robots"
-    content="index, follow"
->
+    <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
 
-<!-- Twitter / X -->
-<meta
-    name="twitter:card"
-    content="summary_large_image"
->
+    <!-- Language Metadata -->
+    {% if CURRENT_LANGUAGE == "fa" %}
+        <meta property="og:locale" content="fa_IR">
+        <meta property="og:locale:alternate" content="en_US">
+    {% else %}
+        <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="fa_IR">
+    {% endif %}
 
-<meta
-    name="twitter:title"
-    content="{% block twitter_title %}Rohullah Sadat | Full Stack Developer{% endblock %}"
->
-
-<meta
-    name="twitter:description"
-    content="{% block twitter_description %}Official portfolio of Rohullah Sadat — Full Stack Developer, Author, and Future AI Entrepreneur.{% endblock %}"
->
-
-<meta
-    name="twitter:image"
-    content="{% static 'site/images/portfolio.png' %}"
->
-
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
 
     <meta
         property="og:title"
-        content="{% block og_title %}Rohullah Sadat | Full Stack Developer{% endblock %}"
+        content="{% block og_title %}{% trans 'Rohullah Sadat | Full Stack Developer' %}{% endblock %}"
     >
 
     <meta
         property="og:description"
-        content="{% block og_description %}Official portfolio of Rohullah Sadat — Full Stack Developer, Author, and Future AI Entrepreneur.{% endblock %}"
+        content="{% block og_description %}{% trans 'Official portfolio of Rohullah Sadat — Full Stack Developer, Author, and Future AI Entrepreneur.' %}{% endblock %}"
     >
 
     <meta
@@ -70,19 +50,31 @@
         content="{% static 'site/images/portfolio.png' %}"
     >
 
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+
     <meta
-        property="og:url"
-        content="{{ request.build_absolute_uri }}"
+        name="twitter:title"
+        content="{% block twitter_title %}{% trans 'Rohullah Sadat | Full Stack Developer' %}{% endblock %}"
+    >
+
+    <meta
+        name="twitter:description"
+        content="{% block twitter_description %}{% trans 'Official portfolio of Rohullah Sadat — Full Stack Developer and Author.' %}{% endblock %}"
+    >
+
+    <meta
+        name="twitter:image"
+        content="{% static 'site/images/portfolio.png' %}"
     >
 
     <title>
-        {% block title %}Rohullah Sadat | Full Stack Developer{% endblock %}
+        {% block title %}
+            {% trans "Rohullah Sadat | Full Stack Developer" %}
+        {% endblock %}
     </title>
-
-
-    <!-- Favicon -->
-    
-    
 
     <!-- Font Awesome -->
     <link
@@ -90,65 +82,481 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     >
 
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{% static 'site/css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/font.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/announcement.css' %}">
+  
 
-    <!-- Main CSS -->
-    <link
-        rel="stylesheet"
-        href="{% static 'site/css/variables.css' %}"
-    >
+    {% if LANGUAGE_BIDI %}
+        <link rel="stylesheet" href="{% static 'site/css/rtl.css' %}">
+    {% endif %}
 
-    <link
-        rel="stylesheet"
-        href="{% static 'site/css/font.css' %}"
-    >
-
-    <link
-        rel="stylesheet"
-        href="{% static 'site/css/layout.css' %}"
-    >
-
-    <link
-        rel="stylesheet"
-        href="{% static 'site/css/components.css' %}"
-    >
-
-
-    <link
-        rel="stylesheet"
-        href="{% static 'site/css/responsive.css' %}"
-    >
-
-
+    <!-- Page CSS -->
     {% block extra_css %}{% endblock %}
+
 </head>
 
-
 <body>
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+        <p>{% trans "Loading..." %}</p>
+    </div>
 
     <!-- Scroll Progress -->
     <div id="scroll-progress"></div>
 
 
+    <!-- ==========================================
+         CINEMATIC ANNOUNCEMENT NEWS TICKER
+    ========================================== -->
+
+    <div class="announcement-bar" id="announcement-bar">
+
+        <div class="announcement-inner">
+
+            <!-- NEWS LABEL -->
+            <span class="announcement-badge">
+                <span class="announcement-dot"></span>
+                {% trans "MY VISION" %}
+            </span>
+
+            <!-- MOVING NEWS -->
+            <div class="announcement-track-wrapper">
+
+                <div class="announcement-track">
+                    <p class="announcement-message">
+                        {% trans "From code to AI — turning ideas into solutions for a smarter future." %}
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- EXPLORE LINK -->
+            <a href="{% url 'projects' %}" class="announcement-link">
+                {% trans "Explore" %}
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- CLOSE BUTTON -->
+        <button
+            type="button"
+            class="announcement-close"
+            id="announcement-close"
+            aria-label="{% trans 'Close announcement' %}"
+        >
+            <i class="fas fa-xmark"></i>
+        </button>
+
+    </div>
+
+
+<!-- ==========================================
+     GLOBAL HEADER
+========================================== -->
+
+<header class="header" id="site-header">
+
+    <div class="container header-container">
+
+        <!-- Brand -->
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+            aria-label="{% trans 'Home' %}"
+        >
+            <span class="logo-mark">RS</span>
+
+            <span class="logo-text">
+                <strong>Rohullah Sadat</strong>
+                <small>{% trans "Developer & Author" %}</small>
+            </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav
+            class="navbar"
+            id="main-navigation"
+            aria-label="{% trans 'Main navigation' %}"
+        >
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="{% url 'home' %}">
+                        {% trans "Home" %}
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'about' %}">
+                        {% trans "About" %}
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'projects' %}">
+                        {% trans "Projects" %}
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'books' %}">
+                        {% trans "Books" %}
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'articles' %}">
+                        {% trans "Articles" %}
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'gallery' %}">
+                        {% trans "Gallery" %}
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'resume' %}">
+                        {% trans "Resume" %}
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'contact' %}">
+                        {% trans "Contact" %}
+                    </a>
+                </li>
+
+               {% if user.is_authenticated %}
+    <li class="nav-account">
+        <a href="{% url 'accounts:dashboard' %}">
+            {% trans "My Account" %}
+        </a>
+    </li>
+{% else %}
+    <li class="nav-account">
+        <a href="{% url 'accounts:login' %}">
+            {% trans "Login" %}
+        </a>
+    </li>
+
+    <li class="nav-account">
+        <a href="{% url 'accounts:register' %}">
+            {% trans "Create Account" %}
+        </a>
+    </li>
+{% endif %}
+
+                <!-- Language -->
+                <li class="nav-language">
+                    {% include "site/partials/language_switcher.html" %}
+                </li>
+
+            </ul>
+
+        </nav>
+
+        
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <!-- Theme -->
+            <button
+                class="theme-toggle"
+                type="button"
+                aria-label="{% trans 'Toggle Theme' %}"
+                title="{% trans 'Toggle Theme' %}"
+            >
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <!-- Mobile Menu -->
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="{% trans 'Open Menu' %}"
+                aria-controls="main-navigation"
+                aria-expanded="false"
+            >
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+    <!-- ==========================================
+         MAIN PAGE CONTENT
+    ========================================== -->
+
+    
+<main id="main-content">
+{% if messages %}
+    <div class="container global-messages" aria-live="polite">
+        {% for message in messages %}
+            <div class="global-alert global-alert-{{ message.tags }}" role="alert">
+
+                {% if 'success' in message.tags %}
+                    <i class="fas fa-check-circle"></i>
+                {% elif 'warning' in message.tags %}
+                    <i class="fas fa-exclamation-triangle"></i>
+                {% elif 'error' in message.tags %}
+                    <i class="fas fa-times-circle"></i>
+                {% else %}
+                    <i class="fas fa-info-circle"></i>
+                {% endif %}
+
+                <span>{{ message }}</span>
+                <button type="button" class="global-alert-close" aria-label="Close">
+                    &times;
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
     {% block content %}
     {% endblock %}
+
+</main>
+
+
+
+    <!-- ==========================================
+         GLOBAL FOOTER
+    ========================================== -->
+
+    <footer class="footer" id="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- About -->
+                <div class="footer-column footer-about">
+
+                    <a href="{% url 'home' %}" class="footer-brand">
+                        <span class="logo-mark">RS</span>
+                        <strong>Rohullah Sadat</strong>
+                    </a>
+
+                    <p>
+                        {% trans "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products." %}
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <a
+                            href="https://github.com/rohullahsadat"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                        >
+                            <i class="fab fa-github"></i>
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/rohullah-sadat-524424236/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                        >
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+
+                        <a
+                            href="https://www.facebook.com/share/1HW17D2uUG/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Facebook"
+                        >
+                            <i class="fab fa-facebook"></i>
+                        </a>
+
+                        <a
+                            href="https://B2n.ir/rohulllahinst"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
+                        >
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a
+                            href="https://x.com/rohullah_dev"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="X"
+                        >
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+
+                    <h3>{% trans "Quick Links" %}</h3>
+
+                    <ul>
+                        <li>
+                            <a href="{% url 'home' %}">
+                                {% trans "Home" %}
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'about' %}">
+                                {% trans "About" %}
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'projects' %}">
+                                {% trans "Projects" %}
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'resume' %}">
+                                {% trans "Resume" %}
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'contact' %}">
+                                {% trans "Contact" %}
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <!-- Explore -->
+                <div class="footer-column">
+
+                    <h3>{% trans "Explore" %}</h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="{% url 'books' %}">
+                                {% trans "Books" %}
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'articles' %}">
+                                {% trans "Articles" %}
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'gallery' %}">
+                                {% trans "Gallery" %}
+                            </a>
+                        </li>
+
+                        <li>
+                           <a
+    href="{% url 'download_resume' %}"
+>
+    {% trans "Download Resume" %}
+</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact -->
+                <div class="footer-column footer-contact">
+
+                    <h3>{% trans "Get In Touch" %}</h3>
+
+                    <p>
+                        {% trans "Have a project, an idea, or an opportunity? Let's connect." %}
+                    </p>
+
+                    <a
+                        href="mailto:rohullahsadat1997@gmail.com"
+                        class="footer-email"
+                    >
+                        <i class="fas fa-envelope"></i>
+                        rohullahsadat1997@gmail.com
+                    </a>
+
+                    <a
+                        href="{% url 'contact' %}"
+                        class="footer-contact-link"
+                    >
+                        {% trans "Contact Me" %}
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <p>
+                    © {% now "Y" %} Rohullah Sadat.
+                    {% trans "All Rights Reserved." %}
+                </p>
+
+                <p>
+                    {% trans "Designed & Built with" %}
+                    <span aria-label="{% trans 'love' %}">♥</span>
+                    {% trans "by Rohullah Sadat." %}
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
 
 
     <!-- Back To Top -->
     <button
         id="backToTop"
         class="back-to-top"
-        aria-label="Back to top"
+        type="button"
+        aria-label="{% trans 'Back to top' %}"
     >
         <i class="fas fa-arrow-up"></i>
     </button>
 
 
-    <!-- Main JavaScript -->
+    <!-- Global JavaScript -->
     <script src="{% static 'site/js/app.js' %}"></script>
-
     <script src="{% static 'site/js/animation.js' %}"></script>
+    <script src="{% static 'site/js/announcement.js' %}"></script>
 
-
+    <!-- Page JavaScript -->
     {% block extra_js %}{% endblock %}
 
 </body>

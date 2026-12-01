@@ -1,0 +1,515 @@
+
+{% extends "accounts/base_accounts.html" %}
+{% load static i18n %}
+
+{% block account_title %}
+    {% trans "Saved Items" %}
+{% endblock %}
+
+{% block account_extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/saved-items.css' %}">
+{% endblock %}
+
+{% block account_content %}
+
+<div class="saved-page">
+
+    <!-- HEADER -->
+    <header class="saved-header">
+
+        <div class="saved-header-content">
+            <span class="saved-eyebrow">
+                {% trans "YOUR PERSONAL COLLECTION" %}
+            </span>
+
+            <h1>{% trans "Saved Items" %}</h1>
+
+            <p>
+                {% trans "Keep your favorite articles, books and projects in one place." %}
+            </p>
+        </div>
+
+        <a href="{% url 'accounts:dashboard' %}" class="saved-back-link">
+            <span>←</span>
+            {% trans "Dashboard" %}
+        </a>
+
+    </header>
+
+
+    <!-- SUMMARY -->
+    <section class="saved-summary">
+
+        <div class="saved-summary-card saved-summary-total">
+            <span class="saved-summary-icon">✦</span>
+            <div>
+                <span>{% trans "Total Saved" %}</span>
+                <strong>
+                    {{ saved_items|length }}
+                </strong>
+            </div>
+        </div>
+
+        <div class="saved-summary-card">
+            <span class="saved-summary-icon">▤</span>
+            <div>
+                <span>{% trans "Articles" %}</span>
+                <strong>{{ saved_articles|length }}</strong>
+            </div>
+        </div>
+
+        <div class="saved-summary-card">
+            <span class="saved-summary-icon">▣</span>
+            <div>
+                <span>{% trans "Books" %}</span>
+                <strong>{{ saved_books|length }}</strong>
+            </div>
+        </div>
+
+        <div class="saved-summary-card">
+            <span class="saved-summary-icon">⌘</span>
+            <div>
+                <span>{% trans "Projects" %}</span>
+                <strong>{{ saved_projects|length }}</strong>
+            </div>
+        </div>
+
+    </section>
+
+
+    {% if saved_items %}
+
+        <!-- CATEGORY NAVIGATION -->
+        <nav class="saved-category-nav">
+
+            <a href="#saved-articles">
+                {% trans "Articles" %}
+                <span>{{ saved_articles|length }}</span>
+            </a>
+
+            <a href="#saved-books">
+                {% trans "Books" %}
+                <span>{{ saved_books|length }}</span>
+            </a>
+
+            <a href="#saved-projects">
+                {% trans "Projects" %}
+                <span>{{ saved_projects|length }}</span>
+            </a>
+
+        </nav>
+
+
+        <!-- ARTICLES -->
+        <section class="saved-section" id="saved-articles">
+
+            <div class="saved-section-heading">
+                <div>
+                    <span class="saved-section-icon">▤</span>
+                    <h2>{% trans "Saved Articles" %}</h2>
+                </div>
+
+                <span class="saved-section-count">
+                    {{ saved_articles|length }}
+                </span>
+            </div>
+
+            {% if saved_articles %}
+
+                <div class="saved-grid">
+
+                    {% for item in saved_articles %}
+
+                        <article class="saved-card">
+
+                            <a
+                                class="saved-card-image"
+                                {% if LANGUAGE_CODE == "fa" and item.article.slug_fa %}
+                                    href="{% url 'article_details' slug=item.article.slug_fa %}"
+                                {% else %}
+                                    href="{% url 'article_details' slug=item.article.slug %}"
+                                {% endif %}
+                            >
+
+                                {% if item.article.cover %}
+                                    <img
+                                        src="{{ item.article.cover.url }}"
+                                        alt="{{ item.article.title }}"
+                                        loading="lazy"
+                                    >
+                                {% else %}
+                                    <div class="saved-image-placeholder article-placeholder">
+                                        <span>▤</span>
+                                    </div>
+                                {% endif %}
+
+                                <span class="saved-type-label">
+                                    {% trans "ARTICLE" %}
+                                </span>
+
+                            </a>
+
+                            <div class="saved-card-body">
+
+                                <h3>
+                                    <a
+                                        {% if LANGUAGE_CODE == "fa" and item.article.slug_fa %}
+                                            href="{% url 'article_details' slug=item.article.slug_fa %}"
+                                        {% else %}
+                                            href="{% url 'article_details' slug=item.article.slug %}"
+                                        {% endif %}
+                                    >
+                                        {% if LANGUAGE_CODE == "fa" and item.article.title_fa %}
+                                            {{ item.article.title_fa }}
+                                        {% else %}
+                                            {{ item.article.title }}
+                                        {% endif %}
+                                    </a>
+                                </h3>
+
+                                <p>
+                                    {% if LANGUAGE_CODE == "fa" and item.article.excerpt_fa %}
+                                        {{ item.article.excerpt_fa|truncatechars:110 }}
+                                    {% else %}
+                                        {{ item.article.excerpt|truncatechars:110 }}
+                                    {% endif %}
+                                </p>
+
+                                <div class="saved-card-meta">
+                                    <time datetime="{{ item.created_at|date:'c' }}">
+                                        {{ item.created_at|date:"M d, Y" }}
+                                    </time>
+                                    <span>{% trans "Saved" %}</span>
+                                </div>
+
+                                <div class="saved-card-actions">
+
+                                    <a
+                                        class="saved-open-link"
+                                        {% if LANGUAGE_CODE == "fa" and item.article.slug_fa %}
+                                            href="{% url 'article_details' slug=item.article.slug_fa %}"
+                                        {% else %}
+                                            href="{% url 'article_details' slug=item.article.slug %}"
+                                        {% endif %}
+                                    >
+                                        {% trans "Read Article" %}
+                                        <span>↗</span>
+                                    </a>
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'accounts:remove_saved_item' item.id %}"
+                                        onsubmit="return confirm('{% trans "Remove this item from your saved list?" %}');"
+                                    >
+                                        {% csrf_token %}
+                                        <button
+                                            type="submit"
+                                            class="saved-remove-button"
+                                            aria-label="{% trans 'Remove saved article' %}"
+                                            title="{% trans 'Remove' %}"
+                                        >
+                                            ×
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="saved-category-empty">
+                    {% trans "You haven't saved any articles yet." %}
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- BOOKS -->
+        <section class="saved-section" id="saved-books">
+
+            <div class="saved-section-heading">
+                <div>
+                    <span class="saved-section-icon">▣</span>
+                    <h2>{% trans "Saved Books" %}</h2>
+                </div>
+
+                <span class="saved-section-count">
+                    {{ saved_books|length }}
+                </span>
+            </div>
+
+            {% if saved_books %}
+
+                <div class="saved-grid">
+
+                    {% for item in saved_books %}
+
+                        <article class="saved-card">
+
+                            <a
+                                href="{% url 'book_reader' book_id=item.book.id %}"
+                                class="saved-card-image saved-book-image"
+                            >
+
+                                {% if item.book.cover %}
+                                    <img
+                                        src="{{ item.book.cover.url }}"
+                                        alt="{{ item.book.title }}"
+                                        loading="lazy"
+                                    >
+                                {% else %}
+                                    <div class="saved-image-placeholder book-placeholder">
+                                        <span>▣</span>
+                                    </div>
+                                {% endif %}
+
+                                <span class="saved-type-label">
+                                    {% trans "BOOK" %}
+                                </span>
+
+                            </a>
+
+                            <div class="saved-card-body">
+
+                                <h3>
+                                    <a href="{% url 'book_reader' book_id=item.book.id %}">
+                                        {% if LANGUAGE_CODE == "fa" and item.book.title_fa %}
+                                            {{ item.book.title_fa }}
+                                        {% else %}
+                                            {{ item.book.title }}
+                                        {% endif %}
+                                    </a>
+                                </h3>
+
+                                <p>
+                                    {% if LANGUAGE_CODE == "fa" and item.book.description_fa %}
+                                        {{ item.book.description_fa|truncatechars:110 }}
+                                    {% else %}
+                                        {{ item.book.description|truncatechars:110 }}
+                                    {% endif %}
+                                </p>
+
+                                <div class="saved-card-meta">
+                                    <time datetime="{{ item.created_at|date:'c' }}">
+                                        {{ item.created_at|date:"M d, Y" }}
+                                    </time>
+                                    <span>{% trans "Saved" %}</span>
+                                </div>
+
+                                <div class="saved-card-actions">
+
+                                    <a
+                                        href="{% url 'book_reader' book_id=item.book.id %}"
+                                        class="saved-open-link"
+                                    >
+                                        {% trans "Open Book" %}
+                                        <span>↗</span>
+                                    </a>
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'accounts:remove_saved_item' item.id %}"
+                                        onsubmit="return confirm('{% trans "Remove this item from your saved list?" %}');"
+                                    >
+                                        {% csrf_token %}
+                                        <button
+                                            type="submit"
+                                            class="saved-remove-button"
+                                            aria-label="{% trans 'Remove saved book' %}"
+                                            title="{% trans 'Remove' %}"
+                                        >
+                                            ×
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="saved-category-empty">
+                    {% trans "You haven't saved any books yet." %}
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section class="saved-section" id="saved-projects">
+
+            <div class="saved-section-heading">
+                <div>
+                    <span class="saved-section-icon">⌘</span>
+                    <h2>{% trans "Saved Projects" %}</h2>
+                </div>
+
+                <span class="saved-section-count">
+                    {{ saved_projects|length }}
+                </span>
+            </div>
+
+            {% if saved_projects %}
+
+                <div class="saved-grid">
+
+                    {% for item in saved_projects %}
+
+                        <article class="saved-card">
+
+                            <a
+                                href="{% url 'project_details' project_id=item.project.id %}"
+                                class="saved-card-image"
+                            >
+
+                                {% if item.project.image %}
+                                    <img
+                                        src="{{ item.project.image.url }}"
+                                        alt="{{ item.project.title }}"
+                                        loading="lazy"
+                                    >
+                                {% else %}
+                                    <div class="saved-image-placeholder project-placeholder">
+                                        <span>⌘</span>
+                                    </div>
+                                {% endif %}
+
+                                <span class="saved-type-label">
+                                    {% trans "PROJECT" %}
+                                </span>
+
+                            </a>
+
+                            <div class="saved-card-body">
+
+                                <h3>
+                                    <a href="{% url 'project_details' project_id=item.project.id %}">
+                                        {% if LANGUAGE_CODE == "fa" and item.project.title_fa %}
+                                            {{ item.project.title_fa }}
+                                        {% else %}
+                                            {{ item.project.title }}
+                                        {% endif %}
+                                    </a>
+                                </h3>
+
+                                <p>
+                                    {% if LANGUAGE_CODE == "fa" and item.project.description_fa %}
+                                        {{ item.project.description_fa|truncatechars:110 }}
+                                    {% else %}
+                                        {{ item.project.description|truncatechars:110 }}
+                                    {% endif %}
+                                </p>
+
+                                <div class="saved-card-meta">
+                                    <time datetime="{{ item.created_at|date:'c' }}">
+                                        {{ item.created_at|date:"M d, Y" }}
+                                    </time>
+                                    <span>{% trans "Saved" %}</span>
+                                </div>
+
+                                <div class="saved-card-actions">
+
+                                    <a
+                                        href="{% url 'project_details' project_id=item.project.id %}"
+                                        class="saved-open-link"
+                                    >
+                                        {% trans "View Project" %}
+                                        <span>↗</span>
+                                    </a>
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'accounts:remove_saved_item' item.id %}"
+                                        onsubmit="return confirm('{% trans "Remove this item from your saved list?" %}');"
+                                    >
+                                        {% csrf_token %}
+                                        <button
+                                            type="submit"
+                                            class="saved-remove-button"
+                                            aria-label="{% trans 'Remove saved project' %}"
+                                            title="{% trans 'Remove' %}"
+                                        >
+                                            ×
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="saved-category-empty">
+                    {% trans "You haven't saved any projects yet." %}
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    {% else %}
+
+        <!-- GLOBAL EMPTY STATE -->
+        <section class="saved-empty">
+
+            <div class="saved-empty-icon">✦</div>
+
+            <span class="saved-eyebrow">
+                {% trans "YOUR COLLECTION STARTS HERE" %}
+            </span>
+
+            <h2>{% trans "Nothing saved yet" %}</h2>
+
+            <p>
+                {% trans "Discover interesting articles, books and projects. Save your favorites and find them here whenever you need them." %}
+            </p>
+
+            <div class="saved-empty-actions">
+
+                <a href="{% url 'articles' %}">
+                    {% trans "Explore Articles" %}
+                    <span>↗</span>
+                </a>
+
+                <a href="{% url 'books' %}">
+                    {% trans "Explore Books" %}
+                    <span>↗</span>
+                </a>
+
+                <a href="{% url 'projects' %}">
+                    {% trans "Explore Projects" %}
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

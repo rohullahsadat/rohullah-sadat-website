@@ -1,26 +1,36 @@
 
 /* ==========================================
-   Phoenix Design System v2.0
+   PHOENIX DESIGN SYSTEM v3.0
+   Cinematic Futuristic Portfolio
    Author: Rohullah Sadat
-   ========================================== */
+========================================== */
 
 :root {
 
-    /* ===== Brand Colors ===== */
+    /* ======================================
+       BRAND COLORS
+    ====================================== */
 
-    --color-primary: #2563EB;
-    --color-primary-hover: #1D4ED8;
+    --color-primary: #3B82F6;
+    --color-primary-hover: #2563EB;
+    --color-primary-light: #60A5FA;
 
-    --color-secondary: #7C3AED;
+    --color-secondary: #8B5CF6;
+    --color-secondary-hover: #7C3AED;
+
     --color-accent: #06B6D4;
+    --color-accent-light: #22D3EE;
 
     --color-success: #16A34A;
-    --color-warning: #D97706;
-    --color-danger: #DC2626;
-
-    /* ===== Light Theme ===== */
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
 
     --color-white: #FFFFFF;
+    --color-black: #020617;
+
+    /* ======================================
+       LIGHT THEME
+    ====================================== */
 
     --color-background: #F8FAFC;
     --color-surface: #FFFFFF;
@@ -28,25 +38,135 @@
 
     --color-text: #0F172A;
     --color-text-light: #475569;
+    --color-text-muted: #64748B;
 
     --color-border: #E2E8F0;
 
-    /* ===== Dark Theme Defaults ===== */
+    /* ======================================
+       DARK THEME PALETTE
+    ====================================== */
 
-    --dark-background: #0B1120;
-    --dark-surface: #151F32;
-    --dark-surface-alt: #1E293B;
+    --dark-background: #070B18;
+    --dark-surface: #0D1426;
+    --dark-surface-alt: #141E35;
 
     --dark-text: #F8FAFC;
     --dark-text-light: #CBD5E1;
-    --dark-border: #334155;
+    --dark-border: #26334D;
 
-    /* ===== Typography ===== */
+    /* ======================================
+       CINEMATIC BACKGROUNDS
+    ====================================== */
 
-    --font-primary: "poppins", sans-serif;
+    --bg-deep: #050816;
+    --bg-dark: #080D1C;
+    --bg-dark-soft: #0D1528;
+
+    --bg-gradient-main:
+        linear-gradient(
+            135deg,
+            #050816 0%,
+            #0B1530 50%,
+            #160D2B 100%
+        );
+
+    --bg-gradient-hero:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(59, 130, 246, 0.18),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(139, 92, 246, 0.16),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #050816,
+            #0B1020,
+            #100C24
+        );
+
+    /* ======================================
+       GRADIENT SYSTEM
+    ====================================== */
+
+    --gradient-primary:
+        linear-gradient(
+            135deg,
+            #3B82F6 0%,
+            #8B5CF6 100%
+        );
+
+    --gradient-accent:
+        linear-gradient(
+            135deg,
+            #06B6D4 0%,
+            #3B82F6 100%
+        );
+
+    --gradient-purple:
+        linear-gradient(
+            135deg,
+            #8B5CF6,
+            #D946EF
+        );
+
+    --gradient-neon:
+        linear-gradient(
+            120deg,
+            #22D3EE,
+            #3B82F6,
+            #A855F7
+        );
+
+    --gradient-text:
+        linear-gradient(
+            100deg,
+            #60A5FA 0%,
+            #22D3EE 45%,
+            #A78BFA 100%
+        );
+
+    /* ======================================
+       NEON GLOW EFFECTS
+    ====================================== */
+
+    --glow-primary:
+        0 0 15px rgba(59, 130, 246, 0.35),
+        0 0 35px rgba(59, 130, 246, 0.15);
+
+    --glow-secondary:
+        0 0 15px rgba(139, 92, 246, 0.35),
+        0 0 35px rgba(139, 92, 246, 0.15);
+
+    --glow-accent:
+        0 0 15px rgba(6, 182, 212, 0.35),
+        0 0 35px rgba(6, 182, 212, 0.15);
+
+    --glow-strong:
+        0 0 20px rgba(59, 130, 246, 0.5),
+        0 0 50px rgba(139, 92, 246, 0.25);
+
+    /* ======================================
+       GLASSMORPHISM
+    ====================================== */
+
+    --glass-background: rgba(255, 255, 255, 0.65);
+    --glass-background-dark: rgba(13, 20, 38, 0.65);
+
+    --glass-border: rgba(255, 255, 255, 0.12);
+
+    --glass-blur: blur(18px);
+    --glass-blur-strong: blur(28px);
+
+    /* ======================================
+       TYPOGRAPHY
+    ====================================== */
+
+    --font-primary: "Poppins", sans-serif;
     --font-secondary: "Vazirmatn", sans-serif;
-
-    /* ===== Font Sizes ===== */
 
     --fs-xs: 0.75rem;
     --fs-sm: 0.875rem;
@@ -56,7 +176,15 @@
     --fs-2xl: 2rem;
     --fs-3xl: 3rem;
 
-    /* ===== Spacing ===== */
+    --fs-hero: clamp(2.8rem, 7vw, 6rem);
+    --fs-section-title: clamp(2rem, 4vw, 3.5rem);
+
+    --line-height-normal: 1.6;
+    --line-height-heading: 1.15;
+
+    /* ======================================
+       SPACING
+    ====================================== */
 
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
@@ -64,81 +192,167 @@
     --space-lg: 2rem;
     --space-xl: 4rem;
 
-    /* ===== Radius ===== */
+    --section-padding: 6rem 0;
+    --section-padding-mobile: 4rem 0;
+
+    /* ======================================
+       BORDER RADIUS
+    ====================================== */
 
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-2xl: 36px;
     --radius-full: 999px;
 
-    /* ===== Shadows ===== */
+    /* ======================================
+       SHADOW SYSTEM
+    ====================================== */
 
-    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
-    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+    --shadow-sm:
+        0 2px 8px rgba(15, 23, 42, 0.06);
 
-    /* ===== Gradients ===== */
+    --shadow-md:
+        0 8px 24px rgba(15, 23, 42, 0.10);
 
-    --gradient-primary: linear-gradient(
-        135deg,
-        #2563EB 0%,
-        #7C3AED 100%
-    );
+    --shadow-lg:
+        0 16px 40px rgba(15, 23, 42, 0.14);
 
-    --gradient-accent: linear-gradient(
-        135deg,
-        #06B6D4 0%,
-        #2563EB 100%
-    );
+    --shadow-xl:
+        0 25px 60px rgba(2, 6, 23, 0.25);
 
-    /* ===== Animation ===== */
+    /* ======================================
+       ANIMATION SYSTEM
+    ====================================== */
 
     --transition: 0.3s ease;
 
-    /* ===== Container ===== */
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.5s ease;
+    --transition-slow: 0.8s ease;
+
+    --ease-out-expo:
+        cubic-bezier(0.16, 1, 0.3, 1);
+
+    --ease-smooth:
+        cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* ======================================
+       LAYOUT
+    ====================================== */
 
     --container-width: 1200px;
-
-    /* ===== Header ===== */
+    --container-wide: 1400px;
 
     --header-height: 80px;
 
-    /* ===== Z-index ===== */
+    /* ======================================
+       Z-INDEX SYSTEM
+    ====================================== */
 
+    --z-background: -1;
+    --z-content: 1;
     --z-navbar: 1000;
+    --z-overlay: 1500;
     --z-modal: 2000;
     --z-tooltip: 3000;
 
-    /* ===== Blur ===== */
+    /* ======================================
+       BLUR
+    ====================================== */
 
     --blur-md: blur(10px);
+    --blur-lg: blur(20px);
+    --blur-xl: blur(35px);
 
-    /* ===== Borders ===== */
+    /* ======================================
+       BORDERS
+    ====================================== */
 
     --border-thin: 1px;
     --border-normal: 2px;
 
-    /* ===== Sections ===== */
+    --border-glow:
+        1px solid rgba(96, 165, 250, 0.35);
 
-    --section-padding: 6rem 0;
+    /* ======================================
+       INTERACTION
+    ====================================== */
+
+    --hover-lift: translateY(-8px);
+
+    --hover-scale: scale(1.03);
+
+    --focus-ring:
+        0 0 0 3px rgba(59, 130, 246, 0.25);
 }
 
+
 /* ==========================================
-   DARK MODE
+   DARK MODE - GLOBAL COLOR SYSTEM
 ========================================== */
 
 body.dark-mode {
 
-    --color-background: #0B1120;
-    --color-surface: #151F32;
-    --color-surface-alt: #1E293B;
+    color-scheme: dark;
+
+    --color-background: #070B18;
+    --color-surface: #0D1426;
+    --color-surface-alt: #141E35;
 
     --color-text: #F8FAFC;
     --color-text-light: #CBD5E1;
+    --color-text-muted: #94A3B8;
 
-    --color-border: #334155;
+    --color-border: #26334D;
 
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.20);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.30);
-    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.40);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 16px 45px rgba(0, 0, 0, 0.45);
+
+    --glass-background: rgba(13, 20, 38, 0.72);
+}
+
+/* Global dark mode surfaces */
+
+body.dark-mode {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+body.dark-mode main {
+    color: var(--color-text);
+}
+
+/* Common elements */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    color-scheme: dark;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

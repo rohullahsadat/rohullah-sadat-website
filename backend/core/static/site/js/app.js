@@ -462,3 +462,42 @@ if (contactForm) {
     });
 
 }
+
+
+
+
+
+/*==============================
+اعلان برای کتاب ها 
+*/
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".global-alert").forEach(function (alert) {
+
+        function closeAlert() {
+            alert.classList.add("is-hiding");
+
+            setTimeout(function () {
+                alert.remove();
+
+                const container = document.querySelector(".global-messages");
+
+                if (container && !container.children.length) {
+                    container.remove();
+                }
+            }, 1000);
+        }
+
+        const closeButton = alert.querySelector(".global-alert-close");
+
+        if (closeButton) {
+            closeButton.addEventListener("click", closeAlert);
+        }
+
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+setTimeout(closeAlert, isMobile ? 7000 : 5000);
+    });
+
+});

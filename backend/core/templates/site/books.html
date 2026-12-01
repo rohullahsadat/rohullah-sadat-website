@@ -30,164 +30,144 @@ Explore Rohullah Sadat's books and publications on programming, technology, pers
 
 <div id="scroll-progress"></div>
 
-<!-- ================= HEADER ================= -->
 
-<header class="header">
+
+<main class="books-page">
+
+    <!-- HERO -->
+    <section class="books-hero">
+        <div class="container">
+            <div class="books-hero-content">
+                <p class="section-tag">{% trans "MY DIGITAL LIBRARY" %}</p>
+
+                <h1>
+                    {% trans "Books &amp; Publications" %}
+                </h1>
+
+                <p class="books-hero-text">
+                    {% trans "A collection of ideas, knowledge, stories, and books that shape my journey as a developer and lifelong learner." %}
+                </p>
+            </div>
+        </div>
+
+        <div class="books-hero-orbit" aria-hidden="true">
+            <div class="books-orbit-core">📚</div>
+            <span class="books-orbit-dot dot-one"></span>
+            <span class="books-orbit-dot dot-two"></span>
+            <span class="books-orbit-dot dot-three"></span>
+        </div>
+    </section>
+
+    <!-- LIBRARY SEARCH & FILTERS -->
+    <section class="library-tools" aria-label="{% trans 'Search and filter books' %}">
+        <div class="container">
+            <div class="library-tools-panel">
+                <div class="library-tools-heading">
+                    <span class="library-tools-kicker">{% trans "FIND YOUR NEXT READ" %}</span>
+                    <h2>{% trans "Explore the Library" %}</h2>
+                    <p>{% trans "Search across all collections or narrow books by category." %}</p>
+                </div>
+
+                <div class="library-controls">
+                    <label class="library-search-field">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <span class="sr-only">{% trans "Search books" %}</span>
+                        <input
+                            type="search"
+                            id="book-search"
+                            placeholder="{% trans 'Search by title or author...' %}"
+                            autocomplete="off"
+                        >
+                        <button type="button" class="library-clear-search" id="clear-book-search"
+                                aria-label="{% trans 'Clear search' %}" hidden>
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                        </button>
+                    </label>
+
+                    <label class="library-category-field">
+                        <span class="sr-only">{% trans "Filter by category" %}</span>
+                        <i class="fas fa-layer-group" aria-hidden="true"></i>
+                        <select id="book-category">
+                            <option value="">{% trans "All Categories" %}</option>
+                            <option value="{% trans 'Programming' %}">{% trans "Programming" %}</option>
+                            <option value="{% trans 'Technology' %}">{% trans "Technology" %}</option>
+                            <option value="{% trans 'Business' %}">{% trans "Business" %}</option>
+                            <option value="{% trans 'Personal Development' %}">{% trans "Personal Development" %}</option>
+                            <option value="{% trans 'Fiction' %}">{% trans "Fiction" %}</option>
+                            <option value="{% trans 'Other' %}">{% trans "Other" %}</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="library-results-line" aria-live="polite">
+                    <span id="library-results-count">{% trans "Showing all books" %}</span>
+                    <button type="button" id="reset-library-filters" class="library-reset-button" hidden>
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                        {% trans "Reset filters" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- PUBLISHED BOOKS -->
+<section class="book-collection" data-book-collection>
     <div class="container">
 
-    <a href="{% url 'home' %}" class="logo">
-        Rohullah Sadat
-    </a>
+        <div class="books-section-heading">
+            <div class="heading-copy">
+                <span class="section-tag">{% trans "THE COLLECTION" %} / 01</span>
+                <h2>{% trans "Published Books" %}</h2>
+                <p>{% trans "Books I have written and published." %}</p>
+            </div>
 
-    <nav class="navbar">
-        <ul class="nav-list">
+            <span class="collection-index">01</span>
 
-           <a href="{% url 'home' %}">
-        {% trans "Home" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'about' %}">
-        {% trans "About" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'projects' %}">
-        {% trans "Projects" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'books' %}">
-        {% trans "Books" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'articles' %}">
-        {% trans "Articles" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'gallery' %}">
-        {% trans "Gallery" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'resume' %}">
-        {% trans "Resume" %}
-    </a>
-</li>
-
-<li>
-    <a href="{% url 'contact' %}">
-        {% trans "Contact" %}
-    </a>
-        </ul>
-    </nav>
-{% include "site/partials/language_switcher.html" %}
-    <button
-        class="menu-toggle"
-        aria-label="Open Menu"
-        type="button"
-    >
-        <i class="fas fa-bars"></i>
-    </button>
-
-    <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Toggle dark mode"
-    >
-        🌙
-    </button>
-
-</div>
-
-</header>
-
-
-
-<main>
-
-<!-- Books Hero -->
-
-<section class="books-hero">
-
-    <div class="container">
-
-        <p class="section-tag">
-            {% trans "Books" %}
-        </p>
-
-        <h1>
-            {% trans "Books &amp; Publications" %}
-        </h1>
-
-        <p class="books-hero-text">
-            {% trans "Explore my published books, ongoing writing projects, favorite programming books, and resources that have shaped my learning journey." %}
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- ================= PUBLISHED BOOKS ================= -->
-
-<section class="published-books">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <h2>
-                {% trans "Published Books" %}
-            </h2>
-
-            <p>
-                {% trans "Books I have written and published." %}
-            </p>
-
+            <button
+                type="button"
+                class="collection-view-toggle"
+                data-collection-toggle
+                data-show-all="{% trans 'View All' %}"
+                data-show-less="{% trans 'Show Less' %}"
+                aria-expanded="false"
+            >
+                <span data-toggle-label>{% trans "View All" %}</span>
+                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            </button>
         </div>
 
         <div class="books-grid">
-
             {% for book in published_books %}
-
-                <article class="book-card">
+                <article class="book-card"
+                    data-book-card
+                    data-category="{{ book.get_category_display|lower }}"
+                    data-title="{{ book.display_title|lower }}"
+                    data-author="{{ book.display_author|lower }}">
 
                     <div class="book-cover">
-
                         {% if book.cover %}
                             <img
                                 src="{{ book.cover.url }}"
-                                alt="{{ book.title }} book cover"
+                                alt="{{ book.display_title }} book cover"
                                 loading="lazy"
                                 decoding="async"
                             >
+                        {% else %}
+                            <div class="book-cover-placeholder">📖</div>
                         {% endif %}
-
                     </div>
 
-                    <h3>
-                        {{ book.title }}
-                    </h3>
+                    <h3>{{ book.display_title }}</h3>
 
-                    {% if book.author %}
+                    {% if book.display_author %}
                         <p class="book-author">
-                            {% trans "By" %} {{ book.author }}
+                            {% trans "By" %} {{ book.display_author }}
                         </p>
                     {% endif %}
 
-                    {% if book.description %}
-                        <p>
-                            {{ book.description }}
-                        </p>
+                    {% if book.display_description %}
+                        <p>{{ book.display_description }}</p>
                     {% endif %}
 
                     <span class="book-status {{ book.status }}">
@@ -195,106 +175,119 @@ Explore Rohullah Sadat's books and publications on programming, technology, pers
                     </span>
 
                     {% if book.access_type == "free" %}
-
                         <span class="book-access free">
                             {% trans "Free" %}
                         </span>
-
                     {% elif book.access_type == "paid" %}
-
                         <span class="book-access paid">
                             {{ book.price }} {{ book.currency }}
                         </span>
-
                     {% endif %}
 
                     <div class="book-actions">
-
-                        <a
-                            href="{% url 'book_reader' book.id %}"
-                            class="book-action read-online"
-                        >
+                        <a href="{% url 'book_reader' book.id %}"
+                           class="book-action read-online">
                             📖 {% trans "Read Online" %}
                         </a>
+<a href="{% url 'download_book' book.id %}"
+   class="book-action download-pdf">
+    <i class="fas fa-download"></i>
+    📥 {% trans "Download PDF" %}
+</a>
 
-                        {% if book.pdf_file %}
-                            <a
-                                href="{{ book.pdf_file.url }}"
-                                class="book-action download-pdf"
-                                download
-                            >
-                                📥 {% trans "Download PDF" %}
-                            </a>
-                        {% endif %}
-
+{% if user.is_authenticated %}
+    {% if book.is_saved %}
+        <span class="book-action book-save-button is-saved">
+            ✓ {% trans "Saved" %}
+        </span>
+    {% else %}
+        <form method="post"
+              action="{% url 'accounts:save_item' 'book' book.id %}"
+              class="book-save-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="book-action book-save-button">
+                ♡ {% trans "Save" %}
+            </button>
+        </form>
+    {% endif %}
+{% else %}
+    <a href="{% url 'accounts:login' %}"
+       class="book-action book-save-button">
+        ♡ {% trans "Sign in to save" %}
+    </a>
+{% endif %}
                     </div>
 
                 </article>
-
             {% empty %}
-
-                <p>
+                <p class="books-empty">
                     {% trans "No published books available yet." %}
                 </p>
-
             {% endfor %}
-
         </div>
 
     </div>
-
 </section>
-<!-- ================= READING LIST ================= -->
 
-<section class="reading-list">
 
+<!-- READING LIST -->
+<section class="book-collection alt-surface" data-book-collection>
     <div class="container">
 
-        <div class="section-header">
+        <div class="books-section-heading">
+            <div class="heading-copy">
+                <span class="section-tag">{% trans "CURRENTLY EXPLORING" %} / 02</span>
+                <h2>{% trans "Reading List" %}</h2>
+                <p>{% trans "Books that inspire my programming journey." %}</p>
+            </div>
 
-            <h2>
-                {% trans "Reading List" %}
-            </h2>
+            <span class="collection-index">02</span>
 
-            <p>
-                {% trans "Books that inspire my programming journey." %}
-            </p>
-
+            <button
+                type="button"
+                class="collection-view-toggle"
+                data-collection-toggle
+                data-show-all="{% trans 'View All' %}"
+                data-show-less="{% trans 'Show Less' %}"
+                aria-expanded="false"
+            >
+                <span data-toggle-label>{% trans "View All" %}</span>
+                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            </button>
         </div>
 
         <div class="books-grid">
-
             {% for book in reading_books %}
-
-                <article class="book-card">
+                <article class="book-card"
+                    data-book-card
+                    data-category="{{ book.get_category_display|lower }}"
+                    data-title="{{ book.display_title|lower }}"
+                    data-author="{{ book.display_author|lower }}">
 
                     <div class="book-cover">
-
                         {% if book.cover %}
                             <img
                                 src="{{ book.cover.url }}"
-                                alt="{{ book.title }} book cover"
+                                alt="{{ book.display_title }} book cover"
                                 loading="lazy"
                                 decoding="async"
                             >
+                        {% else %}
+                            <div class="book-cover-placeholder">📘</div>
                         {% endif %}
-
                     </div>
 
-                    <h3>
-                        {{ book.title }}
-                    </h3>
+                    <h3>{{ book.display_title }}</h3>
 
-                    {% if book.author %}
+                    {% if book.display_author %}
                         <p class="book-author">
-                            {% trans "By" %} {{ book.author }}
+                            {% trans "By" %} {{ book.display_author }}
                         </p>
                     {% endif %}
 
-                    {% if book.description %}
-                        <p>
-                            {{ book.description }}
-                        </p>
+                    {% if book.display_description %}
+                        <p>{{ book.display_description }}</p>
                     {% endif %}
 
                     <span class="book-status {{ book.status }}">
@@ -302,93 +295,112 @@ Explore Rohullah Sadat's books and publications on programming, technology, pers
                     </span>
 
                     <div class="book-actions">
-
-                        <a
-                            href="{% url 'book_reader' book.id %}"
-                            class="book-action read-online"
-                        >
+                        <a href="{% url 'book_reader' book.id %}"
+                           class="book-action read-online">
                             📖 {% trans "Read Online" %}
                         </a>
 
-                        {% if book.pdf_file %}
-                            <a
-                                href="{{ book.pdf_file.url }}"
-                                class="book-action download-pdf"
-                                download
-                            >
+                        {% if book.display_pdf_file %}
+                            <a href="{{ book.display_pdf_file.url }}"
+                               class="book-action download-pdf"
+                               download>
                                 📥 {% trans "Download PDF" %}
                             </a>
                         {% endif %}
 
+                        {% if user.is_authenticated %}
+    {% if book.is_saved %}
+        <span class="book-action book-save-button is-saved">
+            ✓ {% trans "Saved" %}
+        </span>
+    {% else %}
+        <form method="post"
+              action="{% url 'accounts:save_item' 'book' book.id %}"
+              class="book-save-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="book-action book-save-button">
+                ♡ {% trans "Save" %}
+            </button>
+        </form>
+    {% endif %}
+{% else %}
+    <a href="{% url 'accounts:login' %}"
+       class="book-action book-save-button">
+        ♡ {% trans "Sign in to save" %}
+    </a>
+{% endif %}
                     </div>
 
                 </article>
-
             {% empty %}
-
-                <p>
+                <p class="books-empty">
                     {% trans "No books in the reading list yet." %}
                 </p>
-
             {% endfor %}
-
         </div>
 
     </div>
-
 </section>
 
-<!-- ================= FAVORITE BOOKS ================= -->
 
-<section class="favorite-books">
-
+<!-- FAVORITE BOOKS -->
+<section class="book-collection" data-book-collection>
     <div class="container">
 
-        <div class="section-header">
+        <div class="books-section-heading">
+            <div class="heading-copy">
+                <span class="section-tag">{% trans "PERSONAL PICKS" %} / 03</span>
+                <h2>{% trans "Favorite Books" %}</h2>
+                <p>{% trans "Books that inspire my thinking, creativity, and personal growth." %}</p>
+            </div>
 
-            <h2>
-                {% trans "Favorite Books" %}
-            </h2>
+            <span class="collection-index">03</span>
 
-            <p>
-                {% trans "Books that inspire my thinking, creativity, and personal growth." %}
-            </p>
-
+            <button
+                type="button"
+                class="collection-view-toggle"
+                data-collection-toggle
+                data-show-all="{% trans 'View All' %}"
+                data-show-less="{% trans 'Show Less' %}"
+                aria-expanded="false"
+            >
+                <span data-toggle-label>{% trans "View All" %}</span>
+                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            </button>
         </div>
 
         <div class="books-grid">
-
             {% for book in favorite_books %}
-
-                <article class="book-card">
+                <article class="book-card"
+                    data-book-card
+                    data-category="{{ book.get_category_display|lower }}"
+                    data-title="{{ book.display_title|lower }}"
+                    data-author="{{ book.display_author|lower }}">
 
                     <div class="book-cover">
-
                         {% if book.cover %}
                             <img
                                 src="{{ book.cover.url }}"
-                                alt="{{ book.title }} book cover"
+                                alt="{{ book.display_title }} book cover"
                                 loading="lazy"
                                 decoding="async"
                             >
+                        {% else %}
+                            <div class="book-cover-placeholder">⭐</div>
                         {% endif %}
-
                     </div>
 
-                    <h3>
-                        {{ book.title }}
-                    </h3>
+                    <h3>{{ book.display_title }}</h3>
 
-                    {% if book.author %}
+                    {% if book.display_author %}
                         <p class="book-author">
-                            {% trans "By" %} {{ book.author }}
+                            {% trans "By" %} {{ book.display_author }}
                         </p>
                     {% endif %}
 
-                    {% if book.description %}
-                        <p>
-                            {{ book.description }}
-                        </p>
+                    {% if book.display_description %}
+                        <p>{{ book.display_description }}</p>
                     {% endif %}
 
                     <span class="book-status">
@@ -396,93 +408,113 @@ Explore Rohullah Sadat's books and publications on programming, technology, pers
                     </span>
 
                     <div class="book-actions">
-
-                        <a
-                            href="{% url 'book_reader' book.id %}"
-                            class="book-action read-online"
-                        >
+                        <a href="{% url 'book_reader' book.id %}"
+                           class="book-action read-online">
                             📖 {% trans "Read Online" %}
                         </a>
 
-                        {% if book.pdf_file %}
-                            <a
-                                href="{{ book.pdf_file.url }}"
-                                class="book-action download-pdf"
-                                download
-                            >
+                        {% if book.display_pdf_file %}
+                            <a href="{{ book.display_pdf_file.url }}"
+                               class="book-action download-pdf"
+                               download>
                                 📥 {% trans "Download PDF" %}
                             </a>
                         {% endif %}
 
+                        {% if user.is_authenticated %}
+    {% if book.is_saved %}
+        <span class="book-action book-save-button is-saved">
+            ✓ {% trans "Saved" %}
+        </span>
+    {% else %}
+        <form method="post"
+              action="{% url 'accounts:save_item' 'book' book.id %}"
+              class="book-save-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="book-action book-save-button">
+                ♡ {% trans "Save" %}
+            </button>
+        </form>
+    {% endif %}
+{% else %}
+    <a href="{% url 'accounts:login' %}"
+       class="book-action book-save-button">
+        ♡ {% trans "Sign in to save" %}
+    </a>
+{% endif %}
                     </div>
 
                 </article>
-
             {% empty %}
-
-                <p>
+                <p class="books-empty">
                     {% trans "No favorite books added yet." %}
                 </p>
-
             {% endfor %}
-
         </div>
 
     </div>
-
 </section>
 
-<!-- ================= PLANNED BOOKS ================= -->
 
-<section class="planned-books">
-
+    
+<!-- PLANNED BOOKS -->
+<section class="book-collection alt-surface" data-book-collection>
     <div class="container">
 
-        <div class="section-header">
+        <div class="books-section-heading">
+            <div class="heading-copy">
+                <span class="section-tag">{% trans "FUTURE IDEAS" %} / 04</span>
+                <h2>{% trans "Planned Books" %}</h2>
+                <p>{% trans "Books I plan to write in the future." %}</p>
+            </div>
 
-            <h2>
-                {% trans "Planned Books" %}
-            </h2>
+            <span class="collection-index">04</span>
 
-            <p>
-                {% trans "Books I plan to write in the future." %}
-            </p>
-
+            <button
+                type="button"
+                class="collection-view-toggle"
+                data-collection-toggle
+                data-show-all="{% trans 'View All' %}"
+                data-show-less="{% trans 'Show Less' %}"
+                aria-expanded="false"
+            >
+                <span data-toggle-label>{% trans "View All" %}</span>
+                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            </button>
         </div>
 
         <div class="books-grid">
-
             {% for book in planned_books %}
-
-                <article class="book-card">
+                <article class="book-card"
+                    data-book-card
+                    data-category="{{ book.get_category_display|lower }}"
+                    data-title="{{ book.display_title|lower }}"
+                    data-author="{{ book.display_author|lower }}">
 
                     <div class="book-cover">
-
                         {% if book.cover %}
                             <img
                                 src="{{ book.cover.url }}"
-                                alt="{{ book.title }} book cover"
+                                alt="{{ book.display_title }} book cover"
                                 loading="lazy"
                                 decoding="async"
                             >
+                        {% else %}
+                            <div class="book-cover-placeholder">✍️</div>
                         {% endif %}
-
                     </div>
 
-                    <h3>
-                        {{ book.title }}
-                    </h3>
+                    <h3>{{ book.display_title }}</h3>
 
-                    {% if book.author %}
+                    {% if book.display_author %}
                         <p class="book-author">
-                            {% trans "By" %} {{ book.author }}
+                            {% trans "By" %} {{ book.display_author }}
                         </p>
                     {% endif %}
 
-                    {% if book.description %}
-                        <p>
-                            {{ book.description }}
-                        </p>
+                    {% if book.display_description %}
+                        <p>{{ book.display_description }}</p>
                     {% endif %}
 
                     <span class="book-status {{ book.status }}">
@@ -490,72 +522,75 @@ Explore Rohullah Sadat's books and publications on programming, technology, pers
                     </span>
 
                 </article>
-
             {% empty %}
-
-                <p>
+                <p class="books-empty">
                     {% trans "No planned books yet." %}
                 </p>
-
             {% endfor %}
-
         </div>
 
     </div>
-
 </section>
 
-<!-- ================= COMING SOON ================= -->
 
-<section class="coming-soon-books">
-
+    
+<!-- COMING SOON -->
+<section class="book-collection" data-book-collection>
     <div class="container">
 
-        <div class="section-header">
+        <div class="books-section-heading">
+            <div class="heading-copy">
+                <span class="section-tag">{% trans "ON THE HORIZON" %} / 05</span>
+                <h2>{% trans "Coming Soon" %}</h2>
+                <p>{% trans "Upcoming books and publications." %}</p>
+            </div>
 
-            <h2>
-                {% trans "Coming Soon" %}
-            </h2>
+            <span class="collection-index">05</span>
 
-            <p>
-                {% trans "Upcoming books and publications." %}
-            </p>
-
+            <button
+                type="button"
+                class="collection-view-toggle"
+                data-collection-toggle
+                data-show-all="{% trans 'View All' %}"
+                data-show-less="{% trans 'Show Less' %}"
+                aria-expanded="false"
+            >
+                <span data-toggle-label>{% trans "View All" %}</span>
+                <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            </button>
         </div>
 
         <div class="books-grid">
-
             {% for book in coming_soon_books %}
-
-                <article class="book-card">
+                <article class="book-card"
+                    data-book-card
+                    data-category="{{ book.get_category_display|lower }}"
+                    data-title="{{ book.display_title|lower }}"
+                    data-author="{{ book.display_author|lower }}">
 
                     <div class="book-cover">
-
                         {% if book.cover %}
                             <img
                                 src="{{ book.cover.url }}"
-                                alt="{{ book.title }} book cover"
+                                alt="{{ book.display_title }} book cover"
                                 loading="lazy"
                                 decoding="async"
                             >
+                        {% else %}
+                            <div class="book-cover-placeholder">🚀</div>
                         {% endif %}
-
                     </div>
 
-                    <h3>
-                        {{ book.title }}
-                    </h3>
+                    <h3>{{ book.display_title }}</h3>
 
-                    {% if book.author %}
+                    {% if book.display_author %}
                         <p class="book-author">
-                            {% trans "By" %} {{ book.author }}
+                            {% trans "By" %} {{ book.display_author }}
                         </p>
                     {% endif %}
 
-                    {% if book.description %}
-                        <p>
-                            {{ book.description }}
-                        </p>
+                    {% if book.display_description %}
+                        <p>{{ book.display_description }}</p>
                     {% endif %}
 
                     <span class="book-status {{ book.status }}">
@@ -563,339 +598,95 @@ Explore Rohullah Sadat's books and publications on programming, technology, pers
                     </span>
 
                 </article>
-
             {% empty %}
-
-                <p>
+                <p class="books-empty">
                     {% trans "No upcoming books yet." %}
                 </p>
-
             {% endfor %}
-
         </div>
 
     </div>
-
 </section>
-<!-- ================= BOOK STATS ================= -->
-
-<section class="books-stats">
-
-    <div class="container">
-
-        <div class="stats-grid">
-
-            <!-- Published -->
-
-            <div class="stat-box">
-
-                <h3
-                    class="counter"
-                    data-target="{{ published_count }}"
-                    data-suffix="+"
-                >
-                    0
-                </h3>
-
-                <p>
-                    {% trans "Published Books" %}
-                </p>
-
-            </div>
 
 
-            <!-- Reading -->
+    <!-- LIBRARY STATISTICS -->
+    <section class="books-stats">
+        <div class="container">
 
-            <div class="stat-box">
+            <h2 class="books-stats-heading">
+                {% trans "The Library in Numbers" %}
+            </h2>
 
-                <h3
-                    class="counter"
-                    data-target="{{ reading_count }}"
-                    data-suffix="+"
-                >
-                    0
-                </h3>
+            <div class="stats-grid">
 
-                <p>
-                    {% trans "Books in Progress" %}
-                </p>
+                <div class="stat-box">
+                    <h3 class="counter"
+                        data-target="{{ published_count }}"
+                        data-suffix="+">0</h3>
+                    <p>{% trans "Published Books" %}</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 class="counter"
+                        data-target="{{ reading_count }}"
+                        data-suffix="+">0</h3>
+                    <p>{% trans "Books in Progress" %}</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 class="counter"
+                        data-target="{{ favorite_count }}"
+                        data-suffix="+">0</h3>
+                    <p>{% trans "Favorite Books" %}</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 class="counter"
+                        data-target="{{ planned_count }}"
+                        data-suffix="+">0</h3>
+                    <p>{% trans "Books Planned" %}</p>
+                </div>
 
             </div>
+        </div>
+    </section>
 
 
-            <!-- Favorite -->
+    <!-- CTA -->
+    <section class="books-cta">
+        <div class="container">
 
-            <div class="stat-box">
+            <p class="books-kicker">{% trans "LET'S CONNECT" %}</p>
 
-                <h3
-                    class="counter"
-                    data-target="{{ favorite_count }}"
-                    data-suffix="+"
-                >
-                    0
-                </h3>
+            <h2>
+                {% trans "Ideas Become Powerful When We Share Them." %}
+            </h2>
 
-                <p>
-                    {% trans "Favorite Books" %}
-                </p>
+            <p>
+                {% trans "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software." %}
+            </p>
 
-            </div>
+            <div class="cta-buttons">
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    {% trans "Contact Me" %}
+                </a>
 
-
-            <!-- Planned -->
-
-            <div class="stat-box">
-
-                <h3
-                    class="counter"
-                    data-target="{{ planned_count }}"
-                    data-suffix="+"
-                >
-                    0
-                </h3>
-
-                <p>
-                    {% trans "Books Planned" %}
-                </p>
-
+                <a href="{% url 'resume' %}" class="btn btn-secondary">
+                    {% trans "View Resume" %}
+                </a>
             </div>
 
         </div>
-
-    </div>
-
-</section>
-
-<!-- =========================
-     CTA
-========================= -->
-
-<section class="projects-cta">
-
-    <div class="container">
-
-        <h2>
-            {% trans "Interested in Working Together?" %}
-        </h2>
-
-
-        <p>
-            {% trans "I'm always open to discussing new projects, creative ideas, and opportunities to build meaningful software." %}
-        </p>
-
-
-        <div class="cta-buttons">
-
-            <a
-                href="{% url 'contact' %}"
-                class="btn btn-primary"
-            >
-                {% trans "Contact Me" %}
-            </a>
-
-
-            <a
-                href="{% url 'resume' %}"
-                class="btn btn-secondary"
-            >
-                {% trans "View Resume" %}
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
+    </section>
 
 </main>
 
-        
-<!-- =========================
-     Footer
-========================= -->
-<footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-grid">
 
 
-            <!-- About -->
-            <div class="footer-column">
-
-                <h3>
-                    Rohullah Sadat
-                </h3>
-
-                <p>
-                    {% trans "Full Stack Developer, Author, and Future AI Entrepreneur passionate about building impactful digital products." %}
-                </p>
-
-            </div>
-
-
-            <!-- Quick Links -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Quick Links" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a href="{% url 'home' %}">
-                            {% trans "Home" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'about' %}">
-                            {% trans "About" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'projects' %}">
-                            {% trans "Projects" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'books' %}">
-                            {% trans "Books" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'articles' %}">
-                            {% trans "Articles" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'gallery' %}">
-                            {% trans "Gallery" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'resume' %}">
-                            {% trans "Resume" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="{% url 'contact' %}">
-                            {% trans "Contact" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Resources -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Resources" %}
-                </h3>
-
-                <ul>
-
-                    <li>
-                        <a
-                            href="https://github.com/rohullahsadat1997"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="https://www.linkedin.com/in/rohullah-sadat-524424236"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="mailto:rohullahsadat1997@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                            {% trans "Email" %}
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="{% static 'site/documents/Rohullah-Sadat-Full-Stack-Developer-CV.pdf' %}"
-                            download
-                        >
-                            <i class="fas fa-file-pdf"></i>
-                            {% trans "Download Resume" %}
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Contact -->
-            <div class="footer-column">
-
-                <h3>
-                    {% trans "Contact" %}
-                </h3>
-
-                <p>
-                    <a href="mailto:rohullahsadat1997@gmail.com">
-                        {% trans "Email Me" %}
-                    </a>
-                </p>
-
-                <p>
-                    {% trans "Available for Freelance" %}
-                </p>
-
-                <p>
-                    {% trans "Open to Collaboration" %}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 Rohullah Sadat.
-                {% trans "All Rights Reserved." %}
-            </p>
-
-            <p>
-                {% trans "Built with ❤️ using HTML, CSS &amp; JavaScript." %}
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'site/css/books.css' %}">
+    <link rel="stylesheet" href="{% static 'site/css/books-library-tools.css' %}">
+{% endblock %}
 <!-- =========================
      Back To Top
 ========================= -->
@@ -906,5 +697,7 @@ Explore Rohullah Sadat's books and publications on programming, technology, pers
 >
     <i class="fas fa-arrow-up"></i>
 </button>
+
+<script src="{% static 'site/js/books-library-tools.js' %}" defer></script>
 
 {% endblock %}

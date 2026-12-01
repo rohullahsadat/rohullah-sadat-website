@@ -29,77 +29,134 @@
 
 <main class="article-details">
 
+    <!-- Reading Progress -->
+    <div class="article-reading-progress">
+        <span></span>
+    </div>
+
     <article class="article-single">
 
         <div class="container">
 
-            {% if article.cover %}
+            <!-- Article Header -->
+            <header class="article-heading">
 
-                <div class="article-single-cover">
+                {% if article.category %}
+                    <span class="article-category">
+                        {{ article.get_category_display }}
+                    </span>
+                {% endif %}
 
-                    <img
-                        src="{{ article.cover.url }}"
-                        alt="{{ article.title }}"
-                    >
+                <h1>{{ article.display_title }}</h1>
+
+                <div class="article-meta">
+
+                    <span>
+                        {% if LANGUAGE_CODE == "fa" %}
+                            نویسنده: {{ article.display_author }}
+                        {% else %}
+                            By {{ article.display_author }}
+                        {% endif %}
+                    </span>
+
+                    {% if article.published_at %}
+                        <span>
+                            {% if LANGUAGE_CODE == "fa" %}
+                                {{ article.published_at|date:"j F Y" }}
+                            {% else %}
+                                {{ article.published_at|date:"F d, Y" }}
+                            {% endif %}
+                        </span>
+                    {% endif %}
 
                 </div>
 
-            {% endif %}
-
-
-            {% if article.category %}
-
-                <span class="article-category">
-                    {{ article.get_category_display }}
-                </span>
-
-            {% endif %}
-
-
-            <h1>
-                {{ article.title }}
-            </h1>
-
-
-            <div class="article-meta">
-
-                <span>
-                    By {{ article.author }}
-                </span>
-
-                {% if article.published_at %}
-
-                    <span>
-                        {{ article.published_at|date:"F d, Y" }}
-                    </span>
-
+                {% if article.display_excerpt %}
+                    <p class="article-excerpt">
+                        {{ article.display_excerpt }}
+                    </p>
                 {% endif %}
 
-            </div>
+            </header>
 
 
-            {% if article.excerpt %}
-
-                <p class="article-excerpt">
-                    {{ article.excerpt }}
-                </p>
-
+            <!-- Featured Image -->
+            {% if article.cover %}
+                <div class="article-single-cover">
+                    <img
+                        src="{{ article.cover.url }}"
+                        alt="{{ article.display_title }}"
+                        loading="eager"
+                    >
+                </div>
             {% endif %}
 
 
-            <div class="article-body">
+            <!-- Reading Area -->
+            <section class="article-reading-shell">
 
-                {{ article.content|linebreaks }}
+                <div class="reading-toolbar">
 
-            </div>
+                    <span class="reading-label">
+                        {% if LANGUAGE_CODE == "fa" %}
+                            مطالعه مقاله
+                        {% else %}
+                            ARTICLE READING
+                        {% endif %}
+                    </span>
+
+                    <div class="reading-controls">
+
+                        <button
+                            type="button"
+                            data-reading-size="smaller"
+                            aria-label="{% if LANGUAGE_CODE == 'fa' %}کاهش اندازه متن{% else %}Decrease text size{% endif %}"
+                            title="{% if LANGUAGE_CODE == 'fa' %}کاهش اندازه متن{% else %}Decrease text size{% endif %}"
+                        >
+                            A−
+                        </button>
+
+                        <button
+                            type="button"
+                            data-reading-size="reset"
+                            aria-label="{% if LANGUAGE_CODE == 'fa' %}بازنشانی اندازه متن{% else %}Reset text size{% endif %}"
+                            title="{% if LANGUAGE_CODE == 'fa' %}بازنشانی اندازه متن{% else %}Reset text size{% endif %}"
+                        >
+                            A
+                        </button>
+
+                        <button
+                            type="button"
+                            data-reading-size="larger"
+                            aria-label="{% if LANGUAGE_CODE == 'fa' %}افزایش اندازه متن{% else %}Increase text size{% endif %}"
+                            title="{% if LANGUAGE_CODE == 'fa' %}افزایش اندازه متن{% else %}Increase text size{% endif %}"
+                        >
+                            A+
+                        </button>
+
+                    </div>
+
+                </div>
 
 
+                <div class="article-body">
+                    {{ article.display_content|linebreaks }}
+                </div>
+
+            </section>
+
+
+            <!-- Back to Articles -->
             <div class="article-back">
-
                 <a href="{% url 'articles' %}">
-                    ← Back to Articles
-                </a>
+                    <span>←</span>
 
+                    {% if LANGUAGE_CODE == "fa" %}
+                        بازگشت به مقالات
+                    {% else %}
+                        Back to Articles
+                    {% endif %}
+                </a>
             </div>
 
         </div>
@@ -107,5 +164,11 @@
     </article>
 
 </main>
+
+<link rel="stylesheet" href="{% static 'site/css/article-details.css' %}">
+
+{% block extra_js %}
+<script src="{% static 'site/js/article-details.js' %}" defer></script>
+{% endblock %}
 
 {% endblock %}

@@ -1,0 +1,464 @@
+{% extends "accounts/base_accounts.html" %}
+{% load static i18n %}
+
+{% block account_title %}{% trans "Dashboard" %}{% endblock %}
+
+{% block account_extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/dashboard.css' %}">
+{% endblock %}
+
+{% block account_content %}
+
+<div class="dashboard-page">
+
+    <header class="dashboard-header">
+        <div>
+            <span class="dashboard-eyebrow">{% trans "MY ACCOUNT" %}</span>
+            <h1>{% trans "Welcome back" %}, {{ user.first_name|default:user.username }}</h1>
+            <p>{% trans "Manage your account and personal information." %}</p>
+        </div>
+
+        <a href="{% url 'accounts:profile_edit' %}" class="dashboard-primary-btn">
+            {% trans "Edit Profile" %}
+        </a>
+    </header>
+
+    <section class="dashboard-profile-card">
+
+        <div class="dashboard-avatar">
+            {% if profile.avatar %}
+                <img src="{{ profile.avatar.url }}" alt="{{ user.get_full_name }}">
+            {% else %}
+                <span>
+                    {{ user.first_name|default:user.username|first|upper }}
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-profile-info">
+            <h2>{{ user.get_full_name|default:user.username }}</h2>
+            <p>{{ user.email }}</p>
+
+            {% if profile.email_verified %}
+                <span class="dashboard-status verified">
+                    {% trans "Verified account" %}
+                </span>
+            {% else %}
+                <span class="dashboard-status unverified">
+                    {% trans "Email not verified" %}
+                </span>
+            {% endif %}
+        </div>
+
+        <a href="{% url 'accounts:profile' %}" class="dashboard-text-link">
+            {% trans "View Profile" %}
+        </a>
+
+    </section>
+
+    <section class="dashboard-stats">
+
+        <article class="dashboard-stat-card">
+            <span class="dashboard-stat-icon">◉</span>
+            <span class="dashboard-stat-label">{% trans "Account Status" %}</span>
+            <strong>
+                {% if user.is_active %}
+                    {% trans "Active" %}
+                {% else %}
+                    {% trans "Inactive" %}
+                {% endif %}
+            </strong>
+        </article>
+
+        <article class="dashboard-stat-card">
+            <span class="dashboard-stat-icon">✦</span>
+            <span class="dashboard-stat-label">{% trans "Account Activity" %}</span>
+            <strong>{{ activity_count }}</strong>
+        </article>
+
+        <article class="dashboard-stat-card">
+            <span class="dashboard-stat-icon">⌁</span>
+            <span class="dashboard-stat-label">{% trans "Member Since" %}</span>
+            <strong>{{ user.date_joined|date:"M Y" }}</strong>
+        </article>
+
+    </section>
+
+    <!-- ENGLISH ACADEMY — PRESENTATION ONLY -->
+    <section class="dashboard-english-academy" id="english-academy">
+
+        <div class="academy-glow"></div>
+
+        <div class="academy-content">
+
+            <div class="academy-top">
+                <div class="academy-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 5.5C3 4.67 3.67 4 4.5 4H10C11.1 4 12 4.9 12 6V20C12 18.9 11.1 18 10 18H4.5C3.67 18 3 17.33 3 16.5V5.5Z"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <path d="M21 5.5C21 4.67 20.33 4 19.5 4H14C12.9 4 12 4.9 12 6V20C12 18.9 12.9 18 14 18H19.5C20.33 18 21 17.33 21 16.5V5.5Z"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <path d="M7 8H9M7 11H9M15 8H17M15 11H17"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <span class="academy-availability">
+                    <span></span>
+                    {% trans "ACADEMY PREVIEW" %}
+                </span>
+            </div>
+
+            <span class="academy-eyebrow">
+                {% trans "YOUR PERSONAL LANGUAGE CAMPUS" %}
+            </span>
+
+            <h2>English Academy</h2>
+
+            <p class="academy-description">
+                {% trans "Build your English step by step with structured courses, video lessons, listening practice, grammar, vocabulary, and level assessments — all in one learning space." %}
+            </p>
+
+            <div class="academy-features">
+                <span>{% trans "Video Lessons" %}</span>
+                <span>{% trans "Listening" %}</span>
+                <span>{% trans "Speaking" %}</span>
+                <span>{% trans "Grammar" %}</span>
+                <span>{% trans "Dictionary" %}</span>
+                <span>{% trans "AI Tutor" %}</span>
+                <span>{% trans "Level Tests" %}</span>
+            </div>
+
+            <span class="academy-launch" aria-disabled="true">
+                <span>{% trans "Coming Soon" %}</span>
+                <svg viewBox="0 0 24 24" fill="none"
+                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M5 12H19M12 5L19 12L12 19"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </span>
+
+        </div>
+
+        <div class="academy-decoration" aria-hidden="true">
+            <div class="academy-preview">
+
+                <div class="academy-preview-header">
+                    <strong>{% trans "Learning Path" %}</strong>
+                    <small>{% trans "5 Levels" %}</small>
+                </div>
+
+                <div class="academy-level-list">
+
+                    <div class="academy-level">
+                        <span class="academy-level-code">A1</span>
+                        <span class="academy-level-info">
+                            <strong>{% trans "Beginner" %}</strong>
+                            <small>{% trans "Start your journey" %}</small>
+                        </span>
+                    </div>
+
+                    <div class="academy-level">
+                        <span class="academy-level-code">A2</span>
+                        <span class="academy-level-info">
+                            <strong>{% trans "Elementary" %}</strong>
+                            <small>{% trans "Build your foundation" %}</small>
+                        </span>
+                    </div>
+
+                    <div class="academy-level">
+                        <span class="academy-level-code">B1</span>
+                        <span class="academy-level-info">
+                            <strong>{% trans "Intermediate" %}</strong>
+                            <small>{% trans "Communicate with confidence" %}</small>
+                        </span>
+                    </div>
+
+                    <div class="academy-level">
+                        <span class="academy-level-code">B2</span>
+                        <span class="academy-level-info">
+                            <strong>{% trans "Upper Intermediate" %}</strong>
+                            <small>{% trans "Develop fluency" %}</small>
+                        </span>
+                    </div>
+
+                    <div class="academy-level">
+                        <span class="academy-level-code">C1</span>
+                        <span class="academy-level-info">
+                            <strong>{% trans "Advanced" %}</strong>
+                            <small>{% trans "Master advanced English" %}</small>
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="academy-preview-footer">
+                    <span>{% trans "Your learning journey" %}</span>
+                    <span>A1 — C1</span>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PROGRAMMING ACADEMY — PRESENTATION ONLY -->
+    <section class="dashboard-programming-academy" id="programming-academy">
+
+        <div class="programming-glow"></div>
+
+        <div class="programming-content">
+
+            <div class="programming-top">
+                <div class="programming-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M8.5 7L3.5 12L8.5 17"
+                              stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15.5 7L20.5 12L15.5 17"
+                              stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 4L10 20"
+                              stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <span class="programming-availability">
+                    <span></span>
+                    {% trans "ACADEMY PREVIEW" %}
+                </span>
+            </div>
+
+            <span class="programming-eyebrow">
+                {% trans "YOUR PERSONAL DEVELOPMENT CAMPUS" %}
+            </span>
+
+            <h2>Programming Academy</h2>
+
+            <p class="programming-description">
+                {% trans "Build real-world programming skills through structured learning paths, practical exercises, guided projects, coding challenges, and hands-on practice." %}
+            </p>
+
+            <div class="programming-features">
+                <span>{% trans "Web Development" %}</span>
+                <span>{% trans "Python & Django" %}</span>
+                <span>{% trans "JavaScript & React" %}</span>
+                <span>{% trans "App Development" %}</span>
+                <span>{% trans "AI & Machine Learning" %}</span>
+                <span>{% trans "Projects" %}</span>
+                <span>{% trans "AI Tutor" %}</span>
+            </div>
+
+            <a href="{% url 'code_studio:studio' %}"
+               class="programming-launch">
+                <span>{% trans "Open Code Studio" %}</span>
+                <svg viewBox="0 0 24 24" fill="none"
+                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7H17V17"
+                          stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+
+        </div>
+
+        <div class="programming-decoration" aria-hidden="true">
+            <div class="programming-preview">
+
+                <div class="programming-preview-header">
+                    <strong>{% trans "Learning Paths" %}</strong>
+                    <small>{% trans "Explore & Build" %}</small>
+                </div>
+
+                <div class="programming-path-list">
+
+                    <div class="programming-path">
+                        <span class="programming-path-icon frontend">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="16" rx="2"
+                                      stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M3 9H21M7 6.5H7.01M10 6.5H10.01"
+                                      stroke="currentColor" stroke-width="1.6"
+                                      stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="programming-path-info">
+                            <strong>{% trans "Web Development" %}</strong>
+                            <small>HTML · CSS · JavaScript · React</small>
+                        </span>
+                    </div>
+
+                    <div class="programming-path">
+                        <span class="programming-path-icon backend">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <ellipse cx="12" cy="5.5" rx="8" ry="3"
+                                         stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M4 5.5V18.5C4 20.16 7.58 21.5 12 21.5C16.42 21.5 20 20.16 20 18.5V5.5M4 12C4 13.66 7.58 15 12 15C16.42 15 20 13.66 20 12"
+                                      stroke="currentColor" stroke-width="1.6"/>
+                            </svg>
+                        </span>
+                        <span class="programming-path-info">
+                            <strong>{% trans "Backend Development" %}</strong>
+                            <small>Python · Django · APIs · Databases</small>
+                        </span>
+                    </div>
+
+                    <div class="programming-path">
+                        <span class="programming-path-icon ai">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.64 5.64L7.05 7.05M16.95 16.95L18.36 18.36M18.36 5.64L16.95 7.05M7.05 16.95L5.64 18.36"
+                                      stroke="currentColor" stroke-width="1.6"
+                                      stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="5"
+                                        stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M10 12L11.3 13.3L14.2 10.4"
+                                      stroke="currentColor" stroke-width="1.5"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="programming-path-info">
+                            <strong>{% trans "AI & Machine Learning" %}</strong>
+                            <small>Python · Data · Machine Learning</small>
+                        </span>
+                    </div>
+
+                    <div class="programming-path">
+                        <span class="programming-path-icon mobile">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="7" y="2.5" width="10" height="19"
+                                      rx="2" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M10 5H14M11 18.5H13"
+                                      stroke="currentColor" stroke-width="1.5"
+                                      stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="programming-path-info">
+                            <strong>{% trans "App Development" %}</strong>
+                            <small>Kotlin · Android · Mobile Apps</small>
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="programming-preview-footer">
+                    <span>{% trans "Learn · Practice · Create" %}</span>
+                    <span>{% trans "Your next project starts here" %}</span>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="dashboard-content-grid">
+
+        <div class="dashboard-panel">
+
+            <div class="dashboard-panel-header">
+                <h2>{% trans "Recent Activity" %}</h2>
+
+                <a href="{% url 'accounts:activity' %}">
+                    {% trans "View All" %}
+                </a>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <span class="stat-label">{% trans "Last Login" %}</span>
+
+                <strong class="stat-value">
+                    {% if request.user.last_login %}
+                        {{ request.user.last_login|date:"M d, Y - H:i" }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+            {% if recent_activities %}
+                <div class="dashboard-activity-list">
+
+                    {% for activity in recent_activities %}
+                        <div class="dashboard-activity-item">
+
+                            <span class="activity-dot"></span>
+
+                            <div>
+                                <strong>
+                                    {{ activity.get_activity_type_display }}
+                                </strong>
+
+                                {% if activity.description %}
+                                    <p>{{ activity.description }}</p>
+                                {% endif %}
+
+                                <time>
+                                    {{ activity.created_at|date:"M d, Y · H:i" }}
+                                </time>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% else %}
+                <p class="dashboard-empty">
+                    {% trans "No account activity yet." %}
+                </p>
+            {% endif %}
+
+        </div>
+
+        <aside class="dashboard-panel dashboard-quick-links">
+
+            <h2>{% trans "Quick Actions" %}</h2>
+
+            <a href="{% url 'accounts:saved_items' %}">
+                <span>♡</span>
+                {% trans "Saved Items" %}
+            </a>
+
+            <a href="{% url 'accounts:profile' %}">
+                <span>◉</span>
+                {% trans "My Profile" %}
+            </a>
+
+            <a href="{% url 'accounts:profile_edit' %}">
+                <span>✎</span>
+                {% trans "Edit Personal Information" %}
+            </a>
+
+            <a href="{% url 'accounts:activity' %}">
+                <span>◷</span>
+                {% trans "Account Activity" %}
+            </a>
+
+            <a href="{% url 'accounts:password_reset' %}">
+                <span>⌑</span>
+                {% trans "Reset Password" %}
+            </a>
+
+            <a href="{% url 'accounts:password_change' %}"
+               class="password-quick-link">
+                <span>🔐</span>
+                <span>{% trans "Change Password" %}</span>
+            </a>
+
+        </aside>
+
+    </section>
+
+</div>
+
+{% endblock %}
