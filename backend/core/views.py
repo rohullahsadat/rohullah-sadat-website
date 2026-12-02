@@ -270,8 +270,7 @@ def home(request):
 # ABOUT
 # =========================================================
 
-def about(request):
-
+def _about_page(request):
     language = get_current_language(request)
 
     # About Profile
@@ -358,6 +357,19 @@ def about(request):
         }
     )
 
+
+
+def about(request):
+    try:
+        return _about_page(request)
+
+    except Exception:
+        logger.exception(
+            "ABOUT_PAGE_ERROR | path=%s | language=%s",
+            request.path,
+            get_current_language(request)
+        )
+        raise
 # =========================================================
 # BOOKS
 # =========================================================
